@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>North America: Rockies, Grand Canyon, Yellowstone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a lively, confident exhibition guide for school visitors on their phones.
+   IDEA: an illustrated national-park guide: a mountain divide, a canyon of rock layers, a geyser basin.
+   PICTURE: snowy Rockies behind layered red canyon walls with a steaming geyser, then a tappable relief map.
+   COLOUR and TYPE: deep pine (dominant), canyon orange (support), geyser teal (accent); Sora + Inter.
+   LAYOUT: hero scene → map with pins → three feature chapters → quiz → footer; one column on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf9,#160f12);--ink:light-dark(#1d1a1c,#f3eef0);--soft:light-dark(#5f5960,#b9adb3);--card:light-dark(#ffffff,#22181c);--line:light-dark(#ebe1dc,#3a2a30);--main:#1f4d3a;--gold:#e07a3f;--sand:light-dark(#f8ecdc,#2c2118);--teal:#1fb5a5;--tealink:light-dark(#0c7c71,#4fd8c9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,5vw,64px) max(5vw,18px)}
+.wrap{max-width:1080px;margin:0 auto}
+a{color:var(--tealink)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+
+<style>.photo{margin:0 0 16px;border-radius:18px;overflow:hidden;background:var(--sand);position:relative}.photo img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 8px;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.photo figcaption a{color:#fff;opacity:.85;font-size:12px}</style>
+</head>
+<body>
+<style>
+.hero{background:var(--main);color:#fff;position:relative;overflow:hidden}
+.hero .txt{position:relative;z-index:2;padding:clamp(26px,6vw,56px) max(5vw,18px) 0;max-width:1080px;margin:0 auto}
+.kicker{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:99px;font-size:14px;flex-wrap:wrap}
+.hero h1{font-size:clamp(40px,9vw,76px);font-weight:800;margin:14px 0 10px}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:580px;margin:0;color:#e3efe8;font-size:17px}
+.scene{display:block;width:100%;height:clamp(210px,40vw,420px);margin-top:-10px}
+.flag{animation:wave 3s ease-in-out infinite;transform-origin:center top}
+@keyframes wave{50%{transform:skewX(8deg) translateY(1px)}}
+.chips{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,18px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.chips a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:9px 15px;border-radius:99px;background:var(--card);border:1px solid var(--line);min-height:44px;display:inline-flex;align-items:center;gap:7px}
+.chips a b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--main);color:#fff;font-size:12px}
+.chips a.on{background:var(--main);color:#fff;border-color:var(--main)}.chips a.on b{background:var(--gold);color:var(--main)}
+</style><style>.river{stroke-dasharray:14 24;animation:flow 3.5s linear infinite}@keyframes flow{to{stroke-dashoffset:-76}}.steam{animation:puff 3s ease-in-out infinite alternate}@keyframes puff{to{transform:translate(8px,-10px);opacity:.7}}</style>
+<header class="hero">
+  <div class="txt">
+    <span class="kicker"><b>Gyan Bharati School</b> · Continents exhibition · North America</span>
+    <h1>North America: peaks, <span>canyons</span> and geysers</h1>
+    <p>Western North America is a giant geology lesson. A mountain chain splits the continent's rivers, a river has carved through almost 2 billion years of rock, and a sleeping supervolcano powers thousands of hot springs. Tap, scroll and explore.</p>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration: snowy Rocky Mountain peaks behind the layered red cliffs of the Grand Canyon, with a geyser shooting steam">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f4d3a"/><stop offset=".55" stop-color="#5f8f7a"/><stop offset="1" stop-color="#f3d2a2"/></linearGradient>
+      <linearGradient id="cr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8693a"/><stop offset="1" stop-color="#8f3f1f"/></linearGradient>
+    </defs>
+    <rect width="1200" height="420" fill="url(#sky)"/>
+    <path d="M0 260 L140 130 L230 200 L360 90 L470 210 L580 120 L700 230 L820 110 L940 220 L1060 140 L1200 230 V420 H0Z" fill="#6f8296"/>
+    <path d="M360 90 L398 136 L378 130 L362 146 L340 120Z M820 110 L855 150 L836 146 L822 160 L800 136Z M580 120 L610 155 L592 150 L578 162 L562 146Z M140 130 L170 165 L152 160 L138 172 L122 156Z M1060 140 L1090 172 L1072 168 L1058 178 L1042 164Z" fill="#fff"/>
+    <g class="steam"><ellipse cx="560" cy="150" rx="26" ry="34" fill="#fff" opacity=".75"/><ellipse cx="575" cy="112" rx="32" ry="30" fill="#fff" opacity=".6"/><ellipse cx="590" cy="80" rx="26" ry="22" fill="#fff" opacity=".45"/></g>
+    <rect x="554" y="170" width="12" height="100" rx="6" fill="#e9fbff" opacity=".9"/>
+    <path d="M0 270 L1200 270 V420 H0Z" fill="#5a2a14"/>
+    <g>
+      <path d="M0 270 H430 V302 H462 V334 H494 V366 H520 V420 H0Z" fill="url(#cr)"/>
+      <path d="M1200 270 H770 V302 H738 V334 H706 V366 H680 V420 H1200Z" fill="url(#cr)"/>
+      <path d="M0 286 H430 M0 318 H462 M0 350 H494 M0 392 H520 M1200 286 H770 M1200 318 H738 M1200 350 H706 M1200 392 H680" stroke="#f1b07a" stroke-width="3" opacity=".5"/>
+      <path d="M430 270 V302 M462 302 V334 M494 334 V366 M770 270 V302 M738 302 V334 M706 334 V366" stroke="#3b1a0b" stroke-width="3" opacity=".5"/>
+    </g>
+    <path d="M520 412 C560 404 640 404 680 412" stroke="#3aa3b8" stroke-width="16" fill="none"/><path class="river" d="M522 410 C560 402 640 402 678 410" stroke="#bff3ec" stroke-width="3" fill="none"/>
+  </svg>
+</header>
+<nav class="chips" aria-label="Sections">
+  <a href="#map"><b>⌖</b>Map</a>
+  <a href="#rockies" data-s="rockies"><b>1</b>Rocky Mountains</a>
+  <a href="#canyon" data-s="canyon"><b>2</b>Grand Canyon</a>
+  <a href="#yellowstone" data-s="yellowstone"><b>3</b>Yellowstone</a>
+  <a href="#quiz"><b>?</b>Quiz</a>
+</nav>
+
+<style>
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center}
+.mapbox{position:relative;border-radius:18px;box-shadow:0 14px 40px rgba(31,77,58,.2);aspect-ratio:1350/918;background:#9cc3e4;margin-top:22px}
+.mapbox img{width:100%;height:100%;display:block;border-radius:18px}
+.pin{position:absolute;transform:translate(-50%,-100%);border:0;background:none;padding:0;cursor:pointer;width:48px;height:56px}
+.pin span{position:absolute;left:50%;top:0;transform:translateX(-50%);width:38px;height:38px;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--main);border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.3);display:grid;place-items:center;transition:background .25s,scale .25s}
+.pin span i{rotate:45deg;font-style:normal;color:#fff;font:700 16px Sora,sans-serif}
+.pin.on span{background:var(--gold);scale:1.15}.pin.on span i{color:var(--main)}
+.pin:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+.pulse{position:absolute;left:50%;top:19px;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:var(--gold);opacity:.5;animation:pl 2s ease-out infinite}
+@keyframes pl{to{transform:scale(2.2);opacity:0}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--soft);margin-top:12px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.maptip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:16px;min-height:120px}
+.maptip h3{font-size:20px;margin-bottom:6px}.maptip p{margin:0 0 10px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;border:0;background:var(--main);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn:disabled{opacity:.45;cursor:default}
+.h2{font-size:clamp(30px,6vw,44px);margin-bottom:12px}
+.lead{color:var(--soft);font-size:17px;max-width:60ch;margin:0}
+.stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.stat3 div{background:var(--sand);border-radius:14px;padding:12px}
+.stat3 b{display:block;font:800 clamp(19px,4.4vw,28px) Sora,sans-serif;white-space:nowrap}
+.stat3 small{color:var(--soft);font-size:13px;line-height:1.3;display:block}
+@media(max-width:760px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="map">
+  <div class="wrap mapgrid">
+    <div class="rv">
+      <div class="mapbox" style="aspect-ratio:1350/873">
+        <img src="north-america_map.jpg" alt="Shaded relief map of North America with the Rocky Mountains drawn as a green line, Yellowstone circled in teal and the Grand Canyon circled in orange" width="1350" height="873">
+        <button class="pin" data-k="rockies" style="left:23.5%;top:20.9%" aria-label="Rocky Mountains"><div class="pulse"></div><span><i>1</i></span></button>
+        <button class="pin" data-k="canyon" style="left:32.8%;top:52.5%" aria-label="Grand Canyon"><span><i>2</i></span></button>
+        <button class="pin" data-k="yellowstone" style="left:34.6%;top:37.1%" aria-label="Yellowstone"><span><i>3</i></span></button>
+      </div>
+      <div class="legend"><span><i style="background:#1f4d3a"></i>Rocky Mountains</span><span><i style="background:#e07a3f"></i>Grand Canyon</span><span><i style="background:#1fb5a5"></i>Yellowstone</span><span>Tap a numbered pin</span></div>
+    </div>
+    <div class="rv">
+      <h2 class="h2">Where in North America?</h2>
+      <p class="lead">North America is the third-largest continent. It includes Canada, the United States, Mexico, Central America and the Caribbean. All three features are in the mountainous west.</p>
+      <div class="stat3">
+        <div><b>24.7M km²</b><small>Area, about 7½ times India</small></div>
+        <div><b>6,190 m</b><small>Denali (Alaska), the highest peak</small></div>
+        <div><b>23</b><small>Countries</small></div>
+      </div>
+      <div class="maptip" id="maptip" aria-live="polite"><h3>Tap a pin on the map</h3><p>Each pin opens a quick preview. Jump to the full story from there.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.feat{border-top:1px solid var(--line)}
+.fhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;margin-bottom:22px}
+.num{width:58px;height:58px;border-radius:16px;background:var(--main);color:var(--gold);display:grid;place-items:center;font:800 26px Sora,sans-serif}
+.tag{display:inline-block;font-size:14px;font-weight:600;color:var(--tealink);margin-bottom:6px}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:start}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.facts b{display:block;font:800 clamp(19px,4.4vw,26px) Sora,sans-serif;white-space:nowrap}
+.facts small{display:block;color:var(--soft);font-size:13px;line-height:1.35}
+.body p{margin:0 0 14px}
+.news{background:linear-gradient(135deg,color-mix(in srgb,var(--teal) 14%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--teal) 40%,var(--line));border-radius:18px;padding:18px 20px;margin-top:8px}
+.news .lab{display:flex;gap:8px;align-items:center;font-weight:700;color:var(--tealink);font-size:14px;margin-bottom:6px}
+.news .lab em{font-style:normal;background:var(--teal);color:#06302b;padding:2px 9px;border-radius:99px;font-size:13px}
+.news h3{font-size:19px;margin-bottom:8px}.news p{margin:0 0 10px}.news .src{font-size:13px;color:var(--soft);margin:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 10px 30px rgba(31,77,58,.07)}
+.panel+.panel{margin-top:14px}
+.panel h3{font-size:19px;margin-bottom:4px}.panel .hint{color:var(--soft);font-size:14px;margin:0 0 12px}
+.panel svg{display:block;width:100%;height:auto}
+.dyk{margin-top:16px;display:grid;gap:10px}
+.dyk button{all:unset;cursor:pointer;display:block;background:var(--sand);border-radius:14px;padding:14px 16px;min-height:44px}
+.dyk button:focus-visible{outline:3px solid var(--gold)}
+.dyk .q{font-weight:700}.dyk .a{display:block;max-height:0;overflow:hidden;opacity:0;transition:max-height .45s ease,opacity .35s ease,margin .3s}
+.dyk button[aria-expanded=true] .a{max-height:220px;opacity:1;margin-top:6px}
+.dyk .q::after{content:" +";color:var(--tealink)}.dyk button[aria-expanded=true] .q::after{content:" −"}
+input[type=range]{width:100%;height:44px;accent-color:var(--main);cursor:pointer}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.read div{background:var(--sand);border-radius:12px;padding:8px 10px}
+.read b{display:block;font:800 18px Sora,sans-serif;white-space:nowrap}.read small{color:var(--soft);font-size:12.5px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.seg button.on{background:var(--main);color:#fff;border-color:var(--main)}
+.cap{font-size:15px;margin:8px 0 0}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band feat" id="rockies" data-s="rockies">
+  <div class="wrap">
+    <div class="fhead rv"><div class="num">1</div><div><span class="tag">Mountain range · Canada and the USA</span><h2 class="h2">The Rocky Mountains</h2><p class="lead">The Rockies run for about 4,800 km, from northern Canada down to New Mexico in the USA. They are the backbone of western North America.</p></div></div>
+    <div class="cols">
+      <div class="rv">
+        <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Moraine_Lake_17092005.jpg?width=960" alt="Moraine Lake in the Canadian Rockies" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption><span>Moraine Lake in the Canadian Rockies</span><a href="https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
+        <div class="facts">
+          <div><b>≈ 4,800 km</b><small>Length of the range</small></div>
+          <div><b>4,401 m</b><small>Mount Elbert, Colorado, the highest point</small></div>
+          <div><b>80–55 million</b><small>Years ago, when most of them rose</small></div>
+          <div><b>2 oceans</b><small>Rivers flow to the Pacific or the Atlantic</small></div>
+        </div>
+        <div class="body">
+          <p>Most of the Rockies were pushed up during the <b>Laramide orogeny</b>, between about 80 and 55 million years ago. An ocean plate slid at an unusually flat angle under North America and squeezed the land far inland into mountains. Later, Ice Age glaciers sharpened the peaks and carved valleys and lakes.</p>
+          <p>Running along the top of the Rockies is the <b>Continental Divide</b>. Rain or snow falling on its western side flows to the Pacific Ocean, while water on the eastern side heads to the Gulf of Mexico and the Atlantic. Great rivers such as the Colorado, Missouri, Columbia and Rio Grande begin here.</p>
+          <p>The Rockies are home to grizzly bears, elk, mountain goats and bighorn sheep, and to famous national parks such as <b>Banff</b> and <b>Jasper</b> in Canada and <b>Rocky Mountain</b> and <b>Glacier</b> in the USA.</p>
+        </div>
+        <div class="news">
+          <div class="lab">In the news <em>27 Oct 2026</em></div>
+          <h3>Colorado's glaciers melt at record speed</h3>
+          <p>Colorado had its worst snowpack on record in 2026, followed by record summer heat. Scientists at Colorado State University measured that the Andrews Glacier in Rocky Mountain National Park thinned by more than 3.7 m in a single year. The Arapaho and Isabelle glaciers also lost 2–3 m, about double their usual rate. Researchers warn that Colorado's last small glaciers could soon disappear.</p>
+          <p class="src">Sources: <a href="https://www.ksat.com/news/national/2026/10/27/colorados-glaciers-thinned-dramatically-due-to-record-low-snow-and-heat-in-2026/">AP via KSAT (27 Oct 2026)</a> · <a href="https://www.colorado.edu/today/colorado-snowpack-tells-troubling-story-water-and-wildfire-west">CU Boulder (2026)</a></p>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="panel">
+          <h3>Where does the rain go?</h3>
+          <p class="hint">Drop a raindrop on either side of the Continental Divide.</p>
+          <svg viewBox="0 0 320 190" aria-hidden="true">
+            <rect width="320" height="190" rx="12" fill="color-mix(in srgb,#cfe6ea 55%,var(--card))"/>
+            <rect x="0" y="150" width="60" height="40" fill="#3d7fbf"/><text x="30" y="174" text-anchor="middle" font-family="Inter" font-size="10" fill="#fff" font-weight="700">Pacific</text>
+            <rect x="260" y="150" width="60" height="40" fill="#3d7fbf"/><text x="290" y="168" text-anchor="middle" font-family="Inter" font-size="9.5" fill="#fff" font-weight="700">Gulf and</text><text x="290" y="180" text-anchor="middle" font-family="Inter" font-size="9.5" fill="#fff" font-weight="700">Atlantic</text>
+            <path d="M40 150 L120 90 L160 30 L200 90 L280 150Z" fill="#6f8296"/>
+            <path d="M160 30 L176 54 L166 50 L158 58 L148 48Z" fill="#fff"/>
+            <path d="M160 24 V150" stroke="#e07a3f" stroke-width="2" stroke-dasharray="4 4"/>
+            <text x="160" y="18" text-anchor="middle" font-family="Inter" font-size="9.5" font-weight="700" fill="#8f3f1f">Continental Divide</text>
+            <path id="pw" d="M140 60 C120 100 90 120 60 160" fill="none"/>
+            <path id="pe" d="M180 60 C200 100 230 120 262 160" fill="none"/>
+            <path id="trail" d="" stroke="#3aa3b8" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle id="drop" r="7" fill="#2f8fd0" stroke="#fff" stroke-width="2" cx="160" cy="-20"/>
+          </svg>
+          <div class="seg" style="margin:10px 0 0"><button data-d="pw">💧 West side</button><button data-d="pe">💧 East side</button></div>
+          <p class="cap" id="dcap" aria-live="polite">One mountain ridge decides which ocean a raindrop ends up in.</p>
+        </div>
+        <div class="dyk">
+          <button aria-expanded="false"><span class="q">Are the Rockies older or younger than the Himalayas?</span><span class="a">Older. The Rockies rose about 80–55 million years ago, while the Himalayas started forming about 50 million years ago and are still rising fast.</span></button>
+          <button aria-expanded="false"><span class="q">What is a "Chinook" wind?</span><span class="a">A warm, dry wind that rushes down the eastern side of the Rockies in winter. It can melt snow so quickly that it's nicknamed the "snow eater".</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.layers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px;align-items:start}
+.strata{display:flex;flex-direction:column;border-radius:10px;overflow:hidden;border:2px solid #5a2a14}
+.strata button{all:unset;cursor:pointer;display:block;padding:0 10px;font:600 11.5px Inter,sans-serif;color:#2a170c;position:relative;transition:filter .2s,outline .2s;min-height:24px;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strata button.on{outline:3px solid #1f4d3a;outline-offset:-3px;filter:brightness(1.1)}
+.strata button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.linfo b{display:block;font:800 clamp(20px,5vw,26px) Sora,sans-serif;margin-bottom:2px}
+.linfo .age{color:var(--tealink);font-weight:700;font-size:14px}
+.linfo p{margin:6px 0 0;font-size:15px}
+.dig{font-size:13px;color:var(--soft);margin:8px 0 0}
+</style>
+<section class="band feat" id="canyon" data-s="canyon" style="background:color-mix(in srgb,var(--sand) 45%,var(--bg))">
+  <div class="wrap">
+    <div class="fhead rv"><div class="num">2</div><div><span class="tag">Canyon · Arizona, USA</span><h2 class="h2">The Grand Canyon</h2><p class="lead">The Grand Canyon is a giant gorge carved by the Colorado River. Its walls are like the pages of a history book, showing almost 2 billion years of Earth's past in layers of colourful rock.</p></div></div>
+    <div class="cols">
+      <div class="rv">
+        <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Grand_Canyon_Hopi_Point_with_rainbow_2013.jpg?width=960" alt="The Grand Canyon from Hopi Point" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption><span>The Grand Canyon from Hopi Point</span><a href="https://commons.wikimedia.org/wiki/File:Grand_Canyon_Hopi_Point_with_rainbow_2013.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
+        <div class="facts">
+          <div><b>≈ 446 km</b><small>Length of the canyon</small></div>
+          <div><b>≈ 1.8 km</b><small>Deepest point, as deep as 25 Qutub Minars stacked up</small></div>
+          <div><b>up to 29 km</b><small>Width from rim to rim</small></div>
+          <div><b>≈ 1.8 billion</b><small>Years old: its oldest rocks at the bottom</small></div>
+        </div>
+        <div class="body">
+          <p>For about the last 5–6 million years, the <b>Colorado River</b> has been cutting downward while the land around it, the Colorado Plateau, slowly rose. Rain, frost and flash floods then widened the canyon by breaking off the cliffs. This is <b>erosion</b> on a giant scale.</p>
+          <p>Each band of rock formed in a different world: <b>seas</b> left limestone full of shell fossils, <b>deserts</b> left sandstone made of old dunes, and <b>mud flats</b> left shale. The deeper you go, the older the rock, so a hike to the bottom is a walk back in time.</p>
+          <p>The canyon became a UNESCO World Heritage Site in 1979, and millions of people visit every year. The Havasupai people have lived in and around it for centuries.</p>
+        </div>
+        <div class="news">
+          <div class="lab">In the news <em>Aug–Sep 2026</em></div>
+          <h3>Flash floods cut off the Grand Canyon's water supply</h3>
+          <p>On 29 August 2026, a flash flood roared down Bright Angel Canyon and badly damaged the only pipeline that carries drinking water to the South Rim. About 40% of the old pipeline was damaged. The park stopped overnight stays, asked visitors to save water, and rescued dozens of people by helicopter. Engineers built a temporary water intake, but a second flash flood on 17 September damaged that too. A new $200 million waterline is being finished.</p>
+          <p class="src">Sources: <a href="https://www.nps.gov/grca/learn/news/crews-assessing-new-damage-following-second-flash-flood-event-at-grand-canyon-national-park.htm">US National Park Service (17 Sep 2026)</a> · <a href="https://www.fortune.com/2026/09/01/grand-canyon-pipeline-flash-floods/">AP via Fortune (1 Sep 2026)</a> · <a href="https://www.kuer.org/science-environment/2026-09-09/grand-canyon-water-supply-to-be-restored-in-weeks-not-months">KUER (9 Sep 2026)</a></p>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="panel">
+          <h3>Dig down through time</h3>
+          <p class="hint">Tap a rock layer, from the rim to the river.</p>
+          <div class="layers">
+            <div class="strata" id="strata"></div>
+            <div class="linfo" id="linfo" aria-live="polite"></div>
+          </div>
+          <p class="dig">Layer thicknesses are simplified.</p>
+        </div>
+        <div class="dyk">
+          <button aria-expanded="false"><span class="q">Can you see dinosaur fossils in the Grand Canyon?</span><span class="a">No! The rocks at the top are about 270 million years old, older than the first dinosaurs. But you can find fossils of sea shells, early reptile footprints and ancient ferns.</span></button>
+          <button aria-expanded="false"><span class="q">How hot is it at the bottom?</span><span class="a">Very! The canyon floor can be about 15 °C hotter than the rim in summer, often above 40 °C, because it is about 1.5 km lower.</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#jet{transform-origin:160px 168px;transform:scaleY(0);transition:transform .5s ease-out}
+.go #jet{transform:scaleY(1)}
+#pmeter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1fb5a5,#e07a3f);border-radius:99px;transition:width .1s linear}
+.ring{cursor:pointer;transition:opacity .2s,stroke-width .2s}
+.ring:focus-visible{outline:none;stroke:#000;stroke-width:3}
+</style>
+<section class="band feat" id="yellowstone" data-s="yellowstone">
+  <div class="wrap">
+    <div class="fhead rv"><div class="num">3</div><div><span class="tag">Volcanic hotspot · Wyoming, Montana and Idaho, USA</span><h2 class="h2">Yellowstone</h2><p class="lead">Yellowstone was the world's first national park, created in 1872. Under its forests and lakes sits a giant sleeping volcano whose heat powers geysers, boiling mud pots and rainbow-coloured hot springs.</p></div></div>
+    <div class="cols">
+      <div class="rv">
+        <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Grand_Prismatic_Spring_2013.jpg?width=960" alt="Grand Prismatic Spring, Yellowstone" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption><span>Grand Prismatic Spring, Yellowstone</span><a href="https://commons.wikimedia.org/wiki/File:Grand_Prismatic_Spring_2013.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
+        <div class="facts">
+          <div><b>10,000+</b><small>Hot springs, geysers, mud pots and steam vents</small></div>
+          <div><b>≈ 500</b><small>Geysers, about half of all those on Earth</small></div>
+          <div><b>≈ 45 × 70 km</b><small>Size of the Yellowstone caldera</small></div>
+          <div><b>1,500–2,500</b><small>Small earthquakes recorded every year</small></div>
+        </div>
+        <div class="body">
+          <p>Yellowstone sits above a <b>hotspot</b>, a plume of very hot rock rising from deep inside the Earth. Huge eruptions in the past (the last big one was about 631,000 years ago) emptied the magma below so that the ground collapsed into a vast bowl called a <b>caldera</b>.</p>
+          <p>Rain and snowmelt seep underground, get heated by the hot rock and rise again. Where the water is trapped in narrow cracks, pressure builds until it bursts out as a <b>geyser</b>. Old Faithful erupts roughly every 60 to 110 minutes, shooting water up to about 55 m high.</p>
+          <p>The bright colours of hot springs like the <b>Grand Prismatic Spring</b> come from tiny heat-loving microbes. Each kind lives in a ring of water with a different temperature. Bison, wolves and grizzly bears roam the park.</p>
+        </div>
+        <div class="news">
+          <div class="lab">In the news <em>Jun–Sep 2026</em></div>
+          <h3>A surprise steam explosion at Biscuit Basin</h3>
+          <p>Early on 13 June 2026, a small <b>hydrothermal explosion</b> burst out at Biscuit Basin, near Black Diamond Pool, the site of a bigger blast in 2024. It is caused by superheated water suddenly flashing into steam, not by magma. It opened new vents and a crack, and a new boiling pool formed days later. By September that pool was erupting by itself. Scientists added new cameras and sensors, and say the volcano itself remains at normal, background levels.</p>
+          <p class="src">Sources: <a href="https://www.usgs.gov/observatories/yvo/news/oops-it-did-it-again-another-small-hydrothermal-explosion-biscuit-basin">USGS Yellowstone Volcano Observatory</a> · <a href="https://volcanoes.usgs.gov/hans2/volcano/wy1">USGS monthly update (Oct 2026)</a></p>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="panel">
+          <h3>Set off Old Faithful</h3>
+          <p class="hint">Hold the button to heat the water and build up pressure.</p>
+          <svg viewBox="0 0 320 200" aria-hidden="true" id="gey">
+            <rect width="320" height="200" rx="12" fill="color-mix(in srgb,#cfe6ea 55%,var(--card))"/>
+            <g id="jet"><path d="M150 168 C146 120 140 70 132 20 L188 20 C180 70 174 120 170 168Z" fill="#e9fbff" opacity=".95"/><ellipse cx="160" cy="24" rx="44" ry="18" fill="#fff" opacity=".85"/></g>
+            <path d="M0 168 Q80 160 140 166 L180 166 Q240 160 320 168 V200 H0Z" fill="#d8c8a8"/>
+            <ellipse cx="160" cy="168" rx="24" ry="6" fill="#9fc9cf"/>
+            <path d="M160 174 V200" stroke="#9fc9cf" stroke-width="8"/>
+            <text x="16" y="190" font-family="Inter" font-size="10" fill="#5a3a1f">Hot rock heats the water underground</text>
+          </svg>
+          <div id="pmeter" style="height:10px;background:var(--line);border-radius:99px;margin:10px 0;overflow:hidden" aria-hidden="true"><i></i></div>
+          <button class="btn" id="heat" style="touch-action:none;user-select:none;-webkit-user-select:none">Hold to heat 🔥</button>
+          <p class="cap" id="gcap" aria-live="polite">Water trapped in narrow cracks is heated far above boiling point.</p>
+        </div>
+        <div class="panel">
+          <h3>Why is the hot spring a rainbow?</h3>
+          <p class="hint">Tap a coloured ring of the Grand Prismatic Spring.</p>
+          <svg viewBox="0 0 320 200" aria-hidden="true">
+            <rect width="320" height="200" rx="12" fill="#c9a27a"/>
+            <ellipse class="ring" data-r="3" cx="160" cy="100" rx="140" ry="86" fill="#9a5a2a"/>
+            <ellipse class="ring" data-r="2" cx="160" cy="100" rx="112" ry="68" fill="#e66b2a"/>
+            <ellipse class="ring" data-r="1" cx="160" cy="100" rx="84" ry="52" fill="#f2c23a"/>
+            <ellipse class="ring" data-r="0" cx="160" cy="100" rx="60" ry="37" fill="#1e88c7"/>
+          </svg>
+          <p class="cap" id="pcap" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.quiz{background:var(--main);color:#fff}
+.quiz .h2{color:#fff}.quiz .lead{color:#d3e6dc}
+.qcard{max-width:640px;margin-top:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:20px}
+.qtop{display:flex;justify-content:space-between;font-size:14px;color:#d3e6dc;margin-bottom:8px}
+.qcard h3{font-size:clamp(19px,4.5vw,23px);margin-bottom:14px}
+.opts{display:grid;gap:10px}
+.opts button{min-height:50px;text-align:left;padding:10px 16px;border-radius:14px;border:2px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.opts button:hover{border-color:var(--gold)}
+.opts button.ok{background:#1fb5a5;border-color:#1fb5a5;color:#06302b}.opts button.no{background:#c0584a;border-color:#c0584a}
+.opts button:disabled{cursor:default}
+.why{margin:12px 0 0;color:#e8f3ed;min-height:24px}
+.qbar{height:6px;background:rgba(255,255,255,.15);border-radius:99px;margin-bottom:14px;overflow:hidden}.qbar i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.qnext{margin-top:14px;background:var(--gold);color:var(--main)}
+footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:grid;gap:8px}
+</style>
+<section class="band quiz" id="quiz">
+  <div class="wrap">
+    <h2 class="h2 rv">Quick quiz: how much do you remember?</h2>
+    <p class="lead rv">Six questions. Tap an answer to check it.</p>
+    <div class="qcard rv" id="qcard" aria-live="polite"></div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <p style="margin:0"><b style="color:var(--ink)">Gyan Bharati School · Continents exhibition · North America</b>. Facts are commonly cited approximate figures. News was checked up to 9 December 2026. The map shows approximate positions, with outlines simplified.</p>
+    <p style="margin:0">Map drawn from public shaded-relief and boundary data. Illustrations made for this page.</p>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>rvObs.observe(el));
+const chips=$$('.chips a[data-s]');
+const secObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)chips.forEach(c=>c.classList.toggle('on',c.dataset.s===e.target.dataset.s))}),{rootMargin:'-45% 0px -50% 0px'});
+$$('section[data-s]').forEach(s=>secObs.observe(s));
+
+const tips={rockies:{t:'1 · Rocky Mountains',d:'A 4,800 km mountain chain from Canada to New Mexico, splitting rivers between the Pacific and Atlantic.'},
+ canyon:{t:'2 · Grand Canyon',d:'A gorge up to 1.8 km deep carved by the Colorado River in Arizona, showing almost 2 billion years of rock.'},
+ yellowstone:{t:'3 · Yellowstone',d:'The world’s first national park, sitting on a sleeping supervolcano with about 500 geysers.'}};
+const tip=$('#maptip');
+$$('.pin').forEach(p=>p.addEventListener('click',()=>{
+  $$('.pin').forEach(x=>x.classList.toggle('on',x===p));const o=tips[p.dataset.k];tip.innerHTML='';
+  const h=document.createElement('h3');h.textContent=o.t;const d=document.createElement('p');d.textContent=o.d;
+  const a=document.createElement('a');a.className='btn';a.href='#'+p.dataset.k;a.textContent='Read the full story →';tip.append(h,d,a);
+  const pl=$('.pulse');if(pl)pl.remove()}));
+$$('.dyk button').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')));
+
+/* continental divide raindrop */
+const drop=$('#drop'),trail=$('#trail');let draf=0;
+$$('[data-d]').forEach(b=>b.addEventListener('click',()=>{cancelAnimationFrame(draf);const p=$('#'+b.dataset.d),L=p.getTotalLength(),t0=performance.now(),dur=reduce?1:1800,west=b.dataset.d==='pw';
+  trail.setAttribute('d','');$('#dcap').textContent=west?'It runs down the western slopes into rivers like the Columbia and Colorado…':'It runs down the eastern slopes into rivers like the Missouri and Arkansas…';
+  const st=t=>{const k=Math.min(1,(t-t0)/dur),pt=p.getPointAtLength(L*k);drop.setAttribute('cx',pt.x);drop.setAttribute('cy',pt.y);
+    let d='';for(let i=0;i<=20;i++){const q=p.getPointAtLength(L*k*i/20);d+=(i?'L':'M')+q.x+' '+q.y}trail.setAttribute('d',d);
+    if(k<1)draf=requestAnimationFrame(st);else $('#dcap').textContent=west?'…and ends up in the Pacific Ocean!':'…and ends up in the Gulf of Mexico and the Atlantic Ocean!'};
+  draf=requestAnimationFrame(st)}));
+
+/* rock layers */
+const LAY=[['Kaibab Limestone','≈ 270 million years','#efe3c2','A warm, shallow sea. Look for fossil sponges and shells. This is the rock you stand on at the rim.'],
+ ['Coconino Sandstone','≈ 275 million years','#f4e7cf','A huge desert of sand dunes! You can still see the sloping lines of the dunes, and footprints of early reptiles.'],
+ ['Hermit Shale','≈ 280 million years','#c75b33','Muddy riverbanks and floodplains, with fossil ferns and insect wings.'],
+ ['Supai Group','≈ 285–315 million years','#b4542c','Coastal plains and swamps, where rivers met the sea. Red layers of sand and mud.'],
+ ['Redwall Limestone','≈ 340 million years','#a64a26','A tropical sea full of shellfish and corals. The grey rock is stained red by iron washing down from above.'],
+ ['Tonto Group','≈ 500–525 million years','#7d8f6a','The sea rising over the land, from beach sand to deeper mud and limestone, with trilobite fossils.'],
+ ['Vishnu Schist','≈ 1.75 billion years','#3b3346','The oldest rock, at the very bottom beside the river. It was squeezed and heated deep inside ancient mountains.']];
+$('#strata').innerHTML=LAY.map((l,i)=>`<button data-l="${i}" style="background:${l[2]};${i===6?'color:#fff':''}">${l[0]}</button>`).join('');
+function layer(i){const l=LAY[i],el=$('#linfo');el.innerHTML='';const b=document.createElement('b');b.textContent=l[0];
+  const a=document.createElement('div');a.className='age';a.textContent=l[1]+' old';const p=document.createElement('p');p.textContent=l[3];el.append(b,a,p);
+  $$('#strata button').forEach((x,j)=>x.classList.toggle('on',j===i))}
+$$('#strata button').forEach(b=>b.addEventListener('click',()=>layer(+b.dataset.l)));layer(0);
+
+/* geyser */
+const gey=$('#gey'),meter=$('#pmeter i'),hb=$('#heat'),gcap=$('#gcap');let pr=0,hold=false,iv=0,busy=false;
+function tick(){if(busy)return;pr=Math.max(0,Math.min(100,pr+(hold?4:-2)));meter.style.width=pr+'%';
+  if(pr>=100){busy=true;gey.classList.add('go');gcap.textContent='WHOOSH! The superheated water flashes into steam and blasts out of the vent, up to about 55 m high.';
+    setTimeout(()=>{gey.classList.remove('go');pr=0;meter.style.width='0%';busy=false;gcap.textContent='The tubes slowly refill with water. Old Faithful will be ready again in about 60 to 110 minutes. Try again!'},reduce?600:3200)}
+  else if(hold)gcap.textContent='Pressure building… '+Math.round(pr)+'%'}
+iv=setInterval(tick,60);
+const on=e=>{e.preventDefault();hold=true},off=()=>{hold=false};
+hb.addEventListener('pointerdown',on);hb.addEventListener('pointerup',off);hb.addEventListener('pointerleave',off);hb.addEventListener('pointercancel',off);
+hb.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();hold=true}});hb.addEventListener('keyup',off);
+
+/* prismatic rings */
+const PR=[['Deep blue centre','≈ 87 °C','Too hot for almost any life, so the water stays crystal clear and looks deep blue.'],
+ ['Yellow ring','≈ 70 °C','Heat-loving microbes start to grow here, making a yellow film.'],
+ ['Orange ring','≈ 60 °C','Different microbes thrive in this slightly cooler water and colour it bright orange.'],
+ ['Brown edge','≈ 55 °C and cooler','The coolest water lets the most kinds of microbes grow, turning the edge brown and dark orange.']];
+const rings=$$('.ring');
+function ring(i){rings.forEach(r=>{r.style.opacity=+r.dataset.r===i?1:.55});$('#pcap').textContent=PR[i][0]+' ('+PR[i][1]+'): '+PR[i][2]}
+rings.forEach(r=>{r.setAttribute('tabindex','0');r.addEventListener('click',()=>ring(+r.dataset.r));r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ring(+r.dataset.r)}})});ring(0);
+
+/* quiz */
+const Q=[
+ {q:'What is the Continental Divide?',o:['A border between Canada and the USA','A ridge that decides which ocean rivers flow to','A canyon in Arizona','A type of glacier'],a:1,w:'Water on one side flows to the Pacific, and on the other to the Atlantic.'},
+ {q:'Which river carved the Grand Canyon?',o:['Mississippi','Missouri','Colorado','Rio Grande'],a:2,w:'The Colorado River, over about the last 5–6 million years.'},
+ {q:'Where are the oldest rocks in the Grand Canyon?',o:['At the top','In the middle','At the bottom','They are all the same age'],a:2,w:'The deeper you go, the older the rock. The Vishnu Schist at the bottom is about 1.75 billion years old.'},
+ {q:'What makes a geyser erupt?',o:['Wind','Superheated water flashing into steam','Melting snow','Earthquakes only'],a:1,w:'Water trapped underground is heated above boiling point until it bursts out as steam and water.'},
+ {q:'Why are Yellowstone’s hot springs so colourful?',o:['Paint from visitors','Different microbes live at different temperatures','Coloured rocks','Sunlight on ice'],a:1,w:'Heat-loving microbes form rings of colour, each at a different water temperature.'},
+ {q:'Yellowstone was the world’s first…',o:['Ski resort','Zoo','National park','Volcano'],a:2,w:'It became the world’s first national park in 1872.'}];
+let qi=0,score=0;
+function renderQ(){const c=$('#qcard');c.innerHTML='';
+  if(qi===Q.length){const h=document.createElement('h3');h.textContent=`You scored ${score} out of ${Q.length}!`;
+    const p=document.createElement('p');p.className='why';p.textContent=score===Q.length?'Perfect! You are a North America expert.':score>=4?'Great job. Scroll up to find the ones you missed.':'Good try! Explore the page and have another go.';
+    const b=document.createElement('button');b.className='btn qnext';b.textContent='Play again ↺';b.onclick=()=>{qi=0;score=0;renderQ()};c.append(h,p,b);return}
+  const it=Q[qi];
+  c.innerHTML=`<div class="qbar"><i style="width:${qi/Q.length*100}%"></i></div><div class="qtop"><span>Question ${qi+1} of ${Q.length}</span><span>Score ${score}</span></div>`;
+  const h=document.createElement('h3');h.textContent=it.q;const o=document.createElement('div');o.className='opts';const why=document.createElement('p');why.className='why';
+  it.o.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{
+    const all=[...o.children];all.forEach(x=>x.disabled=true);all[it.a].classList.add('ok');
+    if(i===it.a){score++;why.textContent='✓ Correct! '+it.w}else{b.classList.add('no');why.textContent='✗ Not quite. '+it.w}
+    const n=document.createElement('button');n.className='btn qnext';n.textContent=qi===Q.length-1?'See my score':'Next question →';n.onclick=()=>{qi++;renderQ()};c.appendChild(n);n.focus({preventScroll:true})};o.appendChild(b)});
+  c.append(h,o,why)}
+renderQ();
+}
+</script>
+</body>
+</html>
