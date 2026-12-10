@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antarctica: South Pole, Antarctic Peninsula, Dry Valleys</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a lively, confident exhibition guide for school visitors on their phones.
+   IDEA: a journey to the bottom of the world: the pole on its ice sheet, the penguin peninsula and the Mars-like dry valleys, plus India on the ice.
+   PICTURE: a polar-night scene with aurora, penguins, the South Pole marker, a research station and an iceberg, then a polar map.
+   COLOUR and TYPE: polar night slate (dominant), ice blue (support), saffron for India (accent); Sora + Inter.
+   LAYOUT: hero scene → map with pins → three feature chapters → India in Antarctica → quiz → footer; one column on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf9,#160f12);--ink:light-dark(#1d1a1c,#f3eef0);--soft:light-dark(#5f5960,#b9adb3);--card:light-dark(#ffffff,#22181c);--line:light-dark(#ebe1dc,#3a2a30);--main:#1f2d3a;--gold:#7fdbff;--sand:light-dark(#f8ecdc,#2c2118);--teal:#1fb5a5;--tealink:light-dark(#0c7c71,#4fd8c9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,5vw,64px) max(5vw,18px)}
+.wrap{max-width:1080px;margin:0 auto}
+a{color:var(--tealink)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+
+<style>.photo{margin:0 0 16px;border-radius:18px;overflow:hidden;background:var(--sand);position:relative}.photo img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 8px;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.photo figcaption a{color:#fff;opacity:.85;font-size:12px}</style>
+</head>
+<body>
+<style>
+.hero{background:var(--main);color:#fff;position:relative;overflow:hidden}
+.hero .txt{position:relative;z-index:2;padding:clamp(26px,6vw,56px) max(5vw,18px) 0;max-width:1080px;margin:0 auto}
+.kicker{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:99px;font-size:14px;flex-wrap:wrap}
+.hero h1{font-size:clamp(40px,9vw,76px);font-weight:800;margin:14px 0 10px}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:580px;margin:0;color:#dce8f2;font-size:17px}
+.scene{display:block;width:100%;height:clamp(210px,40vw,420px);margin-top:-10px}
+.flag{animation:wave 3s ease-in-out infinite;transform-origin:center top}
+@keyframes wave{50%{transform:skewX(8deg) translateY(1px)}}
+.chips{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,18px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.chips a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:9px 15px;border-radius:99px;background:var(--card);border:1px solid var(--line);min-height:44px;display:inline-flex;align-items:center;gap:7px}
+.chips a b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--main);color:#fff;font-size:12px}
+.chips a.on{background:var(--main);color:#fff;border-color:var(--main)}.chips a.on b{background:var(--gold);color:var(--main)}
+</style>
+<style>
+.aur{animation:sway 9s ease-in-out infinite;transform-origin:600px 120px}
+.aur2{animation-duration:12s;animation-direction:reverse}
+@keyframes sway{50%{transform:translateX(40px) skewX(-6deg);opacity:.45}}
+.stars circle{animation:tw 3s ease-in-out infinite}.stars circle:nth-child(2n){animation-delay:1.3s}
+@keyframes tw{50%{opacity:.3}}
+.peng{animation:waddle 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.peng:nth-of-type(2){animation-delay:.4s}
+@keyframes waddle{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+</style>
+<header class="hero">
+  <div class="txt">
+    <span class="kicker"><b>Gyan Bharati School</b> · Continents exhibition · Antarctica</span>
+    <h1>Antarctica: the <span>frozen</span> continent</h1>
+    <p>Antarctica is the coldest, windiest, highest and driest continent. Nobody lives here for good, yet it holds most of the world's ice, millions of penguins and some of the strangest places on Earth. Tap, scroll and explore.</p>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration: green aurora lights over an icy plain at night, with penguins, the striped South Pole marker, a red research station and an iceberg in dark water">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2d3a"/><stop offset=".6" stop-color="#2b4a68"/><stop offset="1" stop-color="#5d83a6"/></linearGradient>
+      <linearGradient id="au" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ef0c8" stop-opacity="0"/><stop offset=".5" stop-color="#7ef0c8" stop-opacity=".75"/><stop offset="1" stop-color="#3fd1a8" stop-opacity="0"/></linearGradient>
+    </defs>
+    <rect width="1200" height="420" fill="url(#sky)"/>
+    <g class="stars" fill="#fff"><circle cx="240" cy="40" r="1.8"/><circle cx="330" cy="90" r="1.4"/><circle cx="430" cy="30" r="2"/><circle cx="560" cy="70" r="1.4"/><circle cx="690" cy="34" r="1.8"/><circle cx="800" cy="84" r="1.5"/><circle cx="900" cy="40" r="2"/><circle cx="980" cy="100" r="1.3"/></g>
+    <path class="aur" d="M150 160 C300 60 420 180 600 90 C760 10 880 150 1050 70 L1050 140 C880 220 760 90 600 170 C420 250 300 130 150 230Z" fill="url(#au)" opacity=".7"/>
+    <path class="aur aur2" d="M250 120 C400 40 520 140 700 60 C840 0 940 110 1100 50 L1100 100 C940 160 840 60 700 120 C520 200 400 100 250 170Z" fill="url(#au)" opacity=".5"/>
+    <path d="M0 290 L60 240 L110 270 L170 228 L240 280 L300 290Z" fill="#9fb3c8"/>
+    <path d="M0 284 C300 270 600 280 900 268 C1050 264 1150 272 1200 270 V420 H0Z" fill="#dfe9f3"/>
+    <path d="M760 336 H1200 V420 H760Z" fill="#284b6b"/>
+    <path d="M820 336 L840 280 L880 268 L920 290 L960 286 L980 336Z" fill="#f4f9ff"/><path d="M880 268 L920 290 L960 286 L980 336 L900 336Z" fill="#c9dcee"/>
+    <path d="M0 330 C200 318 420 332 640 326 C700 324 740 330 770 336 V420 H0Z" fill="#eef5fb"/>
+    <g><rect x="540" y="262" width="80" height="34" rx="3" fill="#d64545"/><rect x="548" y="296" width="6" height="22" fill="#6b7a8a"/><rect x="606" y="296" width="6" height="22" fill="#6b7a8a"/><rect x="552" y="270" width="14" height="10" fill="#ffe6a8"/><rect x="574" y="270" width="14" height="10" fill="#ffe6a8"/><rect x="596" y="270" width="14" height="10" fill="#ffe6a8"/><rect x="612" y="232" width="3" height="30" fill="#6b7a8a"/></g>
+    <g><rect x="466" y="268" width="8" height="58" fill="#fff"/><rect x="466" y="274" width="8" height="8" fill="#d64545"/><rect x="466" y="290" width="8" height="8" fill="#d64545"/><rect x="466" y="306" width="8" height="8" fill="#d64545"/><circle cx="470" cy="262" r="10" fill="#c7d3df"/><circle cx="467" cy="259" r="3" fill="#fff"/></g>
+    <g class="peng"><ellipse cx="300" cy="322" rx="13" ry="24" fill="#1b1f26"/><ellipse cx="303" cy="326" rx="8" ry="18" fill="#fff"/><circle cx="300" cy="296" r="9" fill="#1b1f26"/><path d="M306 300 l7 2 l-7 2Z" fill="#f2a541"/><ellipse cx="304" cy="306" rx="4" ry="3" fill="#ffc94d"/></g>
+    <g class="peng"><ellipse cx="340" cy="326" rx="12" ry="22" fill="#1b1f26"/><ellipse cx="343" cy="330" rx="7" ry="16" fill="#fff"/><circle cx="340" cy="302" r="8" fill="#1b1f26"/><path d="M346 305 l6 2 l-6 2Z" fill="#f2a541"/><ellipse cx="344" cy="311" rx="3.5" ry="2.5" fill="#ffc94d"/></g>
+    <g class="peng"><ellipse cx="372" cy="330" rx="8" ry="14" fill="#1b1f26"/><ellipse cx="374" cy="333" rx="5" ry="10" fill="#d9dee5"/><circle cx="372" cy="314" r="6" fill="#1b1f26"/></g>
+  </svg>
+</header>
+
+<nav class="chips" aria-label="Sections">
+  <a href="#map"><b>⌖</b>Map</a>
+  <a href="#pole" data-s="pole"><b>1</b>South Pole &amp; ice sheet</a>
+  <a href="#peninsula" data-s="peninsula"><b>2</b>Antarctic Peninsula</a>
+  <a href="#dry" data-s="dry"><b>3</b>Dry Valleys</a>
+  <a href="#india" data-s="india"><b>🇮🇳</b>India in Antarctica</a>
+  <a href="#quiz"><b>?</b>Quiz</a>
+</nav>
+
+<style>
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center}
+.mapbox{position:relative;border-radius:18px;box-shadow:0 14px 40px rgba(31,45,58,.2);aspect-ratio:1350/918;background:#9cc3e4;margin-top:22px}
+.mapbox img{width:100%;height:100%;display:block;border-radius:18px}
+.pin{position:absolute;transform:translate(-50%,-100%);border:0;background:none;padding:0;cursor:pointer;width:48px;height:56px}
+.pin span{position:absolute;left:50%;top:0;transform:translateX(-50%);width:38px;height:38px;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--main);border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.3);display:grid;place-items:center;transition:background .25s,scale .25s}
+.pin span i{rotate:45deg;font-style:normal;color:#fff;font:700 16px Sora,sans-serif}
+.pin.on span{background:var(--gold);scale:1.15}.pin.on span i{color:var(--main)}
+.pin:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+.pulse{position:absolute;left:50%;top:19px;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:var(--gold);opacity:.5;animation:pl 2s ease-out infinite}
+@keyframes pl{to{transform:scale(2.2);opacity:0}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--soft);margin-top:12px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.maptip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:16px;min-height:120px}
+.maptip h3{font-size:20px;margin-bottom:6px}.maptip p{margin:0 0 10px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;border:0;background:var(--main);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn:disabled{opacity:.45;cursor:default}
+.h2{font-size:clamp(30px,6vw,44px);margin-bottom:12px}
+.lead{color:var(--soft);font-size:17px;max-width:60ch;margin:0}
+.stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.stat3 div{background:var(--sand);border-radius:14px;padding:12px}
+.stat3 b{display:block;font:800 clamp(19px,4.4vw,28px) Sora,sans-serif;white-space:nowrap}
+.stat3 small{color:var(--soft);font-size:13px;line-height:1.3;display:block}
+@media(max-width:760px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.stn{position:absolute;transform:translate(-50%,-160%);background:#fff;color:#1d1a1c;font:600 11.5px Inter,sans-serif;padding:2px 7px;border-radius:99px;box-shadow:0 2px 6px rgba(0,0,0,.25);white-space:nowrap;pointer-events:none}
+</style>
+<section class="band" id="map">
+  <div class="wrap mapgrid">
+    <div class="rv">
+      <div class="mapbox" style="aspect-ratio:960/840">
+        <img src="antarctica_map.jpg" alt="Map of Antarctica seen from above the South Pole. A red star marks the South Pole in the centre, a blue outline marks the Antarctic Peninsula at the top left, a red dot marks the McMurdo Dry Valleys near the Ross Sea, and orange squares mark India's Maitri and Bharati stations" width="960" height="840">
+        <span class="stn" style="left:56.5%;top:9.9%">🇮🇳 Maitri</span>
+        <span class="stn" style="left:87.5%;top:40.3%">🇮🇳 Bharati</span>
+        <button class="pin" data-k="pole" style="left:49%;top:51.2%" aria-label="South Pole and ice sheet"><div class="pulse"></div><span><i>1</i></span></button>
+        <button class="pin" data-k="peninsula" style="left:11.5%;top:29%" aria-label="Antarctic Peninsula"><span><i>2</i></span></button>
+        <button class="pin" data-k="dry" style="left:56.3%;top:77.2%" aria-label="McMurdo Dry Valleys"><span><i>3</i></span></button>
+      </div>
+      <div class="legend"><span><i style="background:#d64545;width:10px;height:10px;border-radius:50%"></i>South Pole</span><span><i style="background:#1f8fb3"></i>Antarctic Peninsula</span><span><i style="background:#c0392b;width:10px;height:10px;border-radius:50%"></i>Dry Valleys</span><span><i style="background:#ff9933;width:10px;height:10px"></i>Indian stations</span></div>
+    </div>
+    <div class="rv">
+      <h2 class="h2">Where is Antarctica?</h2>
+      <p class="lead">Antarctica sits right over the South Pole, surrounded by the Southern Ocean. It is the fifth-largest continent, and almost all of it is buried under ice. No country owns it: under the Antarctic Treaty, it is shared for peace and science.</p>
+      <div class="stat3">
+        <div><b>14.2M km²</b><small>Area, about 4⅓ times India</small></div>
+        <div><b>−89.2 °C</b><small>Coldest temperature ever measured</small></div>
+        <div><b>1959</b><small>Antarctic Treaty: for peace and science only</small></div>
+      </div>
+      <div class="maptip" id="maptip" aria-live="polite"><h3>Tap a pin on the map</h3><p>Each pin opens a quick preview. Jump to the full story from there.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.feat{border-top:1px solid var(--line)}
+.fhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;margin-bottom:22px}
+.num{width:58px;height:58px;border-radius:16px;background:var(--main);color:var(--gold);display:grid;place-items:center;font:800 26px Sora,sans-serif}
+.tag{display:inline-block;font-size:14px;font-weight:600;color:var(--tealink);margin-bottom:6px}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:start}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.facts b{display:block;font:800 clamp(19px,4.4vw,26px) Sora,sans-serif;white-space:nowrap}
+.facts small{display:block;color:var(--soft);font-size:13px;line-height:1.35}
+.body p{margin:0 0 14px}
+.news{background:linear-gradient(135deg,color-mix(in srgb,var(--teal) 14%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--teal) 40%,var(--line));border-radius:18px;padding:18px 20px;margin-top:8px}
+.news .lab{display:flex;gap:8px;align-items:center;font-weight:700;color:var(--tealink);font-size:14px;margin-bottom:6px}
+.news .lab em{font-style:normal;background:var(--teal);color:#06302b;padding:2px 9px;border-radius:99px;font-size:13px}
+.news h3{font-size:19px;margin-bottom:8px}.news p{margin:0 0 10px}.news .src{font-size:13px;color:var(--soft);margin:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 10px 30px rgba(31,45,58,.07)}
+.panel+.panel{margin-top:14px}
+.panel h3{font-size:19px;margin-bottom:4px}.panel .hint{color:var(--soft);font-size:14px;margin:0 0 12px}
+.panel svg{display:block;width:100%;height:auto}
+.dyk{margin-top:16px;display:grid;gap:10px}
+.dyk button{all:unset;cursor:pointer;display:block;background:var(--sand);border-radius:14px;padding:14px 16px;min-height:44px}
+.dyk button:focus-visible{outline:3px solid var(--gold)}
+.dyk .q{font-weight:700}.dyk .a{display:block;max-height:0;overflow:hidden;opacity:0;transition:max-height .45s ease,opacity .35s ease,margin .3s}
+.dyk button[aria-expanded=true] .a{max-height:220px;opacity:1;margin-top:6px}
+.dyk .q::after{content:" +";color:var(--tealink)}.dyk button[aria-expanded=true] .q::after{content:" −"}
+input[type=range]{width:100%;height:44px;accent-color:var(--main);cursor:pointer}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.read div{background:var(--sand);border-radius:12px;padding:8px 10px}
+.read b{display:block;font:800 18px Sora,sans-serif;white-space:nowrap}.read small{color:var(--soft);font-size:12.5px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.seg button.on{background:var(--main);color:#fff;border-color:var(--main)}
+.cap{font-size:15px;margin:8px 0 0}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+#thermo .merc{transition:y .9s ease,height .9s ease}
+#sea .wat{transition:y .25s linear,height .25s linear}
+</style>
+<section class="band feat" id="pole" data-s="pole">
+  <div class="wrap">
+    <div class="fhead rv"><div class="num">1</div><div><span class="tag">Ice sheet · Covers almost all of Antarctica</span><h2 class="h2">The South Pole and the Ice Sheet</h2><p class="lead">Almost all of Antarctica is buried under one gigantic sheet of ice, on average about 2 km thick. Right in the middle, on top of the ice, is the South Pole: the bottom of the world.</p></div></div>
+    <div class="cols">
+      <div class="rv">
+        <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ceremonial_South_Pole.jpg?width=960" alt="The ceremonial South Pole marker surrounded by flags" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption><span>The ceremonial South Pole, ringed by flags</span><a href="https://commons.wikimedia.org/wiki/File:Ceremonial_South_Pole.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
+        <div class="facts">
+          <div><b>≈ 90%</b><small>Of all the ice on Earth</small></div>
+          <div><b>≈ 70%</b><small>Of Earth's fresh water is frozen here</small></div>
+          <div><b>4.8 km</b><small>The thickest ice, over half the height of Everest</small></div>
+          <div><b>2,835 m</b><small>Height of the South Pole, on top of the ice</small></div>
+        </div>
+        <div class="body">
+          <p>The ice sheet formed as snow piled up for millions of years and was squeezed into solid ice. It is so heavy that it pushes the rock beneath it down into the Earth. Slowly, the ice <b>flows</b> towards the coast like a very slow river, then breaks off into the sea as <b>icebergs</b>.</p>
+          <p>Surprisingly, inland Antarctica is a <b>desert</b>: very little new snow falls each year. Tiny bubbles of air trapped in the ice are like a time machine. By drilling ice cores, scientists can study Earth's climate going back about 800,000 years.</p>
+          <p>Roald Amundsen's team from Norway were the first people to reach the South Pole, on 14 December 1911, beating Robert Scott's British team by about five weeks. Today a research station stands there, with six months of daylight and six months of darkness each year.</p>
+        </div>
+        <div class="news">
+          <div class="lab">In the news <em>Sep–Nov 2026</em></div>
+          <h3>Sea ice around Antarctica shrinks again</h3>
+          <p>Every winter, the ocean around Antarctica freezes over, and the white area grows enormously. In 2026, the sea ice reached its winter peak on 14 September at about 17.59 million km², the third-lowest peak since satellites began watching. Then in October and November it dropped to record lows for the time of year. Between 1979 and 2014, Antarctic sea ice had actually been growing slowly, so scientists are working hard to understand the sudden change. Less sea ice is bad news for emperor penguins, which raise their chicks on it.</p>
+          <p class="src">Sources: <a href="https://science.nasa.gov/earth/earth-observatory/antarctic-sea-ice-grows-to-its-2026-maximum/">NASA Earth Observatory (2026)</a> · <a href="https://sciencedaily.com/releases/2026/10/261015073210.htm">ScienceDaily (15 Oct 2026)</a> · <a href="https://interestingengineering.com/science/antarctica-loses-500000-square-miles-ice">Interesting Engineering (Nov 2026)</a></p>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="panel">
+          <h3>How cold is cold?</h3>
+          <p class="hint">Tap a place to check the thermometer.</p>
+          <svg viewBox="0 0 320 200" aria-hidden="true" id="thermo">
+            <rect width="320" height="200" rx="12" fill="color-mix(in srgb,#dfe9f3 60%,var(--card))"/>
+            <rect x="140" y="14" width="40" height="160" rx="20" fill="#fff" stroke="#8aa0b6" stroke-width="2"/>
+            <circle cx="160" cy="176" r="18" fill="#2f8fd0"/>
+            <rect class="merc" id="merc" x="150" y="40" width="20" height="140" rx="10" fill="#2f8fd0"/>
+            <g font-family="Inter" font-size="10" fill="#1d1a1c" text-anchor="end">
+              <text x="132" y="34">+10 °C</text><text x="132" y="50">0 °C</text><text x="132" y="98">−30 °C</text><text x="132" y="146">−60 °C</text><text x="132" y="178">−80 °C</text>
+            </g>
+            <g stroke="#8aa0b6"><path d="M136 30 h6 M136 46 h6 M136 94 h6 M136 142 h6 M136 174 h6"/></g>
+            <text id="tval" x="200" y="100" font-family="Sora" font-size="24" font-weight="800" fill="#1d1a1c">5 °C</text>
+          </svg>
+          <div class="seg" id="cbtn" style="margin:10px 0 0"></div>
+          <p class="cap" id="ccap" aria-live="polite"></p>
+        </div>
+        <div class="panel">
+          <h3>What if all the ice melted?</h3>
+          <p class="hint">Drag to raise the sea. If every bit of Antarctic ice melted, seas would rise about 58 m.</p>
+          <svg viewBox="0 0 320 200" aria-hidden="true" id="sea">
+            <rect width="320" height="200" rx="12" fill="color-mix(in srgb,#cfe6f7 70%,var(--card))"/>
+            <path d="M0 186 H320 V200 H0Z" fill="#c9b48a"/>
+            <path d="M206 186 L214 26 L222 26 L230 186Z" fill="#b5653a"/><path d="M210 140 h16 M211 100 h14 M212 64 h12" stroke="#7a3d1e" stroke-width="2"/>
+            <text x="218" y="20" text-anchor="middle" font-family="Inter" font-size="9.5" font-weight="700" fill="#1d1a1c">Qutub Minar 73 m</text>
+            <path d="M60 186 V168 L76 156 L92 168 V186Z" fill="#e9e3d6" stroke="#8a7a68"/><text x="76" y="150" text-anchor="middle" font-family="Inter" font-size="9" fill="#1d1a1c">House 7 m</text>
+            <g fill="#3d2f2a"><circle cx="130" cy="176" r="2.5"/><rect x="128.5" y="178.5" width="3" height="7.5"/></g>
+            <rect class="wat" id="wat" x="0" y="186" width="320" height="0" fill="#2f8fd0" opacity=".55"/>
+            <text id="sval" x="14" y="24" font-family="Sora" font-size="18" font-weight="800" fill="#1d1a1c">+0 m</text>
+          </svg>
+          <input type="range" id="rise" min="0" max="58" value="0" aria-label="Sea level rise in metres">
+          <p class="cap" id="scap" aria-live="polite">This would take thousands of years. But even a rise of 1 m would flood many low coasts, so scientists watch the ice closely.</p>
+        </div>
+        <div class="dyk">
+          <button aria-expanded="false"><span class="q">Which way is north at the South Pole?</span><span class="a">Every way! Wherever you face at the South Pole, you are facing north. There is no east, west or south.</span></button>
+          <button aria-expanded="false"><span class="q">Is Antarctica really a desert?</span><span class="a">Yes! A desert is a place that gets very little rain or snow, not a hot place. Inland Antarctica gets less new snow each year than many hot deserts get rain, so it is the largest desert on Earth.</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#berg .wtr{transition:opacity .8s ease}
+#berg .lbl{transition:opacity .6s ease}
+.bar{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr);gap:8px;align-items:center;font-size:14px}
+.bars{display:grid;gap:9px}
+.bar .tr{background:var(--line);border-radius:99px;height:22px;overflow:hidden}
+.bar .tr i{display:block;height:100%;width:0;border-radius:99px;background:#5c7a99;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.bar.kid .tr i{background:#ff9933}
+.bar small{display:block;color:var(--soft);font-size:12.5px}
+</style>
+<section class="band feat" id="peninsula" data-s="peninsula" style="background:color-mix(in srgb,var(--sand) 45%,var(--bg))">
+  <div class="wrap">
+    <div class="fhead rv"><div class="num">2</div><div><span class="tag">Peninsula · Pointing towards South America</span><h2 class="h2">The Antarctic Peninsula</h2><p class="lead">A long, mountainous arm of land reaching north towards South America. It is the mildest and busiest part of Antarctica, full of penguins, seals, whales and giant icebergs.</p></div></div>
+    <div class="cols">
+      <div class="rv">
+        <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Antarctic_adelie_penguins_(js)_21.jpg?width=960" alt="Adélie penguins on the ice in Antarctica" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption><span>Adélie penguins in Antarctica</span><a href="https://commons.wikimedia.org/wiki/File:Antarctic_adelie_penguins_(js)_21.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
+        <div class="facts">
+          <div><b>≈ 1,300 km</b><small>Length of the peninsula</small></div>
+          <div><b>≈ 800 km</b><small>Drake Passage: the sea gap to South America</small></div>
+          <div><b>2</b><small>Kinds of flowering plants, the only ones in Antarctica</small></div>
+          <div><b>3</b><small>Main penguin kinds: Adélie, chinstrap and gentoo</small></div>
+        </div>
+        <div class="body">
+          <p>The peninsula's mountains are like a continuation of South America's <b>Andes</b>, linked under the sea. Its tip is the closest part of Antarctica to any other continent, so most scientists and tourists arrive here by ship, after crossing the stormy Drake Passage.</p>
+          <p>The cold sea here is full of <b>krill</b>, tiny shrimp-like animals that feed penguins, seals and huge whales. Many countries have research stations here.</p>
+          <p>The peninsula is one of the <b>fastest-warming</b> places on Earth. Glaciers are shrinking, and ice shelves, the floating edges of the ice sheet, have collapsed. Gentoo penguins, which can eat many kinds of food, are spreading south, while Adélie and chinstrap penguins, which depend on sea ice and krill, are declining.</p>
+        </div>
+        <div class="news">
+          <div class="lab">In the news <em>Apr 2026</em></div>
+          <h3>Goodbye to the world's biggest iceberg</h3>
+          <p>Iceberg A23a broke off the Filchner-Ronne Ice Shelf in 1986. At around 3,500 km², it was bigger than Goa. After decades stuck on the seabed, it finally drifted north past the tip of the Antarctic Peninsula, towards the island of South Georgia. There, warmer water melted it fast. By early 2026 it was covered in pools of blue meltwater, and by March it had shrunk to about 180 km², only a few percent of its old size. In April 2026, NASA announced the end of its journey of nearly 40 years.</p>
+          <p class="src">Sources: <a href="https://science.nasa.gov/earth/earth-observatory/megaberg-ends-its-long-odyssey-at-sea/">NASA Earth Observatory (Apr 2026)</a> · <a href="https://theprint.in/environment/goa-russia-worlds-largest-iceberg-a23a-disappears-40-years/2983166/">ThePrint (10 Jul 2026)</a> · <a href="https://www.geo.tv/latest/659831-worlds-largest-iceberg-a-23a-breaks-apart-ahead-of-its-40th-birthday">Geo News (Apr 2026)</a></p>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="panel">
+          <h3>The tip of the iceberg</h3>
+          <p class="hint">An iceberg floats with most of its ice hidden. Dive under to see.</p>
+          <svg viewBox="0 0 320 210" aria-hidden="true" id="berg">
+            <rect width="320" height="210" rx="12" fill="#bfe0f5"/>
+            <path d="M120 64 L140 40 L170 34 L196 52 L206 64Z" fill="#f4f9ff" stroke="#9cc1dd"/>
+            <path d="M120 64 L206 64 L236 100 L250 150 L224 196 L150 204 L96 176 L84 120 L100 84Z" fill="#cfe6f7" stroke="#9cc1dd"/>
+            <rect x="0" y="64" width="320" height="146" fill="#2f6f9f" opacity=".55"/>
+            <rect class="wtr" id="wtr" x="0" y="64" width="320" height="146" fill="#1a4466" opacity=".97"/>
+            <path d="M0 64 C40 60 80 68 120 64 M206 64 C250 60 290 68 320 64" stroke="#fff" stroke-width="2" fill="none"/>
+            <text class="lbl" x="308" y="44" text-anchor="end" font-family="Inter" font-size="11" font-weight="700" fill="#1d1a1c">≈ 1/10 above</text>
+            <text class="lbl" id="below" x="308" y="200" text-anchor="end" font-family="Inter" font-size="11" font-weight="700" fill="#fff" opacity="0">≈ 9/10 below</text>
+          </svg>
+          <button class="btn" id="dive" style="margin-top:12px">Dive under the water 🤿</button>
+          <p class="cap" id="bcap" aria-live="polite">From a ship, you only see the top of an iceberg.</p>
+        </div>
+        <div class="panel" id="pset">
+          <h3>How tall are penguins?</h3>
+          <p class="hint">Antarctic penguins compared with a 10-year-old student.</p>
+          <div class="bars" id="pbars"></div>
+        </div>
+        <div class="dyk">
+          <button aria-expanded="false"><span class="q">Do polar bears eat penguins?</span><span class="a">Never! Polar bears live only in the Arctic, at the top of the world. Penguins live in the south. They never meet, except in zoos.</span></button>
+          <button aria-expanded="false"><span class="q">Why is it called a "chinstrap" penguin?</span><span class="a">It has a thin black line under its chin, like the strap of a helmet. Its loud calls fill the busy colonies along the peninsula.</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#falls .rust{transition:fill 2.4s ease,stroke 2.4s ease}
+</style>
+<section class="band feat" id="dry" data-s="dry">
+  <div class="wrap">
+    <div class="fhead rv"><div class="num">3</div><div><span class="tag">Ice-free valleys · Beside the Ross Sea</span><h2 class="h2">The McMurdo Dry Valleys</h2><p class="lead">On the iciest continent, there are valleys with almost no ice or snow at all. The McMurdo Dry Valleys are among the coldest, driest deserts on Earth, and look more like Mars than Antarctica.</p></div></div>
+    <div class="cols">
+      <div class="rv">
+        <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mummified_Seal_Carcas_in_McMurdo_Dry_Valleys.jpg?width=960" alt="A mummified seal lying on bare gravel in the McMurdo Dry Valleys" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption><span>A mummified seal: the cold, dry air preserves it for centuries</span><a href="https://commons.wikimedia.org/wiki/File:Mummified_Seal_Carcas_in_McMurdo_Dry_Valleys.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
+        <div class="facts">
+          <div><b>≈ 4,800 km²</b><small>The largest ice-free area in Antarctica</small></div>
+          <div><b>≈ −20 °C</b><small>Average temperature over a year</small></div>
+          <div><b>≈ 300 km/h</b><small>Strongest winds rushing down the valleys</small></div>
+          <div><b>5 storeys</b><small>Height of the red Blood Falls</small></div>
+        </div>
+        <div class="body">
+          <p>Why is there no ice? The <b>Transantarctic Mountains</b> block the ice sheet from flowing in. Very little snow falls, and fierce <b>katabatic winds</b> (cold, heavy air sliding down from the ice sheet) warm up and dry out as they rush downhill. Any snow that lands turns straight into water vapour without melting.</p>
+          <p>Scientists say this is the most <b>Mars-like</b> place on Earth, and NASA tested equipment here before sending it to Mars. Yet life survives: microbes hide inside rocks, mosses grow by summer streams, and frozen lakes have liquid water under thick ice lids.</p>
+          <p>At the edge of Taylor Glacier pours <b>Blood Falls</b>: very salty water full of iron flows out from under the ice. When the iron meets the air, it rusts and stains the ice blood-red.</p>
+        </div>
+        <div class="news">
+          <div class="lab">In the news <em>3 Aug 2026</em></div>
+          <h3>Blood Falls hides life from a lost ocean</h3>
+          <p>A study in the journal <i>Nature Geoscience</i> analysed 167 samples of water, mud and air from around Blood Falls and the Dry Valleys. In the red water, 60–80% of the diatoms (tiny algae) were kinds that live in the sea, but these were not found in the nearby lakes, streams or air. This supports the idea that the salty water is ancient <b>seawater</b>: it flooded Taylor Valley during a warm period long ago, then was trapped beneath the advancing Taylor Glacier. Even more surprising, the tiny organisms seem to still be alive and active.</p>
+          <p class="src">Sources: <a href="https://www.natureasia.com/en/info/press-releases/detail/9404">Nature Asia (Aug 2026)</a> · <a href="https://www.jcvi.org/media-center/ancient-marine-life-may-be-hiding-antarcticas-blood-falls">J. Craig Venter Institute (3 Aug 2026)</a> · <a href="https://www.earth.com/news/red-water-oxidizing-evidence-of-living-organisms-linked-ocean-that-disappeared/">Earth.com (6 Aug 2026)</a></p>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="panel">
+          <h3>Watch Blood Falls turn red</h3>
+          <p class="hint">The water is not red when it comes out from under the ice. Tap to let it meet the air.</p>
+          <svg viewBox="0 0 320 200" aria-hidden="true" id="falls">
+            <rect width="320" height="200" rx="12" fill="#cfe3f3"/>
+            <path d="M0 40 H320 V130 H0Z" fill="#eef6fd"/>
+            <path d="M0 40 H320 M0 62 H320 M0 86 H320 M0 108 H320" stroke="#c4d9ec" stroke-width="2"/>
+            <path d="M0 130 H320 V200 H0Z" fill="#9a8f84"/>
+            <ellipse cx="160" cy="170" rx="120" ry="20" fill="#dbe9f5"/>
+            <path class="rust" id="fall" d="M146 96 C140 110 150 120 144 130 C140 142 152 152 160 168 C168 152 180 142 176 130 C170 120 180 110 174 96Z" fill="#e8dcc0"/>
+            <ellipse class="rust" id="stain" cx="160" cy="170" rx="54" ry="10" fill="#e8dcc0"/>
+            <rect x="146" y="90" width="28" height="8" rx="4" fill="#6a5d52"/>
+            <text x="160" y="28" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700" fill="#1d1a1c">Taylor Glacier</text>
+          </svg>
+          <button class="btn" id="air" style="margin-top:12px">Let it meet the air 🌬</button>
+          <p class="cap" id="fcap" aria-live="polite">Under the glacier there is no oxygen, so the iron in the salty water stays dissolved and nearly colourless.</p>
+        </div>
+        <div class="dyk">
+          <button aria-expanded="false"><span class="q">What is the volcano you can see from here?</span><span class="a">Mount Erebus (3,794 m), the world's southernmost active volcano. It has had a lake of bubbling lava in its crater since at least 1972, surrounded by ice!</span></button>
+          <button aria-expanded="false"><span class="q">Can water stay liquid at −40 °C?</span><span class="a">Yes, if it is salty enough! Don Juan Pond, in the Dry Valleys, is one of the saltiest bodies of water on Earth. It almost never freezes, even in the deep Antarctic winter.</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ind{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.ind div{background:var(--card);border:1px solid var(--line);border-top:5px solid #ff9933;border-radius:16px;padding:14px}
+.ind b{display:block;font:800 19px Sora,sans-serif}.ind em{font-style:normal;color:var(--tealink);font-weight:700;font-size:14px}
+.ind p{margin:6px 0 0;font-size:14.5px;color:var(--soft)}
+.ind div.star{border-top-color:#138808;background:color-mix(in srgb,#ff9933 10%,var(--card))}
+@media(max-width:820px){.ind{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.ind{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band feat" id="india" data-s="india" style="background:color-mix(in srgb,#ff9933 7%,var(--bg))">
+  <div class="wrap">
+    <div class="fhead rv"><div class="num">🇮🇳</div><div><span class="tag">Indian Antarctic Programme · Since 1981</span><h2 class="h2">India in Antarctica</h2><p class="lead">India sent its first expedition to Antarctica in 1981. Since then, Indian scientists have studied the ice, weather, rocks and wildlife there every year.</p></div></div>
+    <div class="ind rv">
+      <div><b>Dakshin Gangotri</b><em>1983</em><p>India's first base in Antarctica. It was slowly buried by snow and ice, and later used as a supply base.</p></div>
+      <div><b>Maitri</b><em>1989</em><p>Built in the rocky Schirmacher Oasis. Scientists live and work here all year, next to a freshwater lake named Lake Priyadarshini.</p></div>
+      <div class="star"><b>Bharati</b><em>2012</em><p>India's newest station, in the Larsemann Hills. Bharati, just like Gyan Bharati! 🎉</p></div>
+      <div><b>Maitri II</b><em>Planned</em><p>A modern new station to replace the old Maitri. The government told Parliament in December 2025 that it should be finished by 2032.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.quiz{background:var(--main);color:#fff}
+.quiz .h2{color:#fff}.quiz .lead{color:#d0dde8}
+.qcard{max-width:640px;margin-top:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:20px}
+.qtop{display:flex;justify-content:space-between;font-size:14px;color:#d0dde8;margin-bottom:8px}
+.qcard h3{font-size:clamp(19px,4.5vw,23px);margin-bottom:14px}
+.opts{display:grid;gap:10px}
+.opts button{min-height:50px;text-align:left;padding:10px 16px;border-radius:14px;border:2px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.opts button:hover{border-color:var(--gold)}
+.opts button.ok{background:#1fb5a5;border-color:#1fb5a5;color:#06302b}.opts button.no{background:#c0584a;border-color:#c0584a}
+.opts button:disabled{cursor:default}
+.why{margin:12px 0 0;color:#eef4f9;min-height:24px}
+.qbar{height:6px;background:rgba(255,255,255,.15);border-radius:99px;margin-bottom:14px;overflow:hidden}.qbar i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.qnext{margin-top:14px;background:var(--gold);color:var(--main)}
+footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:grid;gap:8px}
+</style>
+<section class="band quiz" id="quiz">
+  <div class="wrap">
+    <h2 class="h2 rv">Quick quiz: how much do you remember?</h2>
+    <p class="lead rv">Six questions. Tap an answer to check it.</p>
+    <div class="qcard rv" id="qcard" aria-live="polite"></div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <p style="margin:0"><b style="color:var(--ink)">Gyan Bharati School · Continents exhibition · Antarctica</b>. Facts are commonly cited approximate figures. News was checked up to 10 December 2026. The map shows approximate positions, with outlines simplified.</p>
+    <p style="margin:0">Map drawn from public shaded-relief and boundary data. Illustrations made for this page. Photos from Wikimedia Commons.</p>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>rvObs.observe(el));
+const chips=$$('.chips a[data-s]');
+const secObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)chips.forEach(c=>c.classList.toggle('on',c.dataset.s===e.target.dataset.s))}),{rootMargin:'-45% 0px -50% 0px'});
+$$('section[data-s]').forEach(s=>secObs.observe(s));
+
+const tips={pole:{t:'1 · South Pole and ice sheet',d:'The bottom of the world, in the middle of an ice sheet that holds about 90% of all the ice on Earth.'},
+ peninsula:{t:'2 · Antarctic Peninsula',d:'A long arm of mountains pointing towards South America, full of penguins, whales and icebergs.'},
+ dry:{t:'3 · McMurdo Dry Valleys',d:'Ice-free valleys that look like Mars, home to the blood-red Blood Falls.'}};
+const tip=$('#maptip');
+$$('.pin').forEach(p=>p.addEventListener('click',()=>{
+  $$('.pin').forEach(x=>x.classList.toggle('on',x===p));const o=tips[p.dataset.k];tip.innerHTML='';
+  const h=document.createElement('h3');h.textContent=o.t;const d=document.createElement('p');d.textContent=o.d;
+  const a=document.createElement('a');a.className='btn';a.href='#'+p.dataset.k;a.textContent='Read the full story →';tip.append(h,d,a);
+  const pl=$('.pulse');if(pl)pl.remove()}));
+$$('.dyk button').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')));
+
+/* thermometer: +10 °C at y=30, -80 °C at y=174 */
+const TH=[['Delhi winter morning',5,'#f2a541','A chilly winter morning in Delhi is about 5 °C.'],
+ ['Home freezer',-18,'#5fb0e8','Your freezer at home is about −18 °C, cold enough to keep ice cream frozen.'],
+ ['Drass, Ladakh',-60,'#2f8fd0','Drass in Ladakh, one of the coldest places where people live in India, has dropped to about −60 °C.'],
+ ['Vostok, Antarctica',-89.2,'#5a4fcf','On 21 July 1983, Vostok Station in Antarctica recorded −89.2 °C, the coldest temperature ever measured by a thermometer on Earth.']];
+$('#cbtn').innerHTML=TH.map((t,i)=>`<button data-c="${i}">${t[0]}</button>`).join('');
+function cold(i){const t=TH[i],y=Math.min(30+(10-t[1])*1.6,176);const m=$('#merc');m.setAttribute('y',y.toFixed(1));m.setAttribute('height',(194-y).toFixed(1));m.setAttribute('fill',t[2]);
+  $('#tval').textContent=(t[1]>0?'+':'')+t[1].toString().replace('-','−')+' °C';$('#ccap').textContent=t[3];
+  $$('#cbtn button').forEach((b,j)=>b.classList.toggle('on',j===i))}
+$$('#cbtn button').forEach(b=>b.addEventListener('click',()=>cold(+b.dataset.c)));cold(0);
+
+/* sea level: 1 m = 2.19 px (73 m tower = 160 px) */
+function rise(){const h=+$('#rise').value,px=h*2.19,w=$('#wat');w.setAttribute('y',(186-px).toFixed(1));w.setAttribute('height',px.toFixed(1));$('#sval').textContent='+'+h+' m';
+  let m;if(h===0)m='This would take thousands of years. But even a rise of 1 m would flood many low coasts, so scientists watch the ice closely.';
+  else if(h<7)m=`At +${h} m, beaches, ports and low coastal towns would be under water.`;
+  else if(h<40)m=`At +${h} m, a whole house would be covered, and big coastal cities would flood.`;
+  else m=`At +${h} m, the sea would reach most of the way up the 73 m Qutub Minar. Antarctica's ice holds an enormous amount of water!`;
+  $('#scap').textContent=m}
+$('#rise').addEventListener('input',rise);
+
+/* iceberg */
+let under=false;
+$('#dive').addEventListener('click',()=>{under=!under;$('#wtr').style.opacity=under?.15:.97;$('#below').style.opacity=under?1:0;
+  $('#dive').textContent=under?'Back to the surface ⬆':'Dive under the water 🤿';
+  $('#bcap').textContent=under?'Surprise! About nine-tenths of an iceberg is hidden under the water, because ice is only a little lighter than seawater. That’s why ships must keep well away.':'From a ship, you only see the top of an iceberg.'});
+
+/* penguin heights */
+const PG=[['Student (10 yrs)',138,'kid'],['Emperor penguin',115,''],['Gentoo penguin',80,''],['Chinstrap penguin',72,''],['Adélie penguin',70,'']];
+$('#pbars').innerHTML=PG.map(p=>`<div class="bar ${p[2]}"><div><b>${p[0]}</b><small>≈ ${p[1]} cm</small></div><div class="tr"><i data-w="${(p[1]/138*100).toFixed(1)}"></i></div></div>`).join('');
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){$$('#pbars i').forEach(i=>i.style.width=i.dataset.w+'%');o.disconnect()}}),{threshold:.4}).observe($('#pset'));
+
+/* blood falls */
+let red=false;
+$('#air').addEventListener('click',()=>{red=!red;['#fall','#stain'].forEach(s=>$(s).setAttribute('fill',red?'#9b2d1f':'#e8dcc0'));
+  $('#air').textContent=red?'Reset ↺':'Let it meet the air 🌬';
+  $('#fcap').textContent=red?'The iron reacts with oxygen in the air and rusts, just like an old nail, staining the ice blood-red. No blood involved!':'Under the glacier there is no oxygen, so the iron in the salty water stays dissolved and nearly colourless.'});
+
+/* quiz */
+const Q=[
+ {q:'About how much of all the ice on Earth is in Antarctica?',o:['10%','About 90%','About half','25%'],a:1,w:'The Antarctic ice sheet holds about 90% of the world’s ice.'},
+ {q:'Standing at the South Pole, which way are you facing?',o:['South','North, whichever way you turn','East','West'],a:1,w:'Every direction from the South Pole points north!'},
+ {q:'Which animal would you NOT find in Antarctica?',o:['Penguin','Seal','Polar bear','Whale'],a:2,w:'Polar bears live only in the Arctic, at the other end of the Earth.'},
+ {q:'How much of an iceberg is hidden under water?',o:['None','About half','About nine-tenths','All of it'],a:2,w:'Only about one-tenth shows above the surface.'},
+ {q:'Why is Blood Falls red?',o:['Penguin blood','Iron in salty water rusting in the air','Red paint','Hot lava'],a:1,w:'Iron-rich water rusts as soon as it meets the oxygen in the air.'},
+ {q:'Which of these is an Indian research station in Antarctica?',o:['Chandrayaan','Bharati','Gaganyaan','Agni'],a:1,w:'Bharati opened in 2012, joining Maitri. Just like Gyan Bharati!'}];
+let qi=0,score=0;
+function renderQ(){const c=$('#qcard');c.innerHTML='';
+  if(qi===Q.length){const h=document.createElement('h3');h.textContent=`You scored ${score} out of ${Q.length}!`;
+    const p=document.createElement('p');p.className='why';p.textContent=score===Q.length?'Perfect! You are an Antarctica expert.':score>=4?'Great job. Scroll up to find the ones you missed.':'Good try! Explore the page and have another go.';
+    const b=document.createElement('button');b.className='btn qnext';b.textContent='Play again ↺';b.onclick=()=>{qi=0;score=0;renderQ()};c.append(h,p,b);return}
+  const it=Q[qi];
+  c.innerHTML=`<div class="qbar"><i style="width:${qi/Q.length*100}%"></i></div><div class="qtop"><span>Question ${qi+1} of ${Q.length}</span><span>Score ${score}</span></div>`;
+  const h=document.createElement('h3');h.textContent=it.q;const o=document.createElement('div');o.className='opts';const why=document.createElement('p');why.className='why';
+  it.o.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{
+    const all=[...o.children];all.forEach(x=>x.disabled=true);all[it.a].classList.add('ok');
+    if(i===it.a){score++;why.textContent='✓ Correct! '+it.w}else{b.classList.add('no');why.textContent='✗ Not quite. '+it.w}
+    const n=document.createElement('button');n.className='btn qnext';n.textContent=qi===Q.length-1?'See my score':'Next question →';n.onclick=()=>{qi++;renderQ()};c.appendChild(n);n.focus({preventScroll:true})};o.appendChild(b)});
+  c.append(h,o,why)}
+renderQ();
+}
+</script>
+</body>
+</html>
