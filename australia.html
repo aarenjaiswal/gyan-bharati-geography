@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Australia: Great Barrier Reef, Uluru, Great Victoria Desert</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a lively, confident exhibition guide for school visitors on their phones.
+   IDEA: from the blue reef to the red heart: coral, a sacred rock and a sea of red dunes.
+   PICTURE: a sunset scene of Uluru glowing on red sand with Kata Tjuta behind, then a tappable relief map.
+   COLOUR and TYPE: outback ochre (dominant), reef aqua (support), sand orange (accent); Sora + Inter.
+   LAYOUT: hero scene → map with pins → three feature chapters → quiz → footer; one column on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf9,#160f12);--ink:light-dark(#1d1a1c,#f3eef0);--soft:light-dark(#5f5960,#b9adb3);--card:light-dark(#ffffff,#22181c);--line:light-dark(#ebe1dc,#3a2a30);--main:#9a3412;--gold:#38c6d9;--sand:light-dark(#f8ecdc,#2c2118);--teal:#1fb5a5;--tealink:light-dark(#0c7c71,#4fd8c9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,5vw,64px) max(5vw,18px)}
+.wrap{max-width:1080px;margin:0 auto}
+a{color:var(--tealink)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+
+<style>.photo{margin:0 0 16px;border-radius:18px;overflow:hidden;background:var(--sand);position:relative}.photo img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 8px;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.photo figcaption a{color:#fff;opacity:.85;font-size:12px}</style>
+</head>
+<body>
+<style>
+.hero{background:var(--main);color:#fff;position:relative;overflow:hidden}
+.hero .txt{position:relative;z-index:2;padding:clamp(26px,6vw,56px) max(5vw,18px) 0;max-width:1080px;margin:0 auto}
+.kicker{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:99px;font-size:14px;flex-wrap:wrap}
+.hero h1{font-size:clamp(40px,9vw,76px);font-weight:800;margin:14px 0 10px}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:580px;margin:0;color:#fbe3d6;font-size:17px}
+.scene{display:block;width:100%;height:clamp(210px,40vw,420px);margin-top:-10px}
+.flag{animation:wave 3s ease-in-out infinite;transform-origin:center top}
+@keyframes wave{50%{transform:skewX(8deg) translateY(1px)}}
+.chips{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,18px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.chips a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:9px 15px;border-radius:99px;background:var(--card);border:1px solid var(--line);min-height:44px;display:inline-flex;align-items:center;gap:7px}
+.chips a b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--main);color:#fff;font-size:12px}
+.chips a.on{background:var(--main);color:#fff;border-color:var(--main)}.chips a.on b{background:var(--gold);color:var(--main)}
+</style>
+<style>
+.glow{animation:glow 6s ease-in-out infinite}
+@keyframes glow{50%{fill:#de5a26}}
+.bird{animation:fly 9s ease-in-out infinite}
+@keyframes fly{50%{transform:translate(60px,-14px)}}
+</style>
+<header class="hero">
+  <div class="txt">
+    <span class="kicker"><b>Gyan Bharati School</b> · Continents exhibition · Australia</span>
+    <h1>Australia: reef, <span>rock</span> and red sand</h1>
+    <p>Australia is home to the biggest coral reef on Earth, a giant red rock sacred to its first people, and a desert of red dunes bigger than most countries. Tap, scroll and explore.</p>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration: Uluru glowing red at sunset on flat red desert, with the domes of Kata Tjuta in the distance and spinifex grass in front">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a3412"/><stop offset=".55" stop-color="#f08a3c"/><stop offset="1" stop-color="#ffd27a"/></linearGradient>
+      <linearGradient id="rk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#5a1a06" stop-opacity=".35"/></linearGradient>
+    </defs>
+    <rect width="1200" height="420" fill="url(#sky)"/>
+    <circle cx="960" cy="236" r="50" fill="#fff1c4" opacity=".9"/>
+    <g class="bird" fill="none" stroke="#5a1a06" stroke-width="3" stroke-linecap="round"><path d="M610 110 q10 -8 20 0 q10 -8 20 0"/><path d="M670 140 q8 -6 16 0 q8 -6 16 0"/></g>
+    <path d="M120 300 C126 270 150 262 166 278 C172 252 204 248 214 272 C224 256 252 258 260 282 C270 268 292 272 296 300Z" fill="#a94a2c" opacity=".75"/>
+    <path class="glow" d="M380 302 C390 252 420 216 472 206 C560 192 700 190 790 200 C836 206 858 242 870 302Z" fill="#c2461c"/>
+    <path d="M380 302 C390 252 420 216 472 206 C560 192 700 190 790 200 C836 206 858 242 870 302Z" fill="url(#rk)"/>
+    <path d="M470 212 C474 250 468 280 474 300 M540 200 C546 240 540 276 548 300 M620 196 C624 236 618 272 626 300 M700 196 C706 236 700 276 708 300 M770 200 C776 240 772 276 780 300" stroke="#8e2f10" stroke-width="3" fill="none" opacity=".45"/>
+    <path d="M0 300 H1200 V420 H0Z" fill="#d0652b"/>
+    <path d="M0 340 C200 320 400 352 600 338 C800 326 1000 352 1200 334 V420 H0Z" fill="#b44f20"/>
+    <g stroke="#7a8a3a" stroke-width="3" stroke-linecap="round"><path d="M240 330 l-10 -18 M240 330 l0 -22 M240 330 l10 -18 M250 332 l-6 -16"/><path d="M430 346 l-10 -18 M430 346 l0 -22 M430 346 l10 -18"/><path d="M680 344 l-10 -18 M680 344 l0 -22 M680 344 l10 -18 M690 346 l8 -14"/><path d="M900 330 l-10 -18 M900 330 l0 -22 M900 330 l10 -18"/><path d="M1060 342 l-10 -18 M1060 342 l0 -22 M1060 342 l10 -18"/></g>
+    <g><rect x="1000" y="280" width="6" height="40" fill="#5a3a20"/><ellipse cx="1003" cy="276" rx="30" ry="14" fill="#6f7d3a"/></g>
+  </svg>
+</header>
+
+<nav class="chips" aria-label="Sections">
+  <a href="#map"><b>⌖</b>Map</a>
+  <a href="#reef" data-s="reef"><b>1</b>Great Barrier Reef</a>
+  <a href="#uluru" data-s="uluru"><b>2</b>Uluru</a>
+  <a href="#gvd" data-s="gvd"><b>3</b>Great Victoria Desert</a>
+  <a href="#quiz"><b>?</b>Quiz</a>
+</nav>
+
+<style>
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center}
+.mapbox{position:relative;border-radius:18px;box-shadow:0 14px 40px rgba(154,52,18,.2);aspect-ratio:1350/918;background:#9cc3e4;margin-top:22px}
+.mapbox img{width:100%;height:100%;display:block;border-radius:18px}
+.pin{position:absolute;transform:translate(-50%,-100%);border:0;background:none;padding:0;cursor:pointer;width:48px;height:56px}
+.pin span{position:absolute;left:50%;top:0;transform:translateX(-50%);width:38px;height:38px;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--main);border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.3);display:grid;place-items:center;transition:background .25s,scale .25s}
+.pin span i{rotate:45deg;font-style:normal;color:#fff;font:700 16px Sora,sans-serif}
+.pin.on span{background:var(--gold);scale:1.15}.pin.on span i{color:var(--main)}
+.pin:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+.pulse{position:absolute;left:50%;top:19px;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:var(--gold);opacity:.5;animation:pl 2s ease-out infinite}
+@keyframes pl{to{transform:scale(2.2);opacity:0}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--soft);margin-top:12px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.maptip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:16px;min-height:120px}
+.maptip h3{font-size:20px;margin-bottom:6px}.maptip p{margin:0 0 10px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;border:0;background:var(--main);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn:disabled{opacity:.45;cursor:default}
+.h2{font-size:clamp(30px,6vw,44px);margin-bottom:12px}
+.lead{color:var(--soft);font-size:17px;max-width:60ch;margin:0}
+.stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.stat3 div{background:var(--sand);border-radius:14px;padding:12px}
+.stat3 b{display:block;font:800 clamp(19px,4.4vw,28px) Sora,sans-serif;white-space:nowrap}
+.stat3 small{color:var(--soft);font-size:13px;line-height:1.3;display:block}
+@media(max-width:760px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="map">
+  <div class="wrap mapgrid">
+    <div class="rv">
+      <div class="mapbox" style="aspect-ratio:1350/1110">
+        <img src="australia_map.jpg" alt="Shaded relief map of Australia with the Great Barrier Reef as a dashed blue line off the north-east coast, Uluru as a dot in the centre, and the Great Victoria Desert shaded orange in the south-west" width="1350" height="1110">
+        <button class="pin" data-k="reef" style="left:83.1%;top:29.5%" aria-label="Great Barrier Reef"><div class="pulse"></div><span><i>1</i></span></button>
+        <button class="pin" data-k="uluru" style="left:44.5%;top:46.9%" aria-label="Uluru"><span><i>2</i></span></button>
+        <button class="pin" data-k="gvd" style="left:30.7%;top:58.9%" aria-label="Great Victoria Desert"><span><i>3</i></span></button>
+      </div>
+      <div class="legend"><span><i style="background:#14a3b8"></i>Great Barrier Reef</span><span><i style="background:#9a3412;width:10px;height:10px;border-radius:50%"></i>Uluru</span><span><i style="background:#e07a3f"></i>Great Victoria Desert</span><span>Tap a numbered pin</span></div>
+    </div>
+    <div class="rv">
+      <h2 class="h2">Where in Australia?</h2>
+      <p class="lead">Australia is the smallest continent, and also a single country. It is the driest continent where people live: most Australians live along the coasts, while the huge interior, called the Outback, is red and dry. The reef lies off the north-east coast, and Uluru and the desert sit in the heart of the continent.</p>
+      <div class="stat3">
+        <div><b>7.7M km²</b><small>Area, about 2⅓ times India</small></div>
+        <div><b>2,228 m</b><small>Mount Kosciuszko, the highest peak</small></div>
+        <div><b>≈ 70%</b><small>Of the land is arid or semi-arid</small></div>
+      </div>
+      <div class="maptip" id="maptip" aria-live="polite"><h3>Tap a pin on the map</h3><p>Each pin opens a quick preview. Jump to the full story from there.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.feat{border-top:1px solid var(--line)}
+.fhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;margin-bottom:22px}
+.num{width:58px;height:58px;border-radius:16px;background:var(--main);color:var(--gold);display:grid;place-items:center;font:800 26px Sora,sans-serif}
+.tag{display:inline-block;font-size:14px;font-weight:600;color:var(--tealink);margin-bottom:6px}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:start}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.facts b{display:block;font:800 clamp(19px,4.4vw,26px) Sora,sans-serif;white-space:nowrap}
+.facts small{display:block;color:var(--soft);font-size:13px;line-height:1.35}
+.body p{margin:0 0 14px}
+.news{background:linear-gradient(135deg,color-mix(in srgb,var(--teal) 14%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--teal) 40%,var(--line));border-radius:18px;padding:18px 20px;margin-top:8px}
+.news .lab{display:flex;gap:8px;align-items:center;font-weight:700;color:var(--tealink);font-size:14px;margin-bottom:6px}
+.news .lab em{font-style:normal;background:var(--teal);color:#06302b;padding:2px 9px;border-radius:99px;font-size:13px}
+.news h3{font-size:19px;margin-bottom:8px}.news p{margin:0 0 10px}.news .src{font-size:13px;color:var(--soft);margin:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 10px 30px rgba(154,52,18,.07)}
+.panel+.panel{margin-top:14px}
+.panel h3{font-size:19px;margin-bottom:4px}.panel .hint{color:var(--soft);font-size:14px;margin:0 0 12px}
+.panel svg{display:block;width:100%;height:auto}
+.dyk{margin-top:16px;display:grid;gap:10px}
+.dyk button{all:unset;cursor:pointer;display:block;background:var(--sand);border-radius:14px;padding:14px 16px;min-height:44px}
+.dyk button:focus-visible{outline:3px solid var(--gold)}
+.dyk .q{font-weight:700}.dyk .a{display:block;max-height:0;overflow:hidden;opacity:0;transition:max-height .45s ease,opacity .35s ease,margin .3s}
+.dyk button[aria-expanded=true] .a{max-height:220px;opacity:1;margin-top:6px}
+.dyk .q::after{content:" +";color:var(--tealink)}.dyk button[aria-expanded=true] .q::after{content:" −"}
+input[type=range]{width:100%;height:44px;accent-color:var(--main);cursor:pointer}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.read div{background:var(--sand);border-radius:12px;padding:8px 10px}
+.read b{display:block;font:800 18px Sora,sans-serif;white-space:nowrap}.read small{color:var(--soft);font-size:12.5px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.seg button.on{background:var(--main);color:#fff;border-color:var(--main)}
+.cap{font-size:15px;margin:8px 0 0}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+#coral .br{transition:fill .5s}
+#coral .fish{transition:opacity .5s}
+.meter{height:12px;border-radius:99px;background:linear-gradient(90deg,#2fb5a5,#f2c14e,#e0603a,#b3261e);position:relative;margin:4px 0 10px}
+.meter i{position:absolute;top:-5px;width:4px;height:22px;background:var(--ink);border-radius:2px;transform:translateX(-50%);transition:left .2s}
+</style>
+<section class="band feat" id="reef" data-s="reef">
+  <div class="wrap">
+    <div class="fhead rv"><div class="num">1</div><div><span class="tag">Coral reef · Coral Sea, off the coast of Queensland</span><h2 class="h2">The Great Barrier Reef</h2><p class="lead">The world's biggest coral reef system stretches about 2,300 km along Australia's north-east coast. It is the largest structure built by living things on Earth, and you can see it from space.</p></div></div>
+    <div class="cols">
+      <div class="rv">
+        <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Aerial_View_of_Great_Barrier_Reef_(Ank_Kumar)_06.jpg?width=960" alt="An aerial view of the Great Barrier Reef" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption><span>The Great Barrier Reef from the air</span><a href="https://commons.wikimedia.org/wiki/File:Aerial_View_of_Great_Barrier_Reef_(Ank_Kumar)_06.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
+        <div class="facts">
+          <div><b>≈ 2,300 km</b><small>Length along the Queensland coast</small></div>
+          <div><b>≈ 344,400 km²</b><small>Area, bigger than Maharashtra</small></div>
+          <div><b>2,900+</b><small>Separate reefs, plus about 900 islands</small></div>
+          <div><b>1,500+</b><small>Kinds of fish</small></div>
+        </div>
+        <div class="body">
+          <p>A reef is built by <b>coral polyps</b>: tiny animals, often smaller than a fingernail, related to jellyfish. Each polyp builds a hard skeleton of limestone around itself. Over thousands of years, billions of skeletons pile up into huge reefs.</p>
+          <p>Corals get most of their food and their bright colours from <b>tiny algae</b> that live inside them and make food from sunlight. That is why reefs grow in warm, clear, shallow, sunny water.</p>
+          <p>The Reef is home to sea turtles, dugongs, sharks, rays and clownfish, and humpback whales visit every winter. It became a UNESCO World Heritage Site in 1981. Its biggest dangers are <b>warming seas</b>, which cause coral bleaching, along with crown-of-thorns starfish, pollution from farms and strong cyclones.</p>
+        </div>
+        <div class="news">
+          <div class="lab">In the news <em>11 Aug 2026</em></div>
+          <h3>A cooling monsoon gives the Reef a break</h3>
+          <p>The Australian Institute of Marine Science released its 40th yearly health check of the Reef, after surveying 121 reefs. In early 2026, a late-summer monsoon brought clouds and cooler water just as corals were starting to bleach, giving them a break. Coral cover rose slightly or held steady. In the northern Reef it climbed from 30% to 35.1%. Cover is now above the long-term average in the north and centre, but slightly below it in the south, which suffered the strongest heat stress ever recorded on the Reef in 2024. Scientists warn the Reef is entering "uncharted waters" as the oceans keep warming.</p>
+          <p class="src">Sources: <a href="https://www.aims.gov.au/information-centre/news-and-stories/relief-recovering-reef-monsoon-cools-waters">AIMS (11 Aug 2026)</a> · <a href="https://aapnews.aap.com.au/news/coral-returns-to-great-barrier-reef-but-risks-remain">AAP (Aug 2026)</a> · <a href="https://smc.org.au/our-latest/news/great-barrier-reef-remains-resilient,-but-is-entering-uncharted-waters">Australian Science Media Centre (Aug 2026)</a></p>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="panel">
+          <h3>Warm the sea, see the coral</h3>
+          <p class="hint">Drag the slider to make the water warmer in a Reef summer.</p>
+          <svg viewBox="0 0 320 200" aria-hidden="true" id="coral">
+            <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd3e6"/><stop offset="1" stop-color="#1b7fa6"/></linearGradient></defs>
+            <rect width="320" height="200" rx="12" fill="url(#sea)"/>
+            <path d="M0 176 C60 168 120 182 180 174 C240 166 280 180 320 172 V200 H0Z" fill="#e9d7a8"/>
+            <g class="br" id="c1" stroke-linecap="round" fill="none" stroke-width="9"><path d="M70 176 V120 M70 140 L48 112 M70 132 L92 104 M48 112 V96 M92 104 V88"/></g>
+            <g class="br" id="c2" stroke-linecap="round" fill="none" stroke-width="9"><path d="M160 178 V128 M160 150 L140 122 M160 140 L184 116 M140 122 L130 104 M184 116 L196 100 M160 128 V106"/></g>
+            <g id="c3"><ellipse class="br" cx="250" cy="164" rx="34" ry="20"/><ellipse class="br" cx="110" cy="170" rx="22" ry="12"/></g>
+            <g class="fish" id="fish"><path d="M216 70 q14 -10 28 0 q-14 10 -28 0Z M216 70 l-10 -7 v14Z" fill="#ff8c2b"/><path d="M110 56 q12 -8 24 0 q-12 8 -24 0Z M134 56 l8 -6 v12Z" fill="#ffd23f"/><path d="M262 116 q10 -7 20 0 q-10 7 -20 0Z M262 116 l-8 -5 v10Z" fill="#3fa9f5"/></g>
+            <text x="12" y="22" font-family="Sora" font-size="15" font-weight="800" fill="#fff" id="ctemp">27 °C</text>
+          </svg>
+          <input type="range" id="temp" min="26" max="32" step="0.1" value="27" aria-label="Sea temperature in degrees Celsius">
+          <div class="meter"><i id="mk" style="left:16%"></i></div>
+          <p class="cap" id="ccap" aria-live="polite"></p>
+        </div>
+        <div class="dyk">
+          <button aria-expanded="false"><span class="q">Can bleached coral come back to life?</span><span class="a">Sometimes! Bleached coral isn't dead yet. If the water cools down within a few weeks, the algae can move back in and the coral can recover. If it stays hot for too long, the coral starves and dies.</span></button>
+          <button aria-expanded="false"><span class="q">Why don't clownfish get stung?</span><span class="a">Clownfish live among sea anemones, whose stinging tentacles keep predators away. A slimy coating of mucus on the clownfish's skin protects it from the stings.</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#rock *{transition:fill .9s ease,opacity .9s ease,transform .9s ease}
+</style>
+<section class="band feat" id="uluru" data-s="uluru" style="background:color-mix(in srgb,var(--sand) 45%,var(--bg))">
+  <div class="wrap">
+    <div class="fhead rv"><div class="num">2</div><div><span class="tag">Rock formation · Northern Territory, the "Red Centre"</span><h2 class="h2">Uluru</h2><p class="lead">Uluru is a giant block of sandstone rising out of the flat red desert in the middle of Australia. For the Aṉangu, its Traditional Owners, it is a sacred place, full of ancient stories.</p></div></div>
+    <div class="cols">
+      <div class="rv">
+        <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Uluru,_helicopter_view_(cropped).jpg?width=960" alt="Uluru seen from a helicopter" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption><span>Uluru from a helicopter</span><a href="https://commons.wikimedia.org/wiki/File:Uluru,_helicopter_view_(cropped).jpg">Photo: Wikimedia Commons</a></figcaption></figure>
+        <div class="facts">
+          <div><b>348 m</b><small>Height above the plain, taller than the Eiffel Tower</small></div>
+          <div><b>9.4 km</b><small>Walk all the way around its base</small></div>
+          <div><b>≈ 550M yrs</b><small>Since the sand that made it was laid down</small></div>
+          <div><b>30,000+ yrs</b><small>Aṉangu have lived in this land</small></div>
+        </div>
+        <div class="body">
+          <p>About 550 million years ago, rivers washed sand and gravel off ancient mountains. Over time it was pressed into rock, then folded and <b>tilted on its end</b> by movements of the Earth. The softer rock around it slowly wore away, leaving Uluru standing alone. Like an iceberg, much more of the rock is hidden underground.</p>
+          <p>Uluru is red because the iron in its rock <b>rusts</b> in the air, just like an old bicycle. Inside, the rock is grey. About 25 km to the west are the 36 domes of <b>Kata Tjuṯa</b>.</p>
+          <p>The national park was handed back to the Aṉangu in 1985, and is a UNESCO World Heritage Site for both its nature and its culture. Respecting Aṉangu wishes, climbing Uluru has been banned since October 2019.</p>
+        </div>
+        <div class="news">
+          <div class="lab">In the news <em>Aug 2026</em></div>
+          <h3>Mala numbers jump at Uluru</h3>
+          <p>The mala, or rufous hare-wallaby, is a small kangaroo-like animal about 30 cm tall, and is important in Aṉangu stories. It has been extinct in the wild since 1991. In 2005, 24 mala were released into a 170-hectare predator-proof enclosure at Uluru. The 2026 count estimated about 486 animals, up from about 340 in 2025. Rangers say heavy rain earlier in the year helped plants grow, so the mala were in great condition. There are only 7 mala populations in the whole country. The team is now testing thermal drones with AI, and even a robot dog to patrol the fence for foxes and cats.</p>
+          <p class="src">Sources: <a href="https://uluru.gov.au/news/ulurus-mala-population-thriving/">Parks Australia (4 Aug 2026)</a> · <a href="https://parksaustralia.gov.au/news/uluru-base-walk-track-repairs-and-temporary-closures/">Parks Australia (30 Apr 2026)</a></p>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="panel">
+          <h3>Watch Uluru change colour</h3>
+          <p class="hint">The rock seems to change colour with the light. Pick a time.</p>
+          <svg viewBox="0 0 320 180" aria-hidden="true" id="rock">
+            <rect id="rsky" width="320" height="180" rx="12" fill="#f7a072"/>
+            <g id="rstars" opacity="0" fill="#fff"><circle cx="40" cy="24" r="1.6"/><circle cx="90" cy="44" r="1.2"/><circle cx="150" cy="20" r="1.8"/><circle cx="220" cy="36" r="1.3"/><circle cx="280" cy="22" r="1.6"/><circle cx="250" cy="60" r="1.1"/></g>
+            <circle id="rsun" cx="40" cy="110" r="16" fill="#fff1c4"/>
+            <g id="rcloud" opacity="0" fill="#9aa4b4"><ellipse cx="90" cy="40" rx="50" ry="16"/><ellipse cx="200" cy="34" rx="60" ry="18"/><ellipse cx="280" cy="46" rx="40" ry="13"/></g>
+            <path d="M0 130 H320 V180 H0Z" id="rground" fill="#c8602a"/>
+            <path id="rbody" d="M60 132 C66 104 84 86 112 82 C160 76 220 76 254 82 C278 86 290 106 296 132Z" fill="#d9682e"/>
+            <g id="rfalls" opacity="0" stroke="#e8f4ff" stroke-width="3" stroke-linecap="round"><path d="M128 86 C126 104 132 116 128 132"/><path d="M182 80 C180 100 186 116 182 132"/><path d="M236 82 C234 102 240 118 236 132"/></g>
+          </svg>
+          <div class="seg" id="tbtn" style="margin:10px 0 0"><button data-t="0">🌅 Dawn</button><button data-t="1">☀️ Midday</button><button data-t="2">🌇 Sunset</button><button data-t="3">🌙 Night</button><button data-t="4">🌧 After rain</button></div>
+          <p class="cap" id="tcap" aria-live="polite"></p>
+        </div>
+        <div class="dyk">
+          <button aria-expanded="false"><span class="q">Is Uluru the biggest rock in the world?</span><span class="a">Not quite! Mount Augustus in Western Australia is more than twice as big. But Uluru is the most famous, because it stands alone on a flat plain and glows red.</span></button>
+          <button aria-expanded="false"><span class="q">Why do visitors leave Uluru's caves alone?</span><span class="a">Many places around the rock are sacred to Aṉangu, and some are linked to men's or women's ceremonies. Signs ask visitors not to photograph or enter these places, out of respect.</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#devil .wt{stroke-dasharray:260;stroke-dashoffset:260}
+#devil.go .wt{transition:stroke-dashoffset 2.6s ease-in-out;stroke-dashoffset:0}
+#devil .wet{transition:opacity .6s}
+.bar{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:8px;align-items:center;font-size:14px}
+.bars{display:grid;gap:9px}
+.bar .tr{background:var(--line);border-radius:99px;height:22px;overflow:hidden}
+.bar .tr i{display:block;height:100%;width:0;border-radius:99px;background:#e9a36a;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.bar.top .tr i{background:#e07a3f}.bar.ind .tr i{background:#3d8fd1}
+.bar small{display:block;color:var(--soft);font-size:12.5px}
+</style>
+<section class="band feat" id="gvd" data-s="gvd">
+  <div class="wrap">
+    <div class="fhead rv"><div class="num">3</div><div><span class="tag">Desert · Western Australia and South Australia</span><h2 class="h2">The Great Victoria Desert</h2><p class="lead">Australia's biggest desert is a sea of red sand dunes and spiky spinifex grass. Despite its name, it is nowhere near the state of Victoria: the explorer Ernest Giles named it after Queen Victoria in 1875.</p></div></div>
+    <div class="cols">
+      <div class="rv">
+        <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Moloch_horridus,_Thorny_Devil,_Alice_Springs.jpg?width=960" alt="A spiky thorny devil lizard on red sand" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption><span>A thorny devil, a lizard of Australia's deserts</span><a href="https://commons.wikimedia.org/wiki/File:Moloch_horridus,_Thorny_Devil,_Alice_Springs.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
+        <div class="facts">
+          <div><b>≈ 348,750 km²</b><small>Australia's largest desert</small></div>
+          <div><b>700+ km</b><small>From west to east</small></div>
+          <div><b>200–250 mm</b><small>Rain in a year, but it changes a lot</small></div>
+          <div><b>15–20</b><small>Thunderstorms in an average year</small></div>
+        </div>
+        <div class="body">
+          <p>The Great Victoria Desert stretches across the border of <b>Western Australia</b> and <b>South Australia</b>. It is made of long, low red <b>sand dunes</b>, salt lakes and gravel plains. It isn't bare: clumps of spinifex grass, mulga trees and gum trees grow here, and after rain the desert bursts into flower.</p>
+          <p>Desert animals include the thorny devil, the great desert skink, the blind <b>marsupial mole</b> that "swims" through sand, dingoes, and the perentie, Australia's biggest lizard. The <b>malleefowl</b> builds a giant compost-heap nest to keep its eggs warm.</p>
+          <p>Aboriginal peoples, including the Pitjantjatjara, Kogara and Mirning, have lived here for thousands of years. The desert is so remote that, as late as 1986, one family was still found living a completely traditional desert life. Sadly, in the 1950s Britain tested atomic bombs at <b>Emu Field</b> and <b>Maralinga</b> in this desert.</p>
+        </div>
+        <div class="news">
+          <div class="lab">In the news <em>Sep 2026</em></div>
+          <h3>70 years since the Maralinga atomic tests</h3>
+          <p>On 27 September 2026, Australia marked 70 years since Britain's first atomic bomb test at <b>Maralinga</b>, on the southern edge of the Great Victoria Desert. Seven large tests were held there in 1956 and 1957. Earlier tests at Emu Field in 1953 had sent a radioactive "black mist" over Aṉangu communities, and Aboriginal people were kept from their land and its food and water for more than 30 years. Today the land is back with its Traditional Owners, the Maralinga Tjarutja, whose rangers care for it. Australia's radiation safety agency still checks the old test sites every three years.</p>
+          <p class="src">Sources: <a href="https://www.nma.gov.au/defining-moments/resources/maralinga">National Museum of Australia</a> · <a href="https://www.arpansa.gov.au/understanding-radiation/sources-radiation/more-radiation-sources/british-nuclear-weapons-testing-australia/arpansa-and-maralinga-tjarutja-people">ARPANSA</a> · <a href="https://nit.com.au/22-06-2026/24934/australia-still-in-dark-over-uk-mega-bomb-70-years-on">AAP via NIT (22 Jun 2026)</a></p>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="panel">
+          <h3>How a thorny devil drinks</h3>
+          <p class="hint">Thorny devils can drink through their skin! Tap to see how.</p>
+          <svg viewBox="0 0 320 170" aria-hidden="true" id="devil">
+            <rect width="320" height="170" rx="12" fill="color-mix(in srgb,#f6d7b0 60%,var(--card))"/>
+            <path d="M0 134 H320 V170 H0Z" fill="#d0652b"/>
+            <ellipse class="wet" id="wet" cx="160" cy="138" rx="120" ry="9" fill="#7a3a16" opacity="0"/>
+            <path d="M92 104 C70 104 50 110 30 124" stroke="#b97735" stroke-width="10" fill="none" stroke-linecap="round"/>
+            <path d="M112 112 L102 134 M128 114 L136 134 M196 112 L188 134 M210 110 L220 134" stroke="#b97735" stroke-width="8" stroke-linecap="round"/>
+            <ellipse cx="160" cy="98" rx="72" ry="26" fill="#c98a43"/>
+            <path d="M100 82 l6 -14 l6 14 M124 76 l6 -16 l6 16 M148 74 l6 -16 l6 16 M172 74 l6 -16 l6 16 M196 78 l6 -14 l6 14 M110 100 l5 -10 l5 10 M140 98 l5 -10 l5 10 M170 98 l5 -10 l5 10 M200 100 l5 -10 l5 10" fill="#8f5a22" stroke="#8f5a22" stroke-width="1.5" stroke-linejoin="round"/>
+            <ellipse cx="240" cy="92" rx="22" ry="16" fill="#c98a43"/>
+            <path d="M232 78 l4 -12 l4 12 M246 78 l4 -10 l4 10" fill="#8f5a22"/>
+            <circle cx="248" cy="88" r="3" fill="#2a1a0c"/>
+            <path d="M256 98 q6 2 6 -2" stroke="#2a1a0c" stroke-width="2" fill="none"/>
+            <path class="wt" d="M102 134 L112 112 C120 104 150 104 190 104 C220 102 240 100 258 98" stroke="#2f8fd0" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path class="wt" d="M220 134 L210 110 C222 104 240 102 258 98" stroke="#2f8fd0" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path class="wt" d="M136 134 L128 114 C150 108 190 106 258 98" stroke="#2f8fd0" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          </svg>
+          <button class="btn" id="drink" style="margin-top:12px">Step onto damp sand 💧</button>
+          <p class="cap" id="dcap" aria-live="polite">The thorny devil lives where there is almost no water to drink.</p>
+        </div>
+        <div class="panel" id="dsz">
+          <h3>Australia's biggest deserts vs the Thar</h3>
+          <p class="hint">Area in square kilometres. India's Thar Desert is shown in blue.</p>
+          <div class="bars" id="bars"></div>
+        </div>
+        <div class="dyk">
+          <button aria-expanded="false"><span class="q">Why are the dunes red?</span><span class="a">Each grain of sand has a thin coating of iron oxide (rust), just like the rock of Uluru. The older the dune, the redder the sand usually gets.</span></button>
+          <button aria-expanded="false"><span class="q">How does a malleefowl keep its eggs warm?</span><span class="a">It piles leaves and sand into a mound as wide as a car. As the leaves rot they give off heat, like a compost heap. The father checks the temperature with his beak and adds or removes sand to keep the eggs just right.</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.quiz{background:var(--main);color:#fff}
+.quiz .h2{color:#fff}.quiz .lead{color:#f6d8c9}
+.qcard{max-width:640px;margin-top:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:20px}
+.qtop{display:flex;justify-content:space-between;font-size:14px;color:#f6d8c9;margin-bottom:8px}
+.qcard h3{font-size:clamp(19px,4.5vw,23px);margin-bottom:14px}
+.opts{display:grid;gap:10px}
+.opts button{min-height:50px;text-align:left;padding:10px 16px;border-radius:14px;border:2px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.opts button:hover{border-color:var(--gold)}
+.opts button.ok{background:#1fb5a5;border-color:#1fb5a5;color:#06302b}.opts button.no{background:#c0584a;border-color:#c0584a}
+.opts button:disabled{cursor:default}
+.why{margin:12px 0 0;color:#fdeee6;min-height:24px}
+.qbar{height:6px;background:rgba(255,255,255,.15);border-radius:99px;margin-bottom:14px;overflow:hidden}.qbar i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.qnext{margin-top:14px;background:var(--gold);color:var(--main)}
+footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:grid;gap:8px}
+</style>
+<section class="band quiz" id="quiz">
+  <div class="wrap">
+    <h2 class="h2 rv">Quick quiz: how much do you remember?</h2>
+    <p class="lead rv">Six questions. Tap an answer to check it.</p>
+    <div class="qcard rv" id="qcard" aria-live="polite"></div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <p style="margin:0"><b style="color:var(--ink)">Gyan Bharati School · Continents exhibition · Australia</b>. Facts are commonly cited approximate figures. News was checked up to 10 December 2026. The map shows approximate positions, with outlines simplified.</p>
+    <p style="margin:0">Map drawn from public shaded-relief and boundary data. Illustrations made for this page. Photos from Wikimedia Commons.</p>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>rvObs.observe(el));
+const chips=$$('.chips a[data-s]');
+const secObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)chips.forEach(c=>c.classList.toggle('on',c.dataset.s===e.target.dataset.s))}),{rootMargin:'-45% 0px -50% 0px'});
+$$('section[data-s]').forEach(s=>secObs.observe(s));
+
+const tips={reef:{t:'1 · Great Barrier Reef',d:'The world’s biggest coral reef system, about 2,300 km long, off the coast of Queensland.'},
+ uluru:{t:'2 · Uluru',d:'A giant red sandstone rock in the centre of Australia, sacred to the Aṉangu people.'},
+ gvd:{t:'3 · Great Victoria Desert',d:'Australia’s largest desert, a sea of red dunes across Western and South Australia.'}};
+const tip=$('#maptip');
+$$('.pin').forEach(p=>p.addEventListener('click',()=>{
+  $$('.pin').forEach(x=>x.classList.toggle('on',x===p));const o=tips[p.dataset.k];tip.innerHTML='';
+  const h=document.createElement('h3');h.textContent=o.t;const d=document.createElement('p');d.textContent=o.d;
+  const a=document.createElement('a');a.className='btn';a.href='#'+p.dataset.k;a.textContent='Read the full story →';tip.append(h,d,a);
+  const pl=$('.pulse');if(pl)pl.remove()}));
+$$('.dyk button').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')));
+
+/* coral bleaching */
+const mix=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));const A=p(a),B=p(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+const COLS=[['#ff6f91','#c58b97','#f4f1ea'],['#ffb347','#d3ad84','#f6f2ea'],['#9b6bd6','#ad97c4','#f2eff3']];
+function warm(){const t=+$('#temp').value;$('#ctemp').textContent=t.toFixed(1)+' °C';$('#mk').style.left=((t-26)/6*100)+'%';
+  const k=Math.min(Math.max((t-28.5)/2.3,0),1),mid=k<.5?k*2:(k-.5)*2;
+  const col=c=>k<.5?mix(c[0],c[1],mid):mix(c[1],c[2],mid);
+  $$('#c1 path').forEach(e=>e.setAttribute('stroke',col(COLS[0])));$$('#c2 path').forEach(e=>e.setAttribute('stroke',col(COLS[1])));$$('#c3 ellipse').forEach(e=>e.setAttribute('fill',col(COLS[2])));
+  $('#fish').style.opacity=String(Math.max(1-k*1.2,0.05));
+  let msg;if(t<28.5)msg=['Healthy: ','Colourful corals and plenty of fish. The algae inside the corals are busy making food.'];
+  else if(t<29.5)msg=['Stressed: ','The water is warmer than the usual summer high. The corals start to look pale.'];
+  else if(t<31)msg=['Bleaching: ','The heat makes the corals push out their algae, so their white skeletons show through. They can still recover if the water cools soon.'];
+  else msg=['Severe bleaching: ','If the water stays this hot for weeks, many corals starve and die, and fish lose their homes.'];
+  const c=$('#ccap');c.innerHTML='';const b=document.createElement('b');b.textContent=msg[0];c.append(b,msg[1])}
+$('#temp').addEventListener('input',warm);warm();
+
+/* Uluru colours */
+const T=[['#f7a072','#c8602a','#d9682e',[40,110],1,0,0,0,'Dawn: the low, pink-orange light makes the rock glow softly.'],
+ ['#9fd0f0','#c97a45','#b8653c',[160,26],1,0,0,0,'Midday: with the sun high above, the rock looks brownish-orange and flat.'],
+ ['#f06a3a','#a8401c','#e2441b',[284,112],1,0,0,0,'Sunset: the red light makes Uluru blaze fiery red. Crowds gather to watch!'],
+ ['#1d1838','#3a2422','#4a2a35',[284,200],0,1,0,0,'Night: the rock becomes a dark shape under a sky full of stars.'],
+ ['#8f99a8','#8a5a3a','#6e6a72',[160,200],0,0,1,1,'After rain: the wet rock turns silvery-grey, and waterfalls pour down its sides. This is rare, but happened after heavy rain in 2026.']];
+function tod(i){const r=T[i];$('#rsky').setAttribute('fill',r[0]);$('#rground').setAttribute('fill',r[1]);$('#rbody').setAttribute('fill',r[2]);
+  const s=$('#rsun');s.setAttribute('cx',r[3][0]);s.setAttribute('cy',r[3][1]);s.style.opacity=r[4];
+  $('#rstars').style.opacity=r[5];$('#rcloud').style.opacity=r[6];$('#rfalls').style.opacity=r[7];$('#tcap').textContent=r[8];
+  $$('#tbtn button').forEach((b,j)=>b.classList.toggle('on',j===i))}
+$$('#tbtn button').forEach(b=>b.addEventListener('click',()=>tod(+b.dataset.t)));tod(2);
+
+/* thorny devil */
+let drunk=false;
+$('#drink').addEventListener('click',()=>{const d=$('#devil');
+  if(drunk){d.classList.remove('go');$('#wet').style.opacity=0;drunk=false;$('#drink').textContent='Step onto damp sand 💧';$('#dcap').textContent='The thorny devil lives where there is almost no water to drink.';return}
+  $('#wet').style.opacity=.55;void d.getBoundingClientRect();d.classList.add('go');drunk=true;$('#drink').textContent='Reset ↺';
+  $('#dcap').textContent='Its skin is covered in tiny grooves between the spikes. Like drinking straws, they pull water from damp sand or dew up its legs and along its body, all the way to the corners of its mouth!'});
+
+/* desert sizes */
+const DS=[['Great Victoria',348750,'top'],['Great Sandy',267250,''],['Thar (India)',200000,'ind'],['Tanami',184500,''],['Simpson',176500,''],['Gibson',156000,'']];
+$('#bars').innerHTML=DS.map(r=>`<div class="bar ${r[2]}"><div><b>${r[0]}</b><small>≈ ${r[1].toLocaleString('en-US')} km²</small></div><div class="tr"><i data-w="${(r[1]/348750*100).toFixed(1)}"></i></div></div>`).join('');
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){$$('#bars i').forEach(i=>i.style.width=i.dataset.w+'%');o.disconnect()}}),{threshold:.4}).observe($('#dsz'));
+
+/* quiz */
+const Q=[
+ {q:'The Great Barrier Reef is built mostly by…',o:['Rocks from volcanoes','Tiny animals called coral polyps','Seaweed','Sand from rivers'],a:1,w:'Billions of tiny coral polyps build limestone skeletons that pile up into reefs.'},
+ {q:'Why do corals turn white when they bleach?',o:['Too much salt','The algae living inside them leave when the water gets too warm','Sharks bite them','The tide goes out'],a:1,w:'Without their colourful algae, the white limestone skeleton shows through.'},
+ {q:'Who are the Traditional Owners of Uluru?',o:['The Aṉangu','The Māori','The Inca','The Maasai'],a:0,w:'Uluru is sacred to the Aṉangu, who have lived in this land for more than 30,000 years.'},
+ {q:'Why is Uluru red?',o:['It was painted','Iron in the rock rusts on the surface','Red plants grow on it','It is very hot'],a:1,w:'Iron in the rock rusts, like an old bicycle. Inside, the rock is grey.'},
+ {q:'The Great Victoria Desert is named after…',o:['The state of Victoria','Queen Victoria','Victoria Falls','A ship called Victoria'],a:1,w:'The explorer Ernest Giles named it after Queen Victoria in 1875.'},
+ {q:'How can a thorny devil drink?',o:['Only by licking leaves','Tiny grooves in its skin carry water to its mouth','It never needs to drink','It drinks from rivers'],a:1,w:'The grooves work like drinking straws, pulling water up from damp sand.'}];
+let qi=0,score=0;
+function renderQ(){const c=$('#qcard');c.innerHTML='';
+  if(qi===Q.length){const h=document.createElement('h3');h.textContent=`You scored ${score} out of ${Q.length}!`;
+    const p=document.createElement('p');p.className='why';p.textContent=score===Q.length?'Perfect! You are an Australia expert.':score>=4?'Great job. Scroll up to find the ones you missed.':'Good try! Explore the page and have another go.';
+    const b=document.createElement('button');b.className='btn qnext';b.textContent='Play again ↺';b.onclick=()=>{qi=0;score=0;renderQ()};c.append(h,p,b);return}
+  const it=Q[qi];
+  c.innerHTML=`<div class="qbar"><i style="width:${qi/Q.length*100}%"></i></div><div class="qtop"><span>Question ${qi+1} of ${Q.length}</span><span>Score ${score}</span></div>`;
+  const h=document.createElement('h3');h.textContent=it.q;const o=document.createElement('div');o.className='opts';const why=document.createElement('p');why.className='why';
+  it.o.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{
+    const all=[...o.children];all.forEach(x=>x.disabled=true);all[it.a].classList.add('ok');
+    if(i===it.a){score++;why.textContent='✓ Correct! '+it.w}else{b.classList.add('no');why.textContent='✗ Not quite. '+it.w}
+    const n=document.createElement('button');n.className='btn qnext';n.textContent=qi===Q.length-1?'See my score':'Next question →';n.onclick=()=>{qi++;renderQ()};c.appendChild(n);n.focus({preventScroll:true})};o.appendChild(b)});
+  c.append(h,o,why)}
+renderQ();
+}
+</script>
+</body>
+</html>
