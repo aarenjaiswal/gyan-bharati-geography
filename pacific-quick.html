@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pacific Ocean (quick guide): Mariana Trench and the Ring of Fire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a crisp exhibition guide for busy visitors on their phones: short, scannable, no padding.
+   IDEA: the Pacific's two extremes: the deepest trench on Earth and the ring of volcanoes around it.
+   PICTURE: a volcano island erupting at sunset above a deep blue sea, then a tappable relief map.
+   COLOUR and TYPE: deep Pacific blue (dominant), lava orange (support), sunset gold (accent); Sora + Inter.
+   LAYOUT: hero → map → two short feature cards → 3-question quiz. */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf9,#160f12);--ink:light-dark(#1d1a1c,#f3eef0);--soft:light-dark(#5f5960,#b9adb3);--card:light-dark(#ffffff,#22181c);--line:light-dark(#ebe1dc,#3a2a30);--main:#0b3a6a;--gold:#ff7a45;--sand:light-dark(#f8ecdc,#2c2118);--teal:#1fb5a5;--tealink:light-dark(#0c7c71,#4fd8c9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,5vw,64px) max(5vw,18px)}
+.wrap{max-width:1080px;margin:0 auto}
+a{color:var(--tealink)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+
+<style>.photo{margin:0 0 16px;border-radius:18px;overflow:hidden;background:var(--sand);position:relative}.photo img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 8px;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.photo figcaption a{color:#fff;opacity:.85;font-size:12px}
+.key{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}.key li{position:relative;padding:10px 12px 10px 38px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:16px;line-height:1.45}.key li::before{content:"✓";position:absolute;left:12px;top:10px;width:18px;height:18px;border-radius:50%;background:var(--main);color:#fff;font-size:11px;display:grid;place-items:center;font-weight:800}
+body .feat .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}body .feat .facts>div{padding:12px 10px}body .feat .facts b{font-size:clamp(14px,3.9vw,22px)}body .feat .facts small{font-size:12.5px}
+.bars{display:grid;gap:9px}.bar{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:8px;align-items:center;font-size:14px}.bar .tr{background:var(--line);border-radius:99px;height:22px;overflow:hidden}.bar .tr i{display:block;height:100%;width:0;border-radius:99px;background:#9fb3c8;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}.bar.hi .tr i{background:var(--gold)}.bar small{display:block;color:var(--soft);font-size:12.5px}
+.tinfo{background:var(--sand);border-radius:14px;padding:12px 14px;margin-top:12px;min-height:70px}.tinfo b{font-family:Sora,sans-serif;display:block;margin-bottom:2px}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--main);color:#fff;position:relative;overflow:hidden}
+.hero .txt{position:relative;z-index:2;padding:clamp(26px,6vw,56px) max(5vw,18px) 0;max-width:1080px;margin:0 auto}
+.kicker{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:99px;font-size:14px;flex-wrap:wrap}
+.hero h1{font-size:clamp(40px,9vw,76px);font-weight:800;margin:14px 0 10px}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:580px;margin:0;color:#d6e6f5;font-size:17px}
+.scene{display:block;width:100%;height:clamp(210px,40vw,420px);margin-top:-10px}
+.flag{animation:wave 3s ease-in-out infinite;transform-origin:center top}
+@keyframes wave{50%{transform:skewX(8deg) translateY(1px)}}
+.chips{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,18px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.chips a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:9px 15px;border-radius:99px;background:var(--card);border:1px solid var(--line);min-height:44px;display:inline-flex;align-items:center;gap:7px}
+.chips a b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--main);color:#fff;font-size:12px}
+.chips a.on{background:var(--main);color:#fff;border-color:var(--main)}.chips a.on b{background:var(--gold);color:var(--main)}
+</style>
+<style>.smoke{animation:puff 6s ease-in-out infinite}@keyframes puff{50%{transform:translateY(-8px);opacity:.55}}</style>
+<header class="hero">
+  <div class="txt">
+    <span class="kicker"><b>Gyan Bharati School</b> · Geography exhibition · Pacific Ocean · Quick guide</span>
+    <h1>Pacific: the <span>deepest</span>, the fieriest</h1>
+    <p>The biggest ocean on Earth hides its deepest trench, and is ringed by volcanoes and earthquakes. A quick guide in 2 minutes.</p>
+  </div>
+<svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration: a volcano island erupting on the Pacific horizon at sunset, with the deep blue ocean below falling away into a dark trench">
+    <defs>
+      <linearGradient id="psky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b3a6a"/><stop offset=".6" stop-color="#3f6f9e"/><stop offset="1" stop-color="#f6a46b"/></linearGradient>
+      <linearGradient id="psea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d6fa5"/><stop offset=".5" stop-color="#0b3a6a"/><stop offset="1" stop-color="#04162b"/></linearGradient>
+      <radialGradient id="pglow"><stop offset="0" stop-color="#ffcf7a"/><stop offset="1" stop-color="#ff7a45" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1200" height="420" fill="url(#psky)"/>
+    <circle cx="300" cy="230" r="70" fill="url(#pglow)" opacity=".8"/>
+    <g class="smoke" fill="#5b6675" opacity=".8"><circle cx="760" cy="150" r="26"/><circle cx="790" cy="120" r="32"/><circle cx="830" cy="96" r="38"/></g>
+    <path d="M660 250 L740 176 L770 176 L860 250Z" fill="#4a3b36"/>
+    <path d="M740 176 L755 196 L770 176Z" fill="#ff7a45"/><path d="M752 186 C748 210 730 226 722 246" stroke="#ff7a45" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <rect y="246" width="1200" height="174" fill="url(#psea)"/>
+    <path d="M0 250 Q60 242 120 250 T240 250 T360 250 T480 250 T600 250 T720 250 T840 250 T960 250 T1080 250 T1200 250" stroke="#cfe6f7" stroke-width="3" fill="none" opacity=".6"/>
+    <path d="M0 420 L0 360 Q200 340 400 360 L520 380 L560 420Z M1200 420 L1200 350 Q1000 330 800 350 L640 380 L610 420Z" fill="#0a2238"/>
+    <g fill="#ffd23f" opacity=".85"><path d="M180 300 q14 -9 28 0 q-14 9 -28 0Z M180 300 l-9 -6 v12Z"/><path d="M1000 300 q12 -8 24 0 q-12 8 -24 0Z M1024 300 l8 -6 v12Z"/></g>
+  </svg>
+</header>
+<nav class="chips" aria-label="Sections">
+  <a href="#map"><b>⌖</b>Map</a>
+  <a href="#mariana" data-s="mariana"><b>1</b>Mariana Trench</a>
+  <a href="#ring" data-s="ring"><b>2</b>Ring of Fire</a>
+  <a href="#quiz"><b>?</b>Quiz</a>
+</nav>
+
+<style>
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center}
+.mapbox{position:relative;border-radius:18px;box-shadow:0 14px 40px rgba(11,58,106,.2);aspect-ratio:1350/918;background:#9cc3e4;margin-top:22px}
+.mapbox img{width:100%;height:100%;display:block;border-radius:18px}
+.pin{position:absolute;transform:translate(-50%,-100%);border:0;background:none;padding:0;cursor:pointer;width:48px;height:56px}
+.pin span{position:absolute;left:50%;top:0;transform:translateX(-50%);width:38px;height:38px;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--main);border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.3);display:grid;place-items:center;transition:background .25s,scale .25s}
+.pin span i{rotate:45deg;font-style:normal;color:#fff;font:700 16px Sora,sans-serif}
+.pin.on span{background:var(--gold);scale:1.15}.pin.on span i{color:var(--main)}
+.pin:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+.pulse{position:absolute;left:50%;top:19px;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:var(--gold);opacity:.5;animation:pl 2s ease-out infinite}
+@keyframes pl{to{transform:scale(2.2);opacity:0}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--soft);margin-top:12px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.maptip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:16px;min-height:120px}
+.maptip h3{font-size:20px;margin-bottom:6px}.maptip p{margin:0 0 10px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;border:0;background:var(--main);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn:disabled{opacity:.45;cursor:default}
+.h2{font-size:clamp(30px,6vw,44px);margin-bottom:12px}
+.lead{color:var(--soft);font-size:17px;max-width:60ch;margin:0}
+.stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.stat3 div{background:var(--sand);border-radius:14px;padding:12px}
+.stat3 b{display:block;font:800 clamp(19px,4.4vw,28px) Sora,sans-serif;white-space:nowrap}
+.stat3 small{color:var(--soft);font-size:13px;line-height:1.3;display:block}
+@media(max-width:760px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="map">
+  <div class="wrap mapgrid">
+    <div class="rv">
+      <div class="mapbox" style="aspect-ratio:1350/784">
+        <img src="pacific-quick_map.jpg" alt="Shaded relief map of the Pacific Ocean with the Ring of Fire drawn as a red line around its edges, from New Zealand through Indonesia, Japan, Alaska and the west coast of the Americas, and the Mariana Trench drawn as a dark curve east of the Philippines" width="1350" height="784">
+        <button class="pin" data-k="mar" style="left:24.9%;top:43.2%" aria-label="Mariana Trench"><div class="pulse"></div><span><i>1</i></span></button>
+        <button class="pin" data-k="ring" style="left:70.0%;top:16.4%" aria-label="Ring of Fire"><span><i>2</i></span></button>
+      </div>
+      <div class="legend"><span><i style="background:#0b2545"></i>Mariana Trench</span><span><i style="background:#e0452b"></i>Ring of Fire</span></div>
+    </div>
+    <div class="rv">
+      <h2 class="h2">Where in the Pacific?</h2>
+      <p class="lead">The Mariana Trench lies east of the Philippines. The Ring of Fire runs right around the edges of the ocean, along Asia, Australia’s neighbours and the Americas.</p>
+      <div class="stat3">
+        <div><b>165M km²</b><small>Area, bigger than all the land on Earth</small></div>
+        <div><b>10,935 m</b><small>Challenger Deep, the deepest point</small></div>
+        <div><b>≈ 25,000</b><small>Islands, more than any other ocean</small></div>
+      </div>
+      <div class="maptip" id="maptip" aria-live="polite"><h3>Tap a pin on the map</h3><p>Each pin opens a quick preview. Jump to the full story from there.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.feat{border-top:1px solid var(--line)}
+.fhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;margin-bottom:22px}
+.num{width:58px;height:58px;border-radius:16px;background:var(--main);color:var(--gold);display:grid;place-items:center;font:800 26px Sora,sans-serif}
+.tag{display:inline-block;font-size:14px;font-weight:600;color:var(--tealink);margin-bottom:6px}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:start}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.facts b{display:block;font:800 clamp(19px,4.4vw,26px) Sora,sans-serif;white-space:nowrap}
+.facts small{display:block;color:var(--soft);font-size:13px;line-height:1.35}
+.body p{margin:0 0 14px}
+.news{background:linear-gradient(135deg,color-mix(in srgb,var(--teal) 14%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--teal) 40%,var(--line));border-radius:18px;padding:18px 20px;margin-top:8px}
+.news .lab{display:flex;gap:8px;align-items:center;font-weight:700;color:var(--tealink);font-size:14px;margin-bottom:6px}
+.news .lab em{font-style:normal;background:var(--teal);color:#06302b;padding:2px 9px;border-radius:99px;font-size:13px}
+.news h3{font-size:19px;margin-bottom:8px}.news p{margin:0 0 10px}.news .src{font-size:13px;color:var(--soft);margin:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 10px 30px rgba(11,58,106,.07)}
+.panel+.panel{margin-top:14px}
+.panel h3{font-size:19px;margin-bottom:4px}.panel .hint{color:var(--soft);font-size:14px;margin:0 0 12px}
+.panel svg{display:block;width:100%;height:auto}
+.dyk{margin-top:16px;display:grid;gap:10px}
+.dyk button{all:unset;cursor:pointer;display:block;background:var(--sand);border-radius:14px;padding:14px 16px;min-height:44px}
+.dyk button:focus-visible{outline:3px solid var(--gold)}
+.dyk .q{font-weight:700}.dyk .a{display:block;max-height:0;overflow:hidden;opacity:0;transition:max-height .45s ease,opacity .35s ease,margin .3s}
+.dyk button[aria-expanded=true] .a{max-height:220px;opacity:1;margin-top:6px}
+.dyk .q::after{content:" +";color:var(--tealink)}.dyk button[aria-expanded=true] .q::after{content:" −"}
+input[type=range]{width:100%;height:44px;accent-color:var(--main);cursor:pointer}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.read div{background:var(--sand);border-radius:12px;padding:8px 10px}
+.read b{display:block;font:800 18px Sora,sans-serif;white-space:nowrap}.read small{color:var(--soft);font-size:12.5px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.seg button.on{background:var(--main);color:#fff;border-color:var(--main)}
+.cap{font-size:15px;margin:8px 0 0}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<section class="band feat" id="mariana" data-s="mariana">
+  <div class="wrap">
+    <div class="fhead rv"><div class="num">1</div><div><span class="tag">Ocean trench · Western Pacific</span><h2 class="h2">The Mariana Trench</h2><p class="lead">A long, curved valley in the sea floor. Its deepest point, the Challenger Deep, is the lowest place on Earth.</p></div></div>
+    <div class="cols">
+      <div class="rv">
+        <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bathyscaphe_Trieste.jpg?width=960" alt="The bathyscaphe Trieste, a deep-diving vessel" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption><span>The Trieste, which reached the bottom in 1960</span><a href="https://commons.wikimedia.org/wiki/File:Bathyscaphe_Trieste.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
+        <div class="facts">
+          <div><b>10,935 m</b><small>Depth of the Challenger Deep</small></div>
+          <div><b>≈ 2,550 km</b><small>Length of the trench</small></div>
+          <div><b>1960</b><small>First people reached the bottom</small></div>
+        </div>
+        <ul class="key">
+          <li>Formed where the <b>Pacific Plate sinks</b> under another plate and bends down into the Earth.</li>
+          <li>So deep that <b>Mount Everest</b> would fit inside with more than 2 km of water above its peak.</li>
+          <li>It is <b>pitch dark and near freezing</b> at the bottom, yet tiny animals still live there.</li>
+        </ul>
+        <div class="news">
+          <div class="lab">In the news <em>Nov 2026</em></div>
+          <h3>The deepest volcanic eruption ever found</h3>
+          <p>Scientists using a robot submarine found evidence of an explosive volcanic eruption in the Mariana Trench, more than 6,000 m underwater near the Challenger Deep. It is the deepest explosive eruption ever discovered, which surprised scientists because the water pressure there is enormous.</p>
+          <p class="src">Sources: <a href="https://staradvertiser.com/2026/11/27/breaking-news/evidence-of-deepest-explosive-eruption-found-in-pacific-trench/">Reuters via Star-Advertiser (27 Nov 2026)</a> · <a href="https://www.natureworldnews.com/articles/73981/20261123/robot-sub-finds-deepest-explosive-eruption-ever-near-challenger-deep.htm">Nature World News (Nov 2026)</a></p>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="panel">
+          <h3>Dive to the bottom</h3>
+          <p class="hint">Drag the slider to sink to the floor of the Challenger Deep.</p>
+          <svg viewBox="0 0 320 230" aria-hidden="true">
+            <defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb0e6"/><stop offset=".12" stop-color="#1d5f9a"/><stop offset=".3" stop-color="#0b2545"/><stop offset="1" stop-color="#020b16"/></linearGradient></defs>
+            <rect width="320" height="230" rx="12" fill="url(#dg)"/>
+            <g font-family="Inter" font-size="10" font-weight="600" fill="#cfe6f7">
+              <path d="M110 34 H312" stroke="#cfe6f7" stroke-opacity=".35" stroke-dasharray="3 4"/><text x="312" y="30" text-anchor="end">1,000 m · total darkness</text>
+              <path d="M110 82 H312" stroke="#cfe6f7" stroke-opacity=".35" stroke-dasharray="3 4"/><text x="312" y="78" text-anchor="end">3,800 m · Titanic wreck</text>
+              <path d="M110 166 H312" stroke="#cfe6f7" stroke-opacity=".35" stroke-dasharray="3 4"/><text x="312" y="162" text-anchor="end">8,849 m · height of Everest</text>
+              <text x="312" y="212" text-anchor="end">10,935 m · the bottom</text>
+            </g>
+            <path d="M0 230 L0 222 L60 218 L120 220 L180 216 L240 222 L320 218 V230Z" fill="#3a2f2a"/>
+            <g id="sub"><ellipse cx="0" cy="0" rx="22" ry="11" fill="#ffd23f"/><rect x="-6" y="-17" width="12" height="8" rx="2" fill="#ffd23f"/><circle cx="8" cy="0" r="4" fill="#9fd8ff"/><path d="M-22 0 l-8 -6 v12Z" fill="#e0a800"/><path id="beam" d="M22 0 L70 -14 L70 14Z" fill="#fff6c2" opacity="0"/></g>
+            <text id="dep" x="12" y="24" font-family="Sora" font-size="17" font-weight="800" fill="#fff">0 m</text>
+          </svg>
+          <input type="range" id="dive" min="0" max="10935" step="5" value="0" aria-label="Depth in metres">
+          <p class="cap" id="divecap" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band feat" id="ring" data-s="ring" style="background:color-mix(in srgb,var(--sand) 45%,var(--bg))">
+  <div class="wrap">
+    <div class="fhead rv"><div class="num">2</div><div><span class="tag">Volcano and earthquake belt · Pacific rim</span><h2 class="h2">The Ring of Fire</h2><p class="lead">A horseshoe-shaped belt of volcanoes and earthquakes about 40,000 km long, around the edges of the Pacific.</p></div></div>
+    <div class="cols">
+      <div class="rv">
+        <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mayon_Volcano_as_of_March_2020.jpg?width=960" alt="Mayon Volcano in the Philippines, a near-perfect cone" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption><span>Mayon Volcano, Philippines</span><a href="https://commons.wikimedia.org/wiki/File:Mayon_Volcano_as_of_March_2020.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
+        <div class="facts">
+          <div><b>≈ 40,000 km</b><small>Length of the ring</small></div>
+          <div><b>≈ 75%</b><small>Of the world’s active volcanoes</small></div>
+          <div><b>≈ 90%</b><small>Of the world’s earthquakes</small></div>
+        </div>
+        <ul class="key">
+          <li>Here the Pacific Plate <b>grinds against and sinks under</b> the plates around it, melting rock into magma.</li>
+          <li>Countries on the ring, like <b>Japan, Indonesia, the Philippines and Chile</b>, get many earthquakes and eruptions.</li>
+          <li>Big undersea earthquakes here can cause <b>tsunamis</b> that cross the whole ocean.</li>
+        </ul>
+        <div class="news">
+          <div class="lab">In the news <em>30 Oct 2026</em></div>
+          <h3>Mayon volcano erupts in the Philippines</h3>
+          <p>Mayon, the Philippines’ most active volcano, erupted on 30 October 2026 and sent a huge plume of ash into the sky. The Philippines sits on the Ring of Fire, where about 90% of the world’s earthquakes happen.</p>
+          <p class="src">Source: <a href="https://www.foxweather.com/extreme-weather/video-philippines-mayon-volcano-erupts-massive-ash-plume">Fox Weather (Oct 2026)</a></p>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="panel">
+          <h3>Volcanoes around the ring</h3>
+          <p class="hint">Tap a volcano.</p>
+          <svg viewBox="0 0 320 190" aria-hidden="true">
+            <rect width="320" height="190" rx="12" fill="color-mix(in srgb,#9cc3e4 50%,var(--card))"/>
+            <path d="M95 168 L60 138 L40 118 L55 90 L70 58 L95 32 L170 22 L230 32 L255 62 L265 100 L280 140 L285 172" stroke="#e0452b" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+            <g font-family="Inter" font-size="10" font-weight="700" fill="#0b3a6a" text-anchor="middle"><text x="165" y="110">PACIFIC OCEAN</text></g>
+            <g font-family="Inter" font-size="9.5" font-weight="700" fill="#3b3127"><text x="12" y="80">ASIA</text><text x="310" y="18" text-anchor="end">AMERICAS</text></g>
+            <g id="vdots">
+              <g transform="translate(70 58)"><path d="M-9 8 L0 -8 L9 8Z" fill="#4a3b36"/><circle r="15" fill="none" stroke="#ff7a45" stroke-width="3" opacity="0"/></g>
+              <g transform="translate(55 90)"><path d="M-9 8 L0 -8 L9 8Z" fill="#4a3b36"/><circle r="15" fill="none" stroke="#ff7a45" stroke-width="3" opacity="0"/></g>
+              <g transform="translate(40 118)"><path d="M-9 8 L0 -8 L9 8Z" fill="#4a3b36"/><circle r="15" fill="none" stroke="#ff7a45" stroke-width="3" opacity="0"/></g>
+              <g transform="translate(255 62)"><path d="M-9 8 L0 -8 L9 8Z" fill="#4a3b36"/><circle r="15" fill="none" stroke="#ff7a45" stroke-width="3" opacity="0"/></g>
+            </g>
+          </svg>
+          <div class="seg" id="vbtn" style="margin:10px 0 0"><button>Fuji</button><button>Mayon</button><button>Krakatau</button><button>St Helens</button></div>
+          <div class="tinfo" id="vinfo" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.quiz{background:var(--main);color:#fff}
+.quiz .h2{color:#fff}.quiz .lead{color:#cfe0f0}
+.qcard{max-width:640px;margin-top:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:20px}
+.qtop{display:flex;justify-content:space-between;font-size:14px;color:#cfe0f0;margin-bottom:8px}
+.qcard h3{font-size:clamp(19px,4.5vw,23px);margin-bottom:14px}
+.opts{display:grid;gap:10px}
+.opts button{min-height:50px;text-align:left;padding:10px 16px;border-radius:14px;border:2px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.opts button:hover{border-color:var(--gold)}
+.opts button.ok{background:#1fb5a5;border-color:#1fb5a5;color:#06302b}.opts button.no{background:#c0584a;border-color:#c0584a}
+.opts button:disabled{cursor:default}
+.why{margin:12px 0 0;color:#e8f1fa;min-height:24px}
+.qbar{height:6px;background:rgba(255,255,255,.15);border-radius:99px;margin-bottom:14px;overflow:hidden}.qbar i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.qnext{margin-top:14px;background:var(--gold);color:var(--main)}
+footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:grid;gap:8px}
+</style>
+<section class="band quiz" id="quiz">
+  <div class="wrap">
+    <h2 class="h2 rv">Quick quiz</h2>
+    <p class="lead rv">Three quick questions. Tap an answer to check it.</p>
+    <div class="qcard rv" id="qcard" aria-live="polite"></div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <p style="margin:0"><b style="color:var(--ink)">Gyan Bharati School · Geography exhibition · Pacific Ocean</b>. Facts are commonly cited approximate figures. News was checked up to 11 December 2026. The map shows approximate positions, with outlines simplified.</p>
+    
+    <p style="margin:0">Map drawn from public shaded-relief and boundary data. Illustrations made for this page. Photos from Wikimedia Commons.</p>
+  </div>
+</footer>
+
+<script>
+{
+const TIPS={"mar": {"t": "1 · Mariana Trench", "d": "The deepest place in all the oceans.", "go": "mariana"}, "ring": {"t": "2 · Ring of Fire", "d": "A horseshoe of volcanoes and earthquakes around the Pacific.", "go": "ring"}};
+const NAME='Pacific Ocean';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>rvObs.observe(el));
+const chips=$$('.chips a[data-s]');
+const secObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)chips.forEach(c=>c.classList.toggle('on',c.dataset.s===e.target.dataset.s))}),{rootMargin:'-45% 0px -50% 0px'});
+$$('section[data-s]').forEach(s=>secObs.observe(s));
+const tip=$('#maptip');
+$$('.pin').forEach(p=>p.addEventListener('click',()=>{
+  $$('.pin').forEach(x=>x.classList.toggle('on',x===p));const o=TIPS[p.dataset.k];tip.innerHTML='';
+  const h=document.createElement('h3');h.textContent=o.t;const d=document.createElement('p');d.textContent=o.d;
+  const a=document.createElement('a');a.className='btn';a.href='#'+o.go;a.textContent='Read more →';tip.append(h,d,a);
+  const pl=$('.pulse');if(pl)pl.remove()}));
+function bars(el,data,max){el.innerHTML=data.map(r=>`<div class="bar ${r[2]||''}"><div><b>${r[0]}</b><small>${r[1]}</small></div><div class="tr"><i data-w="${(r[3]/max*100).toFixed(1)}"></i></div></div>`).join('');
+  new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){el.querySelectorAll('i').forEach(i=>i.style.width=i.dataset.w+'%');o.disconnect()}}),{threshold:.3}).observe(el)}
+function picker(btnSel,infoSel,data){const bs=$$(btnSel);function show(i){bs.forEach((b,j)=>b.classList.toggle('on',j===i));const el=$(infoSel);el.innerHTML='';const b=document.createElement('b');b.textContent=data[i][0];const p=document.createElement('span');p.textContent=data[i][1];el.append(b,p);return i}
+  bs.forEach((b,i)=>b.addEventListener('click',()=>show(i)));show(0);return show}
+
+/* dive */
+{const r=$('#dive');function dive(){const d=+r.value,y=12+d/10935*196;
+  $('#sub').setAttribute('transform',`translate(60 ${y})`);$('#dep').textContent=d.toLocaleString('en-IN')+' m';$('#beam').setAttribute('opacity',d>1000?.55:0);
+  $('#divecap').textContent=d<200?'Sunlit water: plants and most sea life live here.':d<1000?'The twilight zone: a little sunlight still reaches here.':d<3800?'Pitch black. Only glowing animals make light down here.':d<8849?'Deeper than the Titanic wreck. The water is near freezing.':d<10935?'Mount Everest would fit in here with over 2 km of water above its peak!':'The bottom: 10,935 m down. The water pushes over 1,000 times harder than the air at the surface.'}
+r.addEventListener('input',dive);dive()}
+/* ring volcanoes */
+{picker('#vbtn button','#vinfo',[['Mount Fuji · Japan · 3,776 m','Japan’s highest and most famous mountain. It last erupted in 1707.'],['Mayon · Philippines · about 2,460 m','Famous for its almost perfect cone. It is the Philippines’ most active volcano and erupted again in October 2026.'],['Krakatau · Indonesia','Its huge 1883 eruption was heard thousands of kilometres away. A new island, “Child of Krakatau”, has grown in its place.'],['Mount St Helens · USA','Its 1980 eruption blew the top off the mountain, making it about 400 m shorter.']]);
+const g=$$('#vdots g');$$('#vbtn button').forEach((b,i)=>b.addEventListener('click',()=>g.forEach((x,j)=>x.querySelector('circle').setAttribute('opacity',j===i?1:0))))}
+
+const Q=[
+ {q:'What is the deepest point in the ocean called?',o:['Java Trench','Challenger Deep','Mariana Island','Puerto Rico Trench'],a:1,w:'The Challenger Deep in the Mariana Trench is about 10,935 m deep.'},
+ {q:'If Mount Everest were placed in the Challenger Deep, its peak would be…',o:['Above the sea','Exactly at sea level','About 2 km underwater','About 100 m underwater'],a:2,w:'Everest is 8,849 m tall; the Deep is 10,935 m, so its peak would be about 2 km under water.'},
+ {q:'About how many of the world’s earthquakes happen on the Ring of Fire?',o:['10%','50%','90%','25%'],a:2,w:'About 90% of earthquakes happen along the Ring of Fire.'}];
+let qi=0,score=0;
+function renderQ(){const c=$('#qcard');c.innerHTML='';
+  if(qi===Q.length){const h=document.createElement('h3');h.textContent=`You scored ${score} out of ${Q.length}!`;
+    const p=document.createElement('p');p.className='why';p.textContent=score===Q.length?'Perfect! You are a '+NAME+' expert.':'Good try! Scroll up to find the ones you missed.';
+    const b=document.createElement('button');b.className='btn qnext';b.textContent='Play again ↺';b.onclick=()=>{qi=0;score=0;renderQ()};c.append(h,p,b);return}
+  const it=Q[qi];
+  c.innerHTML=`<div class="qbar"><i style="width:${qi/Q.length*100}%"></i></div><div class="qtop"><span>Question ${qi+1} of ${Q.length}</span><span>Score ${score}</span></div>`;
+  const h=document.createElement('h3');h.textContent=it.q;const o=document.createElement('div');o.className='opts';const why=document.createElement('p');why.className='why';
+  it.o.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{
+    const all=[...o.children];all.forEach(x=>x.disabled=true);all[it.a].classList.add('ok');
+    if(i===it.a){score++;why.textContent='✓ Correct! '+it.w}else{b.classList.add('no');why.textContent='✗ Not quite. '+it.w}
+    const n=document.createElement('button');n.className='btn qnext';n.textContent=qi===Q.length-1?'See my score':'Next question →';n.onclick=()=>{qi++;renderQ()};c.appendChild(n);n.focus({preventScroll:true})};o.appendChild(b)});
+  c.append(h,o,why)}
+renderQ();
+}
+</script>
+</body>
+</html>
