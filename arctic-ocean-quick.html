@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arctic Ocean (quick guide): sea ice and India’s Himadri station</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a crisp exhibition guide for busy visitors on their phones: short, scannable, no padding.
+   IDEA: the Arctic as a frozen ocean that breathes with the seasons, and India's station studying it.
+   PICTURE: northern lights over sea ice with a polar bear, then a polar map from above the North Pole.
+   COLOUR and TYPE: polar night blue (dominant), aurora green (support), ice white (accent); Sora + Inter.
+   LAYOUT: hero → map → two short feature cards → 3-question quiz. */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf9,#160f12);--ink:light-dark(#1d1a1c,#f3eef0);--soft:light-dark(#5f5960,#b9adb3);--card:light-dark(#ffffff,#22181c);--line:light-dark(#ebe1dc,#3a2a30);--main:#12344d;--gold:#4fd1a8;--sand:light-dark(#f8ecdc,#2c2118);--teal:#1fb5a5;--tealink:light-dark(#0c7c71,#4fd8c9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,5vw,64px) max(5vw,18px)}
+.wrap{max-width:1080px;margin:0 auto}
+a{color:var(--tealink)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+
+<style>.photo{margin:0 0 16px;border-radius:18px;overflow:hidden;background:var(--sand);position:relative}.photo img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 8px;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.photo figcaption a{color:#fff;opacity:.85;font-size:12px}
+.key{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}.key li{position:relative;padding:10px 12px 10px 38px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:16px;line-height:1.45}.key li::before{content:"✓";position:absolute;left:12px;top:10px;width:18px;height:18px;border-radius:50%;background:var(--main);color:#fff;font-size:11px;display:grid;place-items:center;font-weight:800}
+body .feat .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}body .feat .facts>div{padding:12px 10px}body .feat .facts b{font-size:clamp(14px,3.9vw,22px)}body .feat .facts small{font-size:12.5px}
+.bars{display:grid;gap:9px}.bar{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:8px;align-items:center;font-size:14px}.bar .tr{background:var(--line);border-radius:99px;height:22px;overflow:hidden}.bar .tr i{display:block;height:100%;width:0;border-radius:99px;background:#9fb3c8;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}.bar.hi .tr i{background:var(--gold)}.bar small{display:block;color:var(--soft);font-size:12.5px}
+.tinfo{background:var(--sand);border-radius:14px;padding:12px 14px;margin-top:12px;min-height:70px}.tinfo b{font-family:Sora,sans-serif;display:block;margin-bottom:2px}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--main);color:#fff;position:relative;overflow:hidden}
+.hero .txt{position:relative;z-index:2;padding:clamp(26px,6vw,56px) max(5vw,18px) 0;max-width:1080px;margin:0 auto}
+.kicker{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:99px;font-size:14px;flex-wrap:wrap}
+.hero h1{font-size:clamp(40px,9vw,76px);font-weight:800;margin:14px 0 10px}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:580px;margin:0;color:#dbe8f1;font-size:17px}
+.scene{display:block;width:100%;height:clamp(210px,40vw,420px);margin-top:-10px}
+.flag{animation:wave 3s ease-in-out infinite;transform-origin:center top}
+@keyframes wave{50%{transform:skewX(8deg) translateY(1px)}}
+.chips{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,18px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.chips a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:9px 15px;border-radius:99px;background:var(--card);border:1px solid var(--line);min-height:44px;display:inline-flex;align-items:center;gap:7px}
+.chips a b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--main);color:#fff;font-size:12px}
+.chips a.on{background:var(--main);color:#fff;border-color:var(--main)}.chips a.on b{background:var(--gold);color:var(--main)}
+</style>
+<style>.aur{animation:au 7s ease-in-out infinite;transform-origin:600px 180px}@keyframes au{50%{transform:scaleY(1.15) translateX(20px);opacity:.75}}@media (prefers-reduced-motion:reduce){.aur{animation:none}}</style>
+<header class="hero">
+  <div class="txt">
+    <span class="kicker"><b>Gyan Bharati School</b> · Geography exhibition · Arctic Ocean · Quick guide</span>
+    <h1>Arctic: the <span>frozen</span> top of the world</h1>
+    <p>The smallest ocean is capped with floating ice that grows every winter and shrinks every summer. India studies it from a station near the North Pole. A quick guide in 2 minutes.</p>
+  </div>
+<svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration: green northern lights over a dark Arctic sea dotted with floating sea ice, with a polar bear standing on an ice floe">
+    <defs>
+      <linearGradient id="arsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12344d" stop-opacity="0"/><stop offset=".4" stop-color="#16405e"/><stop offset="1" stop-color="#2f6a8a"/></linearGradient>
+      <linearGradient id="arsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4f6e"/><stop offset="1" stop-color="#0a2233"/></linearGradient>
+      <linearGradient id="aur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fe0c4" stop-opacity="0"/><stop offset=".5" stop-color="#7fe0c4" stop-opacity=".55"/><stop offset="1" stop-color="#7fe0c4" stop-opacity="0"/></linearGradient>
+    </defs>
+    <rect width="1200" height="420" fill="url(#arsky)"/>
+    <g class="aur"><path d="M150 210 C300 120 420 200 560 130 C700 70 820 170 1050 100 L1050 180 C820 240 700 150 560 210 C420 270 300 200 150 280Z" fill="url(#aur)"/></g>
+    <g fill="#e8f4ff" opacity=".8"><circle cx="230" cy="80" r="1.6"/><circle cx="400" cy="60" r="1.2"/><circle cx="640" cy="50" r="1.6"/><circle cx="880" cy="70" r="1.3"/><circle cx="980" cy="40" r="1.6"/><circle cx="320" cy="140" r="1.1"/><circle cx="760" cy="110" r="1.2"/></g>
+    <rect y="286" width="1200" height="134" fill="url(#arsea)"/>
+    <g fill="#e6f1f8"><path d="M120 300 L250 296 L270 310 L110 312Z"/><path d="M760 304 L900 300 L930 314 L750 316Z"/><path d="M980 330 L1090 326 L1110 340 L970 342Z"/><path d="M200 350 L320 346 L340 360 L190 362Z"/></g>
+    <g fill="#9fbfd4" opacity=".6"><path d="M110 312 L270 310 L262 318 L118 318Z"/><path d="M750 316 L930 314 L920 322 L758 322Z"/></g>
+    <path d="M440 322 L700 316 L740 338 L420 344Z" fill="#f3f9fd"/><path d="M420 344 L740 338 L726 352 L432 354Z" fill="#a9c6d8"/>
+    <g transform="translate(590 322)">
+      <ellipse cx="0" cy="-22" rx="44" ry="20" fill="#f7f3e8"/>
+      <path d="M36 -30 Q52 -40 66 -34 Q74 -30 70 -24 Q60 -20 42 -18Z" fill="#f7f3e8"/>
+      <circle cx="66" cy="-30" r="2" fill="#1d1a1c"/><circle cx="72" cy="-26" r="2" fill="#1d1a1c"/><circle cx="50" cy="-38" r="5" fill="#f7f3e8"/>
+      <rect x="-36" y="-10" width="13" height="18" rx="5" fill="#ece6d6"/><rect x="-14" y="-8" width="13" height="16" rx="5" fill="#f7f3e8"/><rect x="10" y="-10" width="13" height="18" rx="5" fill="#ece6d6"/><rect x="28" y="-8" width="13" height="16" rx="5" fill="#f7f3e8"/>
+    </g>
+  </svg>
+</header>
+<nav class="chips" aria-label="Sections">
+  <a href="#map"><b>⌖</b>Map</a>
+  <a href="#seaice" data-s="seaice"><b>1</b>Sea ice</a>
+  <a href="#himadri" data-s="himadri"><b>2</b>Himadri</a>
+  <a href="#quiz"><b>?</b>Quiz</a>
+</nav>
+
+<style>
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center}
+.mapbox{position:relative;border-radius:18px;box-shadow:0 14px 40px rgba(18,52,77,.2);aspect-ratio:1350/918;background:#9cc3e4;margin-top:22px}
+.mapbox img{width:100%;height:100%;display:block;border-radius:18px}
+.pin{position:absolute;transform:translate(-50%,-100%);border:0;background:none;padding:0;cursor:pointer;width:48px;height:56px}
+.pin span{position:absolute;left:50%;top:0;transform:translateX(-50%);width:38px;height:38px;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--main);border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.3);display:grid;place-items:center;transition:background .25s,scale .25s}
+.pin span i{rotate:45deg;font-style:normal;color:#fff;font:700 16px Sora,sans-serif}
+.pin.on span{background:var(--gold);scale:1.15}.pin.on span i{color:var(--main)}
+.pin:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+.pulse{position:absolute;left:50%;top:19px;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:var(--gold);opacity:.5;animation:pl 2s ease-out infinite}
+@keyframes pl{to{transform:scale(2.2);opacity:0}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--soft);margin-top:12px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.maptip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:16px;min-height:120px}
+.maptip h3{font-size:20px;margin-bottom:6px}.maptip p{margin:0 0 10px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;border:0;background:var(--main);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn:disabled{opacity:.45;cursor:default}
+.h2{font-size:clamp(30px,6vw,44px);margin-bottom:12px}
+.lead{color:var(--soft);font-size:17px;max-width:60ch;margin:0}
+.stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.stat3 div{background:var(--sand);border-radius:14px;padding:12px}
+.stat3 b{display:block;font:800 clamp(19px,4.4vw,28px) Sora,sans-serif;white-space:nowrap}
+.stat3 small{color:var(--soft);font-size:13px;line-height:1.3;display:block}
+@media(max-width:760px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="map">
+  <div class="wrap mapgrid">
+    <div class="rv">
+      <div class="mapbox" style="aspect-ratio:1080/1080">
+        <img src="arctic-ocean-quick_map.jpg" alt="Shaded relief map of the Arctic seen from above the North Pole, with the Arctic Ocean in the middle surrounded by Russia, Alaska, Canada, Greenland and northern Europe. A red star marks the North Pole and an orange square marks India’s Himadri station on Svalbard" width="1080" height="1080">
+        <button class="pin" data-k="ice" style="left:50.0%;top:50.0%" aria-label="Sea ice and the North Pole"><div class="pulse"></div><span><i>1</i></span></button>
+        <button class="pin" data-k="him" style="left:39.8%;top:65.8%" aria-label="Himadri station"><span><i>2</i></span></button>
+      </div>
+      <div class="legend"><span><i style="background:#d64545"></i>North Pole</span><span><i style="background:#ff9933"></i>Himadri (India)</span></div>
+    </div>
+    <div class="rv">
+      <h2 class="h2">Where is the Arctic Ocean?</h2>
+      <p class="lead">It sits right at the top of the world, around the North Pole, almost surrounded by Russia, North America, Greenland and northern Europe.</p>
+      <div class="stat3">
+        <div><b>Smallest</b><small>Of the world’s five oceans</small></div>
+        <div><b>0</b><small>Land at the North Pole: it sits on floating ice</small></div>
+        <div><b>5</b><small>Countries with Arctic Ocean coasts</small></div>
+      </div>
+      <div class="maptip" id="maptip" aria-live="polite"><h3>Tap a pin on the map</h3><p>Each pin opens a quick preview. Jump to the full story from there.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.feat{border-top:1px solid var(--line)}
+.fhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;margin-bottom:22px}
+.num{width:58px;height:58px;border-radius:16px;background:var(--main);color:var(--gold);display:grid;place-items:center;font:800 26px Sora,sans-serif}
+.tag{display:inline-block;font-size:14px;font-weight:600;color:var(--tealink);margin-bottom:6px}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:start}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.facts b{display:block;font:800 clamp(19px,4.4vw,26px) Sora,sans-serif;white-space:nowrap}
+.facts small{display:block;color:var(--soft);font-size:13px;line-height:1.35}
+.body p{margin:0 0 14px}
+.news{background:linear-gradient(135deg,color-mix(in srgb,var(--teal) 14%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--teal) 40%,var(--line));border-radius:18px;padding:18px 20px;margin-top:8px}
+.news .lab{display:flex;gap:8px;align-items:center;font-weight:700;color:var(--tealink);font-size:14px;margin-bottom:6px}
+.news .lab em{font-style:normal;background:var(--teal);color:#06302b;padding:2px 9px;border-radius:99px;font-size:13px}
+.news h3{font-size:19px;margin-bottom:8px}.news p{margin:0 0 10px}.news .src{font-size:13px;color:var(--soft);margin:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 10px 30px rgba(18,52,77,.07)}
+.panel+.panel{margin-top:14px}
+.panel h3{font-size:19px;margin-bottom:4px}.panel .hint{color:var(--soft);font-size:14px;margin:0 0 12px}
+.panel svg{display:block;width:100%;height:auto}
+.dyk{margin-top:16px;display:grid;gap:10px}
+.dyk button{all:unset;cursor:pointer;display:block;background:var(--sand);border-radius:14px;padding:14px 16px;min-height:44px}
+.dyk button:focus-visible{outline:3px solid var(--gold)}
+.dyk .q{font-weight:700}.dyk .a{display:block;max-height:0;overflow:hidden;opacity:0;transition:max-height .45s ease,opacity .35s ease,margin .3s}
+.dyk button[aria-expanded=true] .a{max-height:220px;opacity:1;margin-top:6px}
+.dyk .q::after{content:" +";color:var(--tealink)}.dyk button[aria-expanded=true] .q::after{content:" −"}
+input[type=range]{width:100%;height:44px;accent-color:var(--main);cursor:pointer}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.read div{background:var(--sand);border-radius:12px;padding:8px 10px}
+.read b{display:block;font:800 18px Sora,sans-serif;white-space:nowrap}.read small{color:var(--soft);font-size:12.5px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.seg button.on{background:var(--main);color:#fff;border-color:var(--main)}
+.cap{font-size:15px;margin:8px 0 0}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>#icec{transition:r .25s}</style>
+<section class="band feat" id="seaice" data-s="seaice">
+  <div class="wrap">
+    <div class="fhead rv"><div class="num">1</div><div><span class="tag">Floating ice · Around the North Pole</span><h2 class="h2">Arctic sea ice</h2><p class="lead">A huge sheet of frozen seawater floats on the Arctic Ocean. It grows in winter and shrinks in summer.</p></div></div>
+    <div class="cols">
+      <div class="rv">
+        <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Polar_Bear_AdF.jpg?width=960" alt="A polar bear walking on Arctic sea ice" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption><span>A polar bear on the sea ice</span><a href="https://commons.wikimedia.org/wiki/File:Polar_Bear_AdF.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
+        <div class="facts">
+          <div><b>14.29M km²</b><small>Biggest ice cover, March 2026</small></div>
+          <div><b>4.6M km²</b><small>Smallest ice cover, Sept 2026</small></div>
+          <div><b>20</b><small>Lowest-ice summers: all since 2007</small></div>
+        </div>
+        <ul class="key">
+          <li>Sea ice is <b>frozen seawater</b>, usually only a few metres thick, floating on the ocean.</li>
+          <li>It is biggest in <b>March</b> and smallest in <b>September</b>, after the summer of 24-hour sunshine.</li>
+          <li><b>Polar bears</b> hunt seals from the ice, and <b>harp seals</b> give birth on it, so less ice makes life harder for both.</li>
+        </ul>
+        <div class="news">
+          <div class="lab">In the news <em>Sep 2026</em></div>
+          <h3>Arctic ice ties 10th-lowest summer on record</h3>
+          <p>On 12 September 2026, Arctic sea ice shrank to about 4.6 million km², tying 2008, 2010 and 2025 as the 10th-lowest since satellite records began. The 20 lowest summers on record have all come since 2007.</p>
+          <p class="src">Sources: <a href="https://science.nasa.gov/earth/earth-observatory/arctic-sea-ice-shrinks-to-its-2026-minimum/">NASA Earth Observatory (Sep 2026)</a> · <a href="https://www.carbonbrief.org/concerning-low-sea-ice-persists-as-antarctic-hits-third-lowest-winter-peak">Carbon Brief (Sep 2026)</a></p>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="panel">
+          <h3>Watch the ice melt, March to September</h3>
+          <p class="hint">A simplified view from above the North Pole. Drag through the months.</p>
+          <svg viewBox="0 0 320 220" aria-hidden="true">
+            <rect width="320" height="220" rx="12" fill="#1d4f6e"/>
+            <circle cx="160" cy="110" r="104" fill="none" stroke="#8a9a76" stroke-width="16" opacity=".9"/>
+            <circle id="icec" cx="160" cy="110" r="90" fill="#eef6fb"/>
+            <circle cx="160" cy="110" r="59" fill="none" stroke="#ffd27a" stroke-width="2.5" stroke-dasharray="6 5"/>
+            <path d="M160 102 l2.4 5 5.4 .6 -4 3.7 1.2 5.3 -5 -2.8 -5 2.8 1.2 -5.3 -4 -3.7 5.4 -.6Z" fill="#d64545"/>
+            <text id="imon" x="14" y="24" font-family="Sora" font-size="15" font-weight="800" fill="#fff">March</text>
+            <text id="iarea" x="306" y="24" text-anchor="end" font-family="Inter" font-size="12" font-weight="700" fill="#fff"></text>
+          </svg>
+          <input type="range" id="month" min="0" max="6" step="1" value="0" aria-label="Month, from March to September">
+          <p class="cap"><span style="color:#b8860b;font-weight:700">- - -</span> Average September ice, 1981–2010</p>
+          <p class="cap" id="icap" aria-live="polite"></p>
+        </div>
+        <div class="panel">
+          <h3>Born on the ice</h3>
+          <figure class="photo" style="margin:4px 0 12px"><img src="harp-seal-pup.jpg" alt="A fluffy white baby harp seal lying on snow-covered sea ice" loading="lazy"><figcaption><span>A baby harp seal on the sea ice</span></figcaption></figure>
+          <p class="cap">Harp seals give birth on the sea ice in late winter. The pups’ fluffy white coat keeps them warm and hidden on the snow for their first few weeks. Less sea ice means fewer safe places for them to be born.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band feat" id="himadri" data-s="himadri" style="background:color-mix(in srgb,var(--sand) 45%,var(--bg))">
+  <div class="wrap">
+    <div class="fhead rv"><div class="num">2</div><div><span class="tag">India’s Arctic station · Svalbard, Norway</span><h2 class="h2">Himadri: India in the Arctic</h2><p class="lead">India’s first Arctic research station, at an international science village on the islands of Svalbard.</p></div></div>
+    <div class="cols">
+      <div class="rv">
+        <div class="facts">
+          <div><b>2008</b><small>Opened on 1 July</small></div>
+          <div><b>≈ 1,200 km</b><small>From the North Pole</small></div>
+          <div><b>Since 2023</b><small>Scientists stay through winter</small></div>
+        </div>
+        <ul class="key">
+          <li>“Himadri” means <b>“abode of snow”</b>. It is at Ny-Ålesund on Svalbard, part of Norway.</li>
+          <li>India signed the <b>Svalbard Treaty</b> back in <b>1920</b>, and joined the Arctic Council as an observer in 2013.</li>
+          <li>Scientists study how the warming Arctic may be linked to <b>India’s monsoon</b> and weather.</li>
+        </ul>
+        <div class="news">
+          <div class="lab">In the news <em>Jul 2026</em></div>
+          <h3>MPs review India’s polar research</h3>
+          <p>In July 2026, a parliamentary committee reviewed India’s work in the Arctic and Antarctic. It noted that Norway has placed new limits on research on Svalbard, where Himadri is, and asked the government to discuss them with Norway.</p>
+          <p class="src">Sources: <a href="https://prsindia.org/policy/report-summaries/india-s-role-and-presence-in-the-arctic-and-antarctic-regions">PRS Legislative Research (Aug 2026)</a> · <a href="https://www.ncaor.gov.in/arctics">NCPOR: India in the Arctic</a></p>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="panel">
+          <h3>A year of light and dark at Himadri</h3>
+          <p class="hint">Himadri is so far north that the sun behaves strangely. Pick a month.</p>
+          <svg viewBox="0 0 320 170" aria-hidden="true">
+            <rect id="hsky" width="320" height="170" rx="12" fill="#0b1d2e" style="transition:fill .5s"/>
+            <g id="hstars" fill="#fff" style="transition:opacity .5s"><circle cx="40" cy="30" r="1.5"/><circle cx="90" cy="60" r="1.2"/><circle cx="150" cy="24" r="1.6"/><circle cx="220" cy="48" r="1.3"/><circle cx="280" cy="28" r="1.5"/><path d="M20 90 C90 40 160 90 230 50 C260 34 290 40 310 30 L310 60 C280 70 250 66 230 80 C160 116 90 70 20 120Z" fill="#7fe0c4" opacity=".35"/></g>
+            <circle id="hsun" cx="160" cy="140" r="16" fill="#ffd23f" style="transition:cy .5s,opacity .5s"/>
+            <path d="M0 140 L60 120 L110 134 L170 112 L230 132 L320 118 V170 H0Z" fill="#dbe7ef"/>
+            <rect x="140" y="122" width="40" height="22" fill="#d64545"/><path d="M136 122 L160 110 L184 122Z" fill="#8f2d2d"/><rect x="152" y="130" width="8" height="8" fill="#ffe6a8"/>
+            <text id="hlabel" x="14" y="24" font-family="Sora" font-size="14" font-weight="800" fill="#fff"></text>
+          </svg>
+          <input type="range" id="hmon" min="0" max="11" step="1" value="5" aria-label="Month of the year">
+          <p class="cap" id="hcap" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.quiz{background:var(--main);color:#fff}
+.quiz .h2{color:#fff}.quiz .lead{color:#d2e1ec}
+.qcard{max-width:640px;margin-top:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:20px}
+.qtop{display:flex;justify-content:space-between;font-size:14px;color:#d2e1ec;margin-bottom:8px}
+.qcard h3{font-size:clamp(19px,4.5vw,23px);margin-bottom:14px}
+.opts{display:grid;gap:10px}
+.opts button{min-height:50px;text-align:left;padding:10px 16px;border-radius:14px;border:2px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.opts button:hover{border-color:var(--gold)}
+.opts button.ok{background:#1fb5a5;border-color:#1fb5a5;color:#06302b}.opts button.no{background:#c0584a;border-color:#c0584a}
+.opts button:disabled{cursor:default}
+.why{margin:12px 0 0;color:#edf4f8;min-height:24px}
+.qbar{height:6px;background:rgba(255,255,255,.15);border-radius:99px;margin-bottom:14px;overflow:hidden}.qbar i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.qnext{margin-top:14px;background:var(--gold);color:var(--main)}
+footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:grid;gap:8px}
+</style>
+<section class="band quiz" id="quiz">
+  <div class="wrap">
+    <h2 class="h2 rv">Quick quiz</h2>
+    <p class="lead rv">Three quick questions. Tap an answer to check it.</p>
+    <div class="qcard rv" id="qcard" aria-live="polite"></div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <p style="margin:0"><b style="color:var(--ink)">Gyan Bharati School · Geography exhibition · Arctic Ocean</b>. Facts are commonly cited approximate figures. News was checked up to 11 December 2026. The map shows approximate positions, with outlines simplified.</p>
+    
+    <p style="margin:0">Map drawn from public shaded-relief and boundary data. Illustrations made for this page. Photos from Wikimedia Commons.</p>
+  </div>
+</footer>
+
+<script>
+{
+const TIPS={"ice": {"t": "1 · Sea ice and the North Pole", "d": "Floating ice covers much of the ocean, even at the Pole.", "go": "seaice"}, "him": {"t": "2 · Himadri station", "d": "India’s Arctic research station on Svalbard, Norway.", "go": "himadri"}};
+const NAME='Arctic Ocean';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>rvObs.observe(el));
+const chips=$$('.chips a[data-s]');
+const secObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)chips.forEach(c=>c.classList.toggle('on',c.dataset.s===e.target.dataset.s))}),{rootMargin:'-45% 0px -50% 0px'});
+$$('section[data-s]').forEach(s=>secObs.observe(s));
+const tip=$('#maptip');
+$$('.pin').forEach(p=>p.addEventListener('click',()=>{
+  $$('.pin').forEach(x=>x.classList.toggle('on',x===p));const o=TIPS[p.dataset.k];tip.innerHTML='';
+  const h=document.createElement('h3');h.textContent=o.t;const d=document.createElement('p');d.textContent=o.d;
+  const a=document.createElement('a');a.className='btn';a.href='#'+o.go;a.textContent='Read more →';tip.append(h,d,a);
+  const pl=$('.pulse');if(pl)pl.remove()}));
+function bars(el,data,max){el.innerHTML=data.map(r=>`<div class="bar ${r[2]||''}"><div><b>${r[0]}</b><small>${r[1]}</small></div><div class="tr"><i data-w="${(r[3]/max*100).toFixed(1)}"></i></div></div>`).join('');
+  new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){el.querySelectorAll('i').forEach(i=>i.style.width=i.dataset.w+'%');o.disconnect()}}),{threshold:.3}).observe(el)}
+function picker(btnSel,infoSel,data){const bs=$$(btnSel);function show(i){bs.forEach((b,j)=>b.classList.toggle('on',j===i));const el=$(infoSel);el.innerHTML='';const b=document.createElement('b');b.textContent=data[i][0];const p=document.createElement('span');p.textContent=data[i][1];el.append(b,p);return i}
+  bs.forEach((b,i)=>b.addEventListener('click',()=>show(i)));show(0);return show}
+
+/* sea ice months */
+{const M=['March','April','May','June','July','August','September'],r=$('#month');
+function ice(){const i=+r.value,A=14.3-(14.3-4.6)*Math.pow(i/6,1.3);$('#icec').setAttribute('r',90*Math.sqrt(A/14.3));$('#imon').textContent=M[i];
+  $('#iarea').textContent=i===0?'≈ 14.3 million km²':i===6?'≈ 4.6 million km²':'';
+  $('#icap').textContent=i===0?'March 2026: the ice is at its biggest after the long, dark winter.':i===6?'September 2026: the ice is at its smallest, well inside the dashed line showing a normal September in 1981–2010.':'The sun shines almost all day and night, and the ice melts back.'}
+r.addEventListener('input',ice);ice()}
+/* midnight sun */
+{const N=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const S=['night','return','normal','start','sun','sun','sun','end','normal','dark','night','night'];
+const C={night:['Polar night','The sun never rises. It stays dark all day, and the northern lights often glow in the sky.'],return:['The sun comes back','Around the middle of the month, the sun peeks above the horizon again for the first time in months.'],normal:['Day and night','There are days and nights, a bit like at home, but the days change length very fast.'],start:['Midnight sun begins','From late April, the sun stops setting at all.'],sun:['Midnight sun','The sun never sets! It circles the sky all day and all night.'],end:['Midnight sun ends','In late August the sun starts setting again.'],dark:['Polar night begins','From late October the sun stops rising, and the long dark winter begins.']};
+const r=$('#hmon');function sun(){const i=+r.value,k=S[i],[t,c]=C[k];
+  const sky={night:'#0b1d2e',return:'#2a3f63',normal:'#5b8fb8',start:'#7fb5dc',sun:'#9fd0f0',end:'#7fb5dc',dark:'#2a3f63'}[k];
+  $('#hsky').setAttribute('fill',sky);$('#hstars').style.opacity=(k==='night'||k==='dark')?1:k==='return'?.5:0;
+  $('#hsun').setAttribute('cy',{night:200,return:128,normal:96,start:70,sun:50,end:70,dark:150}[k]);$('#hsun').style.opacity=(k==='night')?0:1;
+  $('#hlabel').textContent=N[i];$('#hcap').innerHTML='';const b=document.createElement('b');b.textContent=t+': ';$('#hcap').append(b,c)}
+r.addEventListener('input',sun);sun()}
+
+const Q=[
+ {q:'What is under the ice at the North Pole?',o:['Land','Rock','The Arctic Ocean','A volcano'],a:2,w:'There is no land at the North Pole, just floating sea ice on the ocean.'},
+ {q:'In which month is Arctic sea ice usually smallest?',o:['March','January','December','September'],a:3,w:'It melts all summer and is smallest in September.'},
+ {q:'What is the name of India’s Arctic research station?',o:['Maitri','Himadri','Bharati','Dakshin Gangotri'],a:1,w:'Himadri, on Svalbard in Norway, opened in 2008.'}];
+let qi=0,score=0;
+function renderQ(){const c=$('#qcard');c.innerHTML='';
+  if(qi===Q.length){const h=document.createElement('h3');h.textContent=`You scored ${score} out of ${Q.length}!`;
+    const p=document.createElement('p');p.className='why';p.textContent=score===Q.length?'Perfect! You are a '+NAME+' expert.':'Good try! Scroll up to find the ones you missed.';
+    const b=document.createElement('button');b.className='btn qnext';b.textContent='Play again ↺';b.onclick=()=>{qi=0;score=0;renderQ()};c.append(h,p,b);return}
+  const it=Q[qi];
+  c.innerHTML=`<div class="qbar"><i style="width:${qi/Q.length*100}%"></i></div><div class="qtop"><span>Question ${qi+1} of ${Q.length}</span><span>Score ${score}</span></div>`;
+  const h=document.createElement('h3');h.textContent=it.q;const o=document.createElement('div');o.className='opts';const why=document.createElement('p');why.className='why';
+  it.o.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{
+    const all=[...o.children];all.forEach(x=>x.disabled=true);all[it.a].classList.add('ok');
+    if(i===it.a){score++;why.textContent='✓ Correct! '+it.w}else{b.classList.add('no');why.textContent='✗ Not quite. '+it.w}
+    const n=document.createElement('button');n.className='btn qnext';n.textContent=qi===Q.length-1?'See my score':'Next question →';n.onclick=()=>{qi++;renderQ()};c.appendChild(n);n.focus({preventScroll:true})};o.appendChild(b)});
+  c.append(h,o,why)}
+renderQ();
+}
+</script>
+</body>
+</html>
