@@ -48,28 +48,36 @@ body .feat .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}body .fe
 .chips a b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--main);color:#fff;font-size:12px}
 .chips a.on{background:var(--main);color:#fff;border-color:var(--main)}.chips a.on b{background:var(--gold);color:var(--main)}
 </style>
-<style>.fount path{transform-box:fill-box;transform-origin:50% 100%;animation:ft 1.4s ease-in-out infinite}.fount path:nth-child(2n){animation-delay:.5s}@keyframes ft{50%{transform:scaleY(.75)}}</style>
+<style>.gsr{stroke-dasharray:60 40;animation:gsf 3s linear infinite}@keyframes gsf{to{stroke-dashoffset:-200}}.glow{animation:gl 2.4s ease-in-out infinite}@keyframes gl{50%{opacity:.6}}.bub circle{animation:bb 2.6s ease-in infinite}.bub circle:nth-child(2){animation-delay:.8s}.bub circle:nth-child(3){animation-delay:1.6s}@keyframes bb{to{transform:translateY(-40px);opacity:0}}@media (prefers-reduced-motion:reduce){.gsr,.glow,.bub circle{animation:none}}</style>
 <header class="hero">
   <div class="txt">
     <span class="kicker"><b>Gyan Bharati School</b> · Geography exhibition · Atlantic Ocean · Quick guide</span>
     <h1>Atlantic: an ocean that is <span>growing</span></h1>
     <p>An underwater mountain range is slowly pulling the Atlantic wider, and a warm current carries tropical heat all the way to Europe. A quick guide in 2 minutes.</p>
   </div>
-<svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration: a glowing lava fissure erupting on dark Icelandic ground at dusk on the left, and the Atlantic Ocean with a ship on the right">
+<svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration: the Atlantic Ocean at dusk with a ship on the horizon, a warm current flowing through the water, and below, a cut-away of the sea floor where glowing magma rises along the Mid-Atlantic Ridge as the plates spread apart">
     <defs>
-      <linearGradient id="asky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#164e63"/><stop offset=".65" stop-color="#4b8fa6"/><stop offset="1" stop-color="#f3b27a"/></linearGradient>
-      <linearGradient id="asea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a7a96"/><stop offset="1" stop-color="#0d3446"/></linearGradient>
-      <radialGradient id="alava"><stop offset="0" stop-color="#ffe08a"/><stop offset=".5" stop-color="#ff7a2f"/><stop offset="1" stop-color="#ff7a2f" stop-opacity="0"/></radialGradient>
+      <linearGradient id="asky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#164e63" stop-opacity="0"/><stop offset=".35" stop-color="#1f6680"/><stop offset=".7" stop-color="#4a96ab"/><stop offset="1" stop-color="#f3c27a"/></linearGradient>
+      <linearGradient id="asea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8aa6"/><stop offset=".5" stop-color="#16566f"/><stop offset="1" stop-color="#0a2c3a"/></linearGradient>
+      <radialGradient id="asun"><stop offset="0" stop-color="#fff3d1"/><stop offset=".45" stop-color="#f7b955"/><stop offset="1" stop-color="#f7b955" stop-opacity="0"/></radialGradient>
+      <radialGradient id="amag" cx=".5" cy="1" r=".9"><stop offset="0" stop-color="#ffe08a"/><stop offset=".45" stop-color="#ff7a2f"/><stop offset="1" stop-color="#ff7a2f" stop-opacity="0"/></radialGradient>
     </defs>
-    <rect width="1200" height="420" fill="url(#asky)"/>
-    <rect x="690" y="300" width="510" height="120" fill="url(#asea)"/>
-    <path d="M690 304 Q750 296 810 304 T930 304 T1050 304 T1170 304 T1290 304" stroke="#d5ecf2" stroke-width="3" fill="none" opacity=".55"/>
-    <g transform="translate(150 0)"><ellipse cx="330" cy="270" rx="230" ry="80" fill="url(#alava)" opacity=".6"/>
-        <path d="M-150 420 L-150 296 L0 296 Q120 284 240 292 Q360 282 470 294 Q540 290 600 312 L600 420Z" fill="#2b2a2e"/>
-    <path d="M150 296 L520 300" stroke="#ff7a2f" stroke-width="6" stroke-linecap="round"/>
-    <g class="fount" fill="#ffb347"><path d="M210 296 Q216 240 224 296Z"/><path d="M290 296 Q300 214 312 296Z"/><path d="M380 296 Q388 248 396 296Z"/><path d="M450 298 Q456 262 462 298Z"/></g>
-    <g fill="#ffe08a"><circle cx="300" cy="226" r="4"/><circle cx="314" cy="240" r="3"/><circle cx="222" cy="250" r="3"/></g></g>
-    <g transform="translate(960 268)"><path d="M-70 30 L70 30 L56 50 L-58 50Z" fill="#1f2d3a"/><rect x="-40" y="10" width="50" height="20" fill="#e9eef2"/><rect x="18" y="0" width="12" height="30" fill="#c2410c"/></g>
+    <rect width="1200" height="236" fill="url(#asky)"/>
+    <circle cx="600" cy="228" r="96" fill="url(#asun)"/>
+    <path d="M540 236 Q570 222 600 224 Q630 222 662 236Z" fill="#26323a"/>
+    <path d="M592 226 L608 226" stroke="#ff7a2f" stroke-width="3" stroke-linecap="round"/>
+    <g transform="translate(820 226)"><path d="M-26 6 H26 L20 13 H-21Z" fill="#1f2d3a"/><rect x="-16" y="-2" width="20" height="8" fill="#e9eef2"/><rect x="8" y="-8" width="6" height="14" fill="#c2410c"/></g>
+    <rect y="236" width="1200" height="184" fill="url(#asea)"/>
+    <path d="M0 238 Q50 232 100 238 T200 238 T300 238 T400 238 T500 238 T600 238 T700 238 T800 238 T900 238 T1000 238 T1100 238 T1200 238" stroke="#e3f3f7" stroke-width="2.5" fill="none" opacity=".55"/>
+        <path class="gsr" d="M80 290 C300 262 480 302 640 278 C800 254 960 286 1140 262" stroke="#ffc15e" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M1128 252 L1152 261 L1132 274" stroke="#ffc15e" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="600" cy="420" rx="110" ry="150" fill="url(#amag)" class="glow"/>
+    <path d="M0 420 L0 402 C180 396 330 384 440 364 C500 348 540 316 568 304 L586 330 L614 330 L632 304 C660 316 700 348 760 364 C870 384 1020 396 1200 402 V420Z" fill="#23404d"/>
+    <ellipse cx="600" cy="428" rx="90" ry="26" fill="#ff7a2f"/><ellipse cx="600" cy="430" rx="54" ry="14" fill="#ffd27a"/>
+    <path d="M600 404 L606 384 L597 366 L605 348 L600 332" stroke="#ff7a2f" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M600 404 L606 384 L597 366 L605 348 L600 332" stroke="#ffe08a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0 402 C180 396 330 384 440 364 C500 348 540 316 568 304 L586 330 M614 330 L632 304 C660 316 700 348 760 364 C870 384 1020 396 1200 402" stroke="#3b6475" stroke-width="3" fill="none"/>
+    <g fill="#ffd27a" class="bub"><circle cx="596" cy="318" r="3"/><circle cx="606" cy="302" r="2.5"/><circle cx="600" cy="288" r="2"/></g>
+    <g stroke="#f7b955" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M540 380 H450 M465 368 L450 380 L465 392"/><path d="M660 380 H750 M735 368 L750 380 L735 392"/></g>
   </svg>
 </header>
 <nav class="chips" aria-label="Sections">
