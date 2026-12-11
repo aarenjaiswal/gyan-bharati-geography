@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Australia (quick guide): Great Dividing Range, Great Barrier Reef, Great Victoria Desert</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a crisp exhibition guide for busy visitors on their phones: short, scannable, no padding.
+   IDEA: Australia's three "Greats": the Dividing Range, the Barrier Reef and the Victoria Desert.
+   PICTURE: red dunes, a green range and a coral sea under a sunset sky, then a tappable relief map.
+   COLOUR and TYPE: outback rust (dominant), reef turquoise (support), sand (accent); Sora + Inter.
+   LAYOUT: hero → map → three short feature cards → 3-question quiz. */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf9,#160f12);--ink:light-dark(#1d1a1c,#f3eef0);--soft:light-dark(#5f5960,#b9adb3);--card:light-dark(#ffffff,#22181c);--line:light-dark(#ebe1dc,#3a2a30);--main:#9a3412;--gold:#38c6d9;--sand:light-dark(#f8ecdc,#2c2118);--teal:#1fb5a5;--tealink:light-dark(#0c7c71,#4fd8c9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,5vw,64px) max(5vw,18px)}
+.wrap{max-width:1080px;margin:0 auto}
+a{color:var(--tealink)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+
+<style>.photo{margin:0 0 16px;border-radius:18px;overflow:hidden;background:var(--sand);position:relative}.photo img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 8px;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.photo figcaption a{color:#fff;opacity:.85;font-size:12px}
+.key{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}.key li{position:relative;padding:10px 12px 10px 38px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:16px;line-height:1.45}.key li::before{content:"✓";position:absolute;left:12px;top:10px;width:18px;height:18px;border-radius:50%;background:var(--main);color:#fff;font-size:11px;display:grid;place-items:center;font-weight:800}
+body .feat .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}body .feat .facts>div{padding:12px 10px}body .feat .facts b{font-size:clamp(14px,3.9vw,22px)}body .feat .facts small{font-size:12.5px}
+.bars{display:grid;gap:9px}.bar{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:8px;align-items:center;font-size:14px}.bar .tr{background:var(--line);border-radius:99px;height:22px;overflow:hidden}.bar .tr i{display:block;height:100%;width:0;border-radius:99px;background:#9fb3c8;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}.bar.hi .tr i{background:var(--gold)}.bar small{display:block;color:var(--soft);font-size:12.5px}
+.tinfo{background:var(--sand);border-radius:14px;padding:12px 14px;margin-top:12px;min-height:70px}.tinfo b{font-family:Sora,sans-serif;display:block;margin-bottom:2px}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--main);color:#fff;position:relative;overflow:hidden}
+.hero .txt{position:relative;z-index:2;padding:clamp(26px,6vw,56px) max(5vw,18px) 0;max-width:1080px;margin:0 auto}
+.kicker{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:99px;font-size:14px;flex-wrap:wrap}
+.hero h1{font-size:clamp(40px,9vw,76px);font-weight:800;margin:14px 0 10px}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:580px;margin:0;color:#fbe3d6;font-size:17px}
+.scene{display:block;width:100%;height:clamp(210px,40vw,420px);margin-top:-10px}
+.flag{animation:wave 3s ease-in-out infinite;transform-origin:center top}
+@keyframes wave{50%{transform:skewX(8deg) translateY(1px)}}
+.chips{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,18px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.chips a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:9px 15px;border-radius:99px;background:var(--card);border:1px solid var(--line);min-height:44px;display:inline-flex;align-items:center;gap:7px}
+.chips a b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--main);color:#fff;font-size:12px}
+.chips a.on{background:var(--main);color:#fff;border-color:var(--main)}.chips a.on b{background:var(--gold);color:var(--main)}
+</style>
+
+<header class="hero">
+  <div class="txt">
+    <span class="kicker"><b>Gyan Bharati School</b> · Continents exhibition · Australia · Quick guide</span>
+    <h1>Australia: <span>reef</span>, range and red sand</h1>
+    <p>A long mountain chain down the east coast, the biggest coral reef on Earth beside it, and a vast red desert inland. A quick guide in 2 minutes.</p>
+  </div>
+<svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration: red desert dunes on the left, the green Great Dividing Range in the middle, and a turquoise sea with colourful coral on the right">
+    <defs>
+      <linearGradient id="ausky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a3412"/><stop offset=".55" stop-color="#e0703a"/><stop offset="1" stop-color="#f8c88a"/></linearGradient>
+      <radialGradient id="ausun"><stop offset="0" stop-color="#fff4cf"/><stop offset=".5" stop-color="#ffc15e"/><stop offset="1" stop-color="#ffc15e" stop-opacity="0"/></radialGradient>
+      <linearGradient id="ausea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38c6d9"/><stop offset="1" stop-color="#127a96"/></linearGradient>
+    </defs>
+    <rect width="1200" height="420" fill="url(#ausky)"/>
+    <circle cx="260" cy="180" r="110" fill="url(#ausun)" opacity=".9"/>
+    <path d="M0 420 L0 320 Q90 290 180 312 Q260 290 340 316 Q400 300 470 320 L470 420Z" fill="#c8552a"/>
+    <path d="M0 420 L0 352 Q110 330 220 350 Q330 334 470 356 L470 420Z" fill="#a8441f"/>
+    <g stroke="#6f7f3a" stroke-width="3" stroke-linecap="round"><path d="M90 338 l-8 -12 M90 338 l0 -14 M90 338 l8 -12 M300 342 l-8 -12 M300 342 l0 -14 M300 342 l8 -12"/></g>
+    <g transform="translate(-110 0)"><path d="M400 420 L400 320 L520 220 L580 250 L660 170 L740 240 L800 210 L880 300 L880 420Z" fill="#4d6b4a"/>
+    <path d="M400 420 L400 350 L520 300 L620 330 L720 290 L880 340 L880 420Z" fill="#355a3b"/></g>
+    <g transform="translate(-170 0)">
+    <rect x="860" y="300" width="520" height="120" fill="url(#ausea)"/>
+    <path d="M860 300 Q1110 288 1380 300" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/>
+    <g stroke-linecap="round" fill="none" stroke-width="9"><path d="M940 410 V370 M940 384 L922 362 M940 378 L958 356" stroke="#ff6f91"/><path d="M1040 410 V364 M1040 380 L1022 356 M1040 372 L1060 350" stroke="#ffb347"/><path d="M1130 410 V376 M1130 390 L1114 368 M1130 384 L1146 364" stroke="#9b6bd6"/></g>
+    <path d="M1000 336 q14 -10 28 0 q-14 10 -28 0Z M1000 336 l-10 -7 v14Z" fill="#ffd23f"/></g>
+  </svg>
+</header>
+<nav class="chips" aria-label="Sections">
+  <a href="#map"><b>⌖</b>Map</a>
+  <a href="#gdr" data-s="gdr"><b>1</b>Great Dividing Range</a>
+  <a href="#reef" data-s="reef"><b>2</b>Great Barrier Reef</a>
+  <a href="#gvd" data-s="gvd"><b>3</b>Great Victoria Desert</a>
+  <a href="#quiz"><b>?</b>Quiz</a>
+</nav>
+
+<style>
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center}
+.mapbox{position:relative;border-radius:18px;box-shadow:0 14px 40px rgba(154,52,18,.2);aspect-ratio:1350/918;background:#9cc3e4;margin-top:22px}
+.mapbox img{width:100%;height:100%;display:block;border-radius:18px}
+.pin{position:absolute;transform:translate(-50%,-100%);border:0;background:none;padding:0;cursor:pointer;width:48px;height:56px}
+.pin span{position:absolute;left:50%;top:0;transform:translateX(-50%);width:38px;height:38px;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--main);border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.3);display:grid;place-items:center;transition:background .25s,scale .25s}
+.pin span i{rotate:45deg;font-style:normal;color:#fff;font:700 16px Sora,sans-serif}
+.pin.on span{background:var(--gold);scale:1.15}.pin.on span i{color:var(--main)}
+.pin:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+.pulse{position:absolute;left:50%;top:19px;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:var(--gold);opacity:.5;animation:pl 2s ease-out infinite}
+@keyframes pl{to{transform:scale(2.2);opacity:0}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--soft);margin-top:12px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.maptip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:16px;min-height:120px}
+.maptip h3{font-size:20px;margin-bottom:6px}.maptip p{margin:0 0 10px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;border:0;background:var(--main);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn:disabled{opacity:.45;cursor:default}
+.h2{font-size:clamp(30px,6vw,44px);margin-bottom:12px}
+.lead{color:var(--soft);font-size:17px;max-width:60ch;margin:0}
+.stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.stat3 div{background:var(--sand);border-radius:14px;padding:12px}
+.stat3 b{display:block;font:800 clamp(19px,4.4vw,28px) Sora,sans-serif;white-space:nowrap}
+.stat3 small{color:var(--soft);font-size:13px;line-height:1.3;display:block}
+@media(max-width:760px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="map">
+  <div class="wrap mapgrid">
+    <div class="rv">
+      <div class="mapbox" style="aspect-ratio:1350/1110">
+        <img src="australia-quick_map.jpg" alt="Shaded relief map of Australia with the Great Dividing Range as a brown line down the east coast, the Great Barrier Reef as a dashed turquoise line off Queensland, and the Great Victoria Desert shaded orange in the south-west interior" width="1350" height="1110">
+        <button class="pin" data-k="gdr" style="left:86.4%;top:62.2%" aria-label="Great Dividing Range"><div class="pulse"></div><span><i>1</i></span></button>
+        <button class="pin" data-k="reef" style="left:86.4%;top:32.2%" aria-label="Great Barrier Reef"><span><i>2</i></span></button>
+        <button class="pin" data-k="gvd" style="left:38.9%;top:55.7%" aria-label="Great Victoria Desert"><span><i>3</i></span></button>
+      </div>
+      <div class="legend"><span><i style="background:#6b4f2a"></i>Great Dividing Range</span><span><i style="background:#14a3b8"></i>Great Barrier Reef</span><span><i style="background:#e07a3f"></i>Great Victoria Desert</span></div>
+    </div>
+    <div class="rv">
+      <h2 class="h2">Where in Australia?</h2>
+      <p class="lead">The Great Dividing Range runs down the whole east coast, the Great Barrier Reef lies in the sea off Queensland, and the Great Victoria Desert covers the dry south-west interior.</p>
+      <div class="stat3">
+        <div><b>7.7M km²</b><small>Area, about 2⅓ times India</small></div>
+        <div><b>2,228 m</b><small>Mount Kosciuszko, the highest peak</small></div>
+        <div><b>≈ 70%</b><small>Of the land is dry or semi-dry</small></div>
+      </div>
+      <div class="maptip" id="maptip" aria-live="polite"><h3>Tap a pin on the map</h3><p>Each pin opens a quick preview. Jump to the full story from there.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.feat{border-top:1px solid var(--line)}
+.fhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;margin-bottom:22px}
+.num{width:58px;height:58px;border-radius:16px;background:var(--main);color:var(--gold);display:grid;place-items:center;font:800 26px Sora,sans-serif}
+.tag{display:inline-block;font-size:14px;font-weight:600;color:var(--tealink);margin-bottom:6px}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:start}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.facts b{display:block;font:800 clamp(19px,4.4vw,26px) Sora,sans-serif;white-space:nowrap}
+.facts small{display:block;color:var(--soft);font-size:13px;line-height:1.35}
+.body p{margin:0 0 14px}
+.news{background:linear-gradient(135deg,color-mix(in srgb,var(--teal) 14%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--teal) 40%,var(--line));border-radius:18px;padding:18px 20px;margin-top:8px}
+.news .lab{display:flex;gap:8px;align-items:center;font-weight:700;color:var(--tealink);font-size:14px;margin-bottom:6px}
+.news .lab em{font-style:normal;background:var(--teal);color:#06302b;padding:2px 9px;border-radius:99px;font-size:13px}
+.news h3{font-size:19px;margin-bottom:8px}.news p{margin:0 0 10px}.news .src{font-size:13px;color:var(--soft);margin:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 10px 30px rgba(154,52,18,.07)}
+.panel+.panel{margin-top:14px}
+.panel h3{font-size:19px;margin-bottom:4px}.panel .hint{color:var(--soft);font-size:14px;margin:0 0 12px}
+.panel svg{display:block;width:100%;height:auto}
+.dyk{margin-top:16px;display:grid;gap:10px}
+.dyk button{all:unset;cursor:pointer;display:block;background:var(--sand);border-radius:14px;padding:14px 16px;min-height:44px}
+.dyk button:focus-visible{outline:3px solid var(--gold)}
+.dyk .q{font-weight:700}.dyk .a{display:block;max-height:0;overflow:hidden;opacity:0;transition:max-height .45s ease,opacity .35s ease,margin .3s}
+.dyk button[aria-expanded=true] .a{max-height:220px;opacity:1;margin-top:6px}
+.dyk .q::after{content:" +";color:var(--tealink)}.dyk button[aria-expanded=true] .q::after{content:" −"}
+input[type=range]{width:100%;height:44px;accent-color:var(--main);cursor:pointer}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.read div{background:var(--sand);border-radius:12px;padding:8px 10px}
+.read b{display:block;font:800 18px Sora,sans-serif;white-space:nowrap}.read small{color:var(--soft);font-size:12.5px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.seg button.on{background:var(--main);color:#fff;border-color:var(--main)}
+.cap{font-size:15px;margin:8px 0 0}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<section class="band feat" id="gdr" data-s="gdr">
+  <div class="wrap">
+    <div class="fhead rv"><div class="num">1</div><div><span class="tag">Mountain range · Eastern Australia</span><h2 class="h2">The Great Dividing Range</h2><p class="lead">Australia’s longest mountain range, running down the east coast from Queensland to Victoria.</p></div></div>
+    <div class="cols">
+      <div class="rv">
+        <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Blue_mountains_-_three_sisters.jpg?width=960" alt="The Three Sisters rock formation in the Blue Mountains" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption><span>The Three Sisters, Blue Mountains, part of the range</span><a href="https://commons.wikimedia.org/wiki/File:Blue_mountains_-_three_sisters.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
+        <div class="facts">
+          <div><b>≈ 3,500 km</b><small>Length, among the longest on Earth</small></div>
+          <div><b>2,228 m</b><small>Mount Kosciuszko, the highest peak</small></div>
+          <div><b>3 in 4</b><small>Australians live on or near it</small></div>
+        </div>
+        <ul class="key">
+          <li>It <b>divides the rivers</b>: short rivers run east to the Pacific, while the Murray–Darling flows west, inland.</li>
+          <li>It catches the <b>wet winds</b> from the Pacific, so the east coast is green while the land behind it is dry.</li>
+          <li>Includes the <b>Blue Mountains</b> near Sydney and the snowy <b>Australian Alps</b>, home of Mount Kosciuszko.</li>
+        </ul>
+        <div class="news">
+          <div class="lab">In the news <em>Aug 2026</em></div>
+          <h3>Volunteers check on dying snow gums</h3>
+          <p>In August 2026, hundreds of volunteers hiked, snowshoed and skied to more than 20 sites in the Australian Alps, the highest part of the range, to record the health of snow gum trees. Many snow gums are dying, weakened by climate change and attacked by wood-boring beetles.</p>
+          <p class="src">Sources: <a href="https://australian.museum/aap/citizen-scientists-join-fight-to-save-beloved-snow-gums/">AAP via Australian Museum (Aug 2026)</a> · <a href="https://newshub.medianet.com.au/2026/08/citizen-science-events-to-map-health-of-snow-gum-forests/164472/">Friends of the Earth (3 Aug 2026)</a></p>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="panel">
+          <h3>Why is the east green and the inland dry?</h3>
+          <p class="hint">Send a rain cloud in from the Pacific Ocean.</p>
+          <svg viewBox="0 0 320 180" aria-hidden="true" id="gdr">
+            <rect width="320" height="180" rx="12" fill="color-mix(in srgb,#cfe3f2 60%,var(--card))"/>
+            <path d="M280 150 H320 V180 H280Z" fill="#3d7fbf"/>
+            <path d="M280 150 C250 146 220 150 200 140 L160 64 L160 180 H280Z" fill="#6aa35a"/>
+            <path d="M160 64 L120 140 C90 150 40 146 0 150 V180 H160Z" fill="#e2955e"/>
+            <g id="grain" opacity="0" stroke="#2f8fd0" stroke-width="2.2" stroke-linecap="round" style="transition:opacity .5s"><path d="M200 96 l-4 12 M212 96 l-4 12 M224 96 l-4 12 M206 112 l-4 12 M218 112 l-4 12 M230 112 l-4 12"/></g>
+            <g id="gcl" style="transition:transform 1.6s ease-in-out"><ellipse cx="0" cy="0" rx="30" ry="15" fill="#8d9bb0"/><ellipse cx="-18" cy="6" rx="18" ry="11" fill="#8d9bb0"/><ellipse cx="18" cy="6" rx="18" ry="11" fill="#8d9bb0"/></g>
+            <g font-family="Inter" font-size="10" font-weight="700" text-anchor="middle"><text x="300" y="170" fill="#fff">Pacific</text><text x="226" y="166" fill="#fff">East: green</text><text x="70" y="168" fill="#7a2a0c">Inland: dry</text></g>
+          </svg>
+          <button class="btn" id="gblow" style="margin-top:12px">Blow in a rain cloud ☁️</button>
+          <p class="cap" id="gcap" aria-live="polite">Wet winds blow in from the Pacific Ocean in the east.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+#coral .br{transition:fill .5s,stroke .5s}
+#coral .fish{transition:opacity .5s}
+.meter{height:12px;border-radius:99px;background:linear-gradient(90deg,#2fb5a5,#f2c14e,#e0603a,#b3261e);position:relative;margin:4px 0 10px}
+.meter i{position:absolute;top:-5px;width:4px;height:22px;background:var(--ink);border-radius:2px;transform:translateX(-50%);transition:left .2s}
+#devil .wt{stroke-dasharray:260;stroke-dashoffset:260}
+#devil.go .wt{transition:stroke-dashoffset 2.6s ease-in-out;stroke-dashoffset:0}
+#devil .wet{transition:opacity .6s}
+</style>
+<section class="band feat" id="reef" data-s="reef" style="background:color-mix(in srgb,var(--sand) 45%,var(--bg))">
+  <div class="wrap">
+    <div class="fhead rv"><div class="num">2</div><div><span class="tag">Coral reef · Coral Sea, Queensland</span><h2 class="h2">The Great Barrier Reef</h2><p class="lead">The biggest coral reef system on Earth, stretching along Queensland’s coast.</p></div></div>
+    <div class="cols">
+      <div class="rv">
+        <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Aerial_View_of_Great_Barrier_Reef_(Ank_Kumar)_06.jpg?width=960" alt="Aerial view of the Great Barrier Reef in turquoise water" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption><span>The Great Barrier Reef from the air</span><a href="https://commons.wikimedia.org/wiki/File:Aerial_View_of_Great_Barrier_Reef_(Ank_Kumar)_06.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
+        <div class="facts">
+          <div><b>≈ 2,300 km</b><small>Length along the coast</small></div>
+          <div><b>≈ 2,900</b><small>Separate reefs</small></div>
+          <div><b>1,500+</b><small>Kinds of fish</small></div>
+        </div>
+        <ul class="key">
+          <li>Built by billions of tiny animals called <b>coral polyps</b>, whose skeletons pile up into reefs over thousands of years.</li>
+          <li>The <b>largest structure made by living things</b> on Earth. It can even be seen from space.</li>
+          <li>When the sea gets too warm, corals <b>bleach</b> (turn white). They can recover if the water cools in time.</li>
+        </ul>
+        <div class="news">
+          <div class="lab">In the news <em>11 Aug 2026</em></div>
+          <h3>A cooling monsoon gives the Reef a break</h3>
+          <p>The Australian Institute of Marine Science checked 121 reefs and found coral cover holding steady or rising slightly, after a late-summer monsoon cooled the water just as corals began to bleach. In the north it rose from 30% to 35.1%, but scientists warn the warming ocean is still the biggest threat.</p>
+          <p class="src">Sources: <a href="https://www.aims.gov.au/information-centre/news-and-stories/relief-recovering-reef-monsoon-cools-waters">AIMS (11 Aug 2026)</a> · <a href="https://aapnews.aap.com.au/news/coral-returns-to-great-barrier-reef-but-risks-remain">AAP (Aug 2026)</a></p>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="panel">
+          <h3>Warm the sea, see the coral</h3>
+          <p class="hint">Drag the slider to make the water warmer.</p>
+          <svg viewBox="0 0 320 200" aria-hidden="true" id="coral">
+            <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd3e6"/><stop offset="1" stop-color="#1b7fa6"/></linearGradient></defs>
+            <rect width="320" height="200" rx="12" fill="url(#sea)"/>
+            <path d="M0 176 C60 168 120 182 180 174 C240 166 280 180 320 172 V200 H0Z" fill="#e9d7a8"/>
+            <g class="br" id="c1" stroke-linecap="round" fill="none" stroke-width="9"><path d="M70 176 V120 M70 140 L48 112 M70 132 L92 104 M48 112 V96 M92 104 V88"/></g>
+            <g class="br" id="c2" stroke-linecap="round" fill="none" stroke-width="9"><path d="M160 178 V128 M160 150 L140 122 M160 140 L184 116 M140 122 L130 104 M184 116 L196 100 M160 128 V106"/></g>
+            <g id="c3"><ellipse class="br" cx="250" cy="164" rx="34" ry="20"/><ellipse class="br" cx="110" cy="170" rx="22" ry="12"/></g>
+            <g class="fish" id="fish"><path d="M216 70 q14 -10 28 0 q-14 10 -28 0Z M216 70 l-10 -7 v14Z" fill="#ff8c2b"/><path d="M110 56 q12 -8 24 0 q-12 8 -24 0Z M134 56 l8 -6 v12Z" fill="#ffd23f"/><path d="M262 116 q10 -7 20 0 q-10 7 -20 0Z M262 116 l-8 -5 v10Z" fill="#3fa9f5"/></g>
+            <text x="12" y="22" font-family="Sora" font-size="15" font-weight="800" fill="#fff" id="ctemp">27 °C</text>
+          </svg>
+          <input type="range" id="temp" min="26" max="32" step="0.1" value="27" aria-label="Sea temperature in degrees Celsius">
+          <div class="meter"><i id="mk" style="left:16%"></i></div>
+          <p class="cap" id="ccap" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band feat" id="gvd" data-s="gvd">
+  <div class="wrap">
+    <div class="fhead rv"><div class="num">3</div><div><span class="tag">Hot desert · Western and South Australia</span><h2 class="h2">The Great Victoria Desert</h2><p class="lead">Australia’s largest desert: long red sand dunes, spinifex grass and salt lakes.</p></div></div>
+    <div class="cols">
+      <div class="rv">
+        <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Moloch_horridus,_Thorny_Devil,_Alice_Springs.jpg?width=960" alt="A thorny devil lizard covered in spikes on red sand" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption><span>A thorny devil, a lizard of Australia’s deserts</span><a href="https://commons.wikimedia.org/wiki/File:Moloch_horridus,_Thorny_Devil,_Alice_Springs.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
+        <div class="facts">
+          <div><b>≈ 349,000 km²</b><small>Australia’s largest desert</small></div>
+          <div><b>≈ 1.7×</b><small>The size of India’s Thar Desert</small></div>
+          <div><b>200–250 mm</b><small>Rain in a whole year</small></div>
+        </div>
+        <ul class="key">
+          <li>Long lines of <b>red sand dunes</b>, coloured by iron in the sand, with spiky <b>spinifex</b> grass between them.</li>
+          <li>Tough animals live here, like the <b>thorny devil</b>, a lizard that drinks through its skin.</li>
+          <li>Aboriginal peoples, including the <b>Aṉangu</b>, have lived on and cared for this land for tens of thousands of years.</li>
+        </ul>
+        <div class="news">
+          <div class="lab">In the news <em>Sep 2026</em></div>
+          <h3>70 years since the Maralinga atomic tests</h3>
+          <p>On 27 September 2026, Australia marked 70 years since Britain’s first atomic bomb test at Maralinga, on the southern edge of the desert. Aboriginal people were kept off their land for decades. Today it is back with its Traditional Owners, the Maralinga Tjarutja.</p>
+          <p class="src">Sources: <a href="https://www.nma.gov.au/defining-moments/resources/maralinga">National Museum of Australia</a> · <a href="https://nit.com.au/22-06-2026/24934/australia-still-in-dark-over-uk-mega-bomb-70-years-on">AAP via NIT (22 Jun 2026)</a></p>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="panel">
+          <h3>How a thorny devil drinks</h3>
+          <p class="hint">This desert lizard drinks through its skin! Tap to see how.</p>
+          <svg viewBox="0 0 320 170" aria-hidden="true" id="devil">
+            <rect width="320" height="170" rx="12" fill="color-mix(in srgb,#f6d7b0 60%,var(--card))"/>
+            <path d="M0 134 H320 V170 H0Z" fill="#d0652b"/>
+            <ellipse class="wet" id="wet" cx="160" cy="138" rx="120" ry="9" fill="#7a3a16" opacity="0"/>
+            <path d="M92 104 C70 104 50 110 30 124" stroke="#b97735" stroke-width="10" fill="none" stroke-linecap="round"/>
+            <path d="M112 112 L102 134 M128 114 L136 134 M196 112 L188 134 M210 110 L220 134" stroke="#b97735" stroke-width="8" stroke-linecap="round"/>
+            <ellipse cx="160" cy="98" rx="72" ry="26" fill="#c98a43"/>
+            <path d="M100 82 l6 -14 l6 14 M124 76 l6 -16 l6 16 M148 74 l6 -16 l6 16 M172 74 l6 -16 l6 16 M196 78 l6 -14 l6 14 M110 100 l5 -10 l5 10 M140 98 l5 -10 l5 10 M170 98 l5 -10 l5 10 M200 100 l5 -10 l5 10" fill="#8f5a22" stroke="#8f5a22" stroke-width="1.5" stroke-linejoin="round"/>
+            <ellipse cx="240" cy="92" rx="22" ry="16" fill="#c98a43"/>
+            <path d="M232 78 l4 -12 l4 12 M246 78 l4 -10 l4 10" fill="#8f5a22"/>
+            <circle cx="248" cy="88" r="3" fill="#2a1a0c"/>
+            <path d="M256 98 q6 2 6 -2" stroke="#2a1a0c" stroke-width="2" fill="none"/>
+            <path class="wt" d="M102 134 L112 112 C120 104 150 104 190 104 C220 102 240 100 258 98" stroke="#2f8fd0" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path class="wt" d="M220 134 L210 110 C222 104 240 102 258 98" stroke="#2f8fd0" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path class="wt" d="M136 134 L128 114 C150 108 190 106 258 98" stroke="#2f8fd0" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          </svg>
+          <button class="btn" id="drink" style="margin-top:12px">Step onto damp sand 💧</button>
+          <p class="cap" id="dcap" aria-live="polite">The thorny devil lives where there is almost no water to drink.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.quiz{background:var(--main);color:#fff}
+.quiz .h2{color:#fff}.quiz .lead{color:#f6d8c9}
+.qcard{max-width:640px;margin-top:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:20px}
+.qtop{display:flex;justify-content:space-between;font-size:14px;color:#f6d8c9;margin-bottom:8px}
+.qcard h3{font-size:clamp(19px,4.5vw,23px);margin-bottom:14px}
+.opts{display:grid;gap:10px}
+.opts button{min-height:50px;text-align:left;padding:10px 16px;border-radius:14px;border:2px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.opts button:hover{border-color:var(--gold)}
+.opts button.ok{background:#1fb5a5;border-color:#1fb5a5;color:#06302b}.opts button.no{background:#c0584a;border-color:#c0584a}
+.opts button:disabled{cursor:default}
+.why{margin:12px 0 0;color:#fdeee6;min-height:24px}
+.qbar{height:6px;background:rgba(255,255,255,.15);border-radius:99px;margin-bottom:14px;overflow:hidden}.qbar i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.qnext{margin-top:14px;background:var(--gold);color:var(--main)}
+footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:grid;gap:8px}
+</style>
+<section class="band quiz" id="quiz">
+  <div class="wrap">
+    <h2 class="h2 rv">Quick quiz</h2>
+    <p class="lead rv">Three quick questions. Tap an answer to check it.</p>
+    <div class="qcard rv" id="qcard" aria-live="polite"></div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <p style="margin:0"><b style="color:var(--ink)">Gyan Bharati School · Continents exhibition · Australia</b>. Facts are commonly cited approximate figures. News was checked up to 11 December 2026. The map shows approximate positions, with outlines simplified.</p>
+    <p style="margin:0"><a href="australia.html">Want more? Open the full Australia page →</a></p>
+    <p style="margin:0">Map drawn from public shaded-relief and boundary data. Illustrations made for this page. Photos from Wikimedia Commons.</p>
+  </div>
+</footer>
+
+<script>
+{
+const TIPS={"gdr": {"t": "1 · Great Dividing Range", "d": "Australia’s longest mountain range, along the east coast.", "go": "gdr"}, "reef": {"t": "2 · Great Barrier Reef", "d": "The world’s biggest coral reef, off Queensland.", "go": "reef"}, "gvd": {"t": "3 · Great Victoria Desert", "d": "Australia’s largest desert, with long red dunes.", "go": "gvd"}};
+const NAME='Australia';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>rvObs.observe(el));
+const chips=$$('.chips a[data-s]');
+const secObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)chips.forEach(c=>c.classList.toggle('on',c.dataset.s===e.target.dataset.s))}),{rootMargin:'-45% 0px -50% 0px'});
+$$('section[data-s]').forEach(s=>secObs.observe(s));
+const tip=$('#maptip');
+$$('.pin').forEach(p=>p.addEventListener('click',()=>{
+  $$('.pin').forEach(x=>x.classList.toggle('on',x===p));const o=TIPS[p.dataset.k];tip.innerHTML='';
+  const h=document.createElement('h3');h.textContent=o.t;const d=document.createElement('p');d.textContent=o.d;
+  const a=document.createElement('a');a.className='btn';a.href='#'+o.go;a.textContent='Read more →';tip.append(h,d,a);
+  const pl=$('.pulse');if(pl)pl.remove()}));
+function bars(el,data,max){el.innerHTML=data.map(r=>`<div class="bar ${r[2]||''}"><div><b>${r[0]}</b><small>${r[1]}</small></div><div class="tr"><i data-w="${(r[3]/max*100).toFixed(1)}"></i></div></div>`).join('');
+  new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){el.querySelectorAll('i').forEach(i=>i.style.width=i.dataset.w+'%');o.disconnect()}}),{threshold:.3}).observe(el)}
+function picker(btnSel,infoSel,data){const bs=$$(btnSel);function show(i){bs.forEach((b,j)=>b.classList.toggle('on',j===i));const el=$(infoSel);el.innerHTML='';const b=document.createElement('b');b.textContent=data[i][0];const p=document.createElement('span');p.textContent=data[i][1];el.append(b,p);return i}
+  bs.forEach((b,i)=>b.addEventListener('click',()=>show(i)));show(0);return show}
+
+/* GDR rain cloud */
+{const cl=$('#gcl'),rain=$('#grain');let busy=false;
+cl.style.transform='translate(296px,60px)';
+$('#gblow').addEventListener('click',()=>{if(busy)return;busy=true;
+  cl.style.transition='none';cl.style.transform='translate(296px,60px) scale(1)';rain.style.opacity=0;void cl.getBoundingClientRect();cl.style.transition='transform 1.6s ease-in-out';
+  $('#gcap').textContent='The wet cloud blows in from the Pacific and hits the mountains…';
+  setTimeout(()=>{cl.style.transform='translate(214px,76px) scale(1)'},50);
+  setTimeout(()=>{rain.style.opacity=1;$('#gcap').textContent='…it is pushed up, cools down and drops its rain on the eastern side, keeping the coast green…'},1700);
+  setTimeout(()=>{rain.style.opacity=0;cl.style.transform='translate(70px,44px) scale(.35)';$('#gcap').textContent='…so the air that reaches the inland is dry. That is one reason so much of Australia is desert.'},3300);
+  setTimeout(()=>{busy=false;$('#gblow').textContent='Blow in another cloud ☁️'},5000)})}
+/* coral bleaching */
+{const mix=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));const A=p(a),B=p(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+const COLS=[['#ff6f91','#c58b97','#f4f1ea'],['#ffb347','#d3ad84','#f6f2ea'],['#9b6bd6','#ad97c4','#f2eff3']];
+function warm(){const t=+$('#temp').value;$('#ctemp').textContent=t.toFixed(1)+' °C';$('#mk').style.left=((t-26)/6*100)+'%';
+  const k=Math.min(Math.max((t-28.5)/2.3,0),1),mid=k<.5?k*2:(k-.5)*2;
+  const col=c=>k<.5?mix(c[0],c[1],mid):mix(c[1],c[2],mid);
+  $$('#c1 path').forEach(e=>e.setAttribute('stroke',col(COLS[0])));$$('#c2 path').forEach(e=>e.setAttribute('stroke',col(COLS[1])));$$('#c3 ellipse').forEach(e=>e.setAttribute('fill',col(COLS[2])));
+  $('#fish').style.opacity=String(Math.max(1-k*1.2,0.05));
+  let msg;if(t<28.5)msg=['Healthy: ','Colourful corals and plenty of fish.'];
+  else if(t<29.5)msg=['Stressed: ','The water is warmer than usual. The corals start to look pale.'];
+  else if(t<31)msg=['Bleaching: ','The heat makes corals push out the tiny algae that feed them, so they turn white. They can recover if the water cools soon.'];
+  else msg=['Severe bleaching: ','If the water stays this hot for weeks, many corals starve and die, and fish lose their homes.'];
+  const c=$('#ccap');c.innerHTML='';const b=document.createElement('b');b.textContent=msg[0];c.append(b,msg[1])}
+$('#temp').addEventListener('input',warm);warm()}
+/* thorny devil */
+{let drunk=false;
+$('#drink').addEventListener('click',()=>{const d=$('#devil');
+  if(drunk){d.classList.remove('go');$('#wet').style.opacity=0;drunk=false;$('#drink').textContent='Step onto damp sand 💧';$('#dcap').textContent='The thorny devil lives where there is almost no water to drink.';return}
+  $('#wet').style.opacity=.55;void d.getBoundingClientRect();d.classList.add('go');drunk=true;$('#drink').textContent='Reset ↺';
+  $('#dcap').textContent='Tiny grooves between its spikes work like drinking straws. They pull water from damp sand up its legs and along its body, all the way to its mouth!'})}
+
+const Q=[
+ {q:'Why is the land west of the Great Dividing Range so dry?',o:['It is too high','The mountains catch the rain on the east side','It is too cold','The sea is too far north'],a:1,w:'Wet Pacific winds drop their rain on the eastern slopes, so dry air reaches the inland.'},
+ {q:'The Great Barrier Reef is built mostly by…',o:['Rocks from volcanoes','Tiny animals called coral polyps','Seaweed','Sand from rivers'],a:1,w:'Billions of tiny coral polyps build limestone skeletons that pile up into reefs.'},
+ {q:'Which desert lizard can drink water through its skin?',o:['Komodo dragon','Gecko','Thorny devil','Chameleon'],a:2,w:'Grooves between its spikes pull water from damp sand to its mouth.'}];
+let qi=0,score=0;
+function renderQ(){const c=$('#qcard');c.innerHTML='';
+  if(qi===Q.length){const h=document.createElement('h3');h.textContent=`You scored ${score} out of ${Q.length}!`;
+    const p=document.createElement('p');p.className='why';p.textContent=score===Q.length?'Perfect! You are a '+NAME+' expert.':'Good try! Scroll up to find the ones you missed.';
+    const b=document.createElement('button');b.className='btn qnext';b.textContent='Play again ↺';b.onclick=()=>{qi=0;score=0;renderQ()};c.append(h,p,b);return}
+  const it=Q[qi];
+  c.innerHTML=`<div class="qbar"><i style="width:${qi/Q.length*100}%"></i></div><div class="qtop"><span>Question ${qi+1} of ${Q.length}</span><span>Score ${score}</span></div>`;
+  const h=document.createElement('h3');h.textContent=it.q;const o=document.createElement('div');o.className='opts';const why=document.createElement('p');why.className='why';
+  it.o.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{
+    const all=[...o.children];all.forEach(x=>x.disabled=true);all[it.a].classList.add('ok');
+    if(i===it.a){score++;why.textContent='✓ Correct! '+it.w}else{b.classList.add('no');why.textContent='✗ Not quite. '+it.w}
+    const n=document.createElement('button');n.className='btn qnext';n.textContent=qi===Q.length-1?'See my score':'Next question →';n.onclick=()=>{qi++;renderQ()};c.appendChild(n);n.focus({preventScroll:true})};o.appendChild(b)});
+  c.append(h,o,why)}
+renderQ();
+}
+</script>
+</body>
+</html>
