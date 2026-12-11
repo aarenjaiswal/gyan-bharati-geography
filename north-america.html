@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>North America: Rockies, Grand Canyon, Yellowstone</title>
+<title>North America: Rockies, Appalachians, Great Lakes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a lively, confident exhibition guide for school visitors on their phones.
-   IDEA: an illustrated national-park guide: a mountain divide, a canyon of rock layers, a geyser basin.
-   PICTURE: snowy Rockies behind layered red canyon walls with a steaming geyser, then a tappable relief map.
-   COLOUR and TYPE: deep pine (dominant), canyon orange (support), geyser teal (accent); Sora + Inter.
+   IDEA: young mountains, old mountains and inland seas: the Rockies, the Appalachians and the Great Lakes.
+   PICTURE: sharp snowy Rockies behind rounded blue Appalachian ridges, above a great lake with a lighthouse and a cargo ship, then a tappable relief map.
+   COLOUR and TYPE: deep pine (dominant), lake blue (support), sunset orange (accent); Sora + Inter.
    LAYOUT: hero scene → map with pins → three feature chapters → quiz → footer; one column on phones. */
 :root{color-scheme:light dark;--bg:light-dark(#fffdf9,#160f12);--ink:light-dark(#1d1a1c,#f3eef0);--soft:light-dark(#5f5960,#b9adb3);--card:light-dark(#ffffff,#22181c);--line:light-dark(#ebe1dc,#3a2a30);--main:#1f4d3a;--gold:#e07a3f;--sand:light-dark(#f8ecdc,#2c2118);--teal:#1fb5a5;--tealink:light-dark(#0c7c71,#4fd8c9)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -42,38 +42,45 @@ a{color:var(--tealink)}
 .chips a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:9px 15px;border-radius:99px;background:var(--card);border:1px solid var(--line);min-height:44px;display:inline-flex;align-items:center;gap:7px}
 .chips a b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--main);color:#fff;font-size:12px}
 .chips a.on{background:var(--main);color:#fff;border-color:var(--main)}.chips a.on b{background:var(--gold);color:var(--main)}
-</style><style>.river{stroke-dasharray:14 24;animation:flow 3.5s linear infinite}@keyframes flow{to{stroke-dashoffset:-76}}.steam{animation:puff 3s ease-in-out infinite alternate}@keyframes puff{to{transform:translate(8px,-10px);opacity:.7}}</style>
+</style>
+<style>
+.beam{animation:beam 4s ease-in-out infinite;transform-origin:760px 214px}
+@keyframes beam{0%,100%{opacity:.15}50%{opacity:.55}}
+.ship{animation:sail 14s ease-in-out infinite}
+@keyframes sail{50%{transform:translateX(70px)}}
+.wave{animation:wv 5s ease-in-out infinite}
+@keyframes wv{50%{transform:translateX(-18px)}}
+</style>
 <header class="hero">
   <div class="txt">
     <span class="kicker"><b>Gyan Bharati School</b> · Continents exhibition · North America</span>
-    <h1>North America: peaks, <span>canyons</span> and geysers</h1>
-    <p>Western North America is a giant geology lesson. A mountain chain splits the continent's rivers, a river has carved through almost 2 billion years of rock, and a sleeping supervolcano powers thousands of hot springs. Tap, scroll and explore.</p>
+    <h1>North America: mountains and <span>great</span> lakes</h1>
+    <p>Young, jagged mountains rise in the west, ancient worn-down mountains run along the east, and in between lie five lakes so big they look like seas. Tap, scroll and explore.</p>
   </div>
-  <svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration: snowy Rocky Mountain peaks behind the layered red cliffs of the Grand Canyon, with a geyser shooting steam">
+  <svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration: sharp snowy Rocky Mountain peaks behind rounded blue Appalachian ridges, with a great lake, a lighthouse and a cargo ship in front">
     <defs>
       <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f4d3a"/><stop offset=".55" stop-color="#5f8f7a"/><stop offset="1" stop-color="#f3d2a2"/></linearGradient>
-      <linearGradient id="cr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8693a"/><stop offset="1" stop-color="#8f3f1f"/></linearGradient>
+      <linearGradient id="lk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8fc0"/><stop offset="1" stop-color="#1d5f8a"/></linearGradient>
     </defs>
     <rect width="1200" height="420" fill="url(#sky)"/>
-    <path d="M0 260 L140 130 L230 200 L360 90 L470 210 L580 120 L700 230 L820 110 L940 220 L1060 140 L1200 230 V420 H0Z" fill="#6f8296"/>
-    <path d="M360 90 L398 136 L378 130 L362 146 L340 120Z M820 110 L855 150 L836 146 L822 160 L800 136Z M580 120 L610 155 L592 150 L578 162 L562 146Z M140 130 L170 165 L152 160 L138 172 L122 156Z M1060 140 L1090 172 L1072 168 L1058 178 L1042 164Z" fill="#fff"/>
-    <g class="steam"><ellipse cx="560" cy="150" rx="26" ry="34" fill="#fff" opacity=".75"/><ellipse cx="575" cy="112" rx="32" ry="30" fill="#fff" opacity=".6"/><ellipse cx="590" cy="80" rx="26" ry="22" fill="#fff" opacity=".45"/></g>
-    <rect x="554" y="170" width="12" height="100" rx="6" fill="#e9fbff" opacity=".9"/>
-    <path d="M0 270 L1200 270 V420 H0Z" fill="#5a2a14"/>
-    <g>
-      <path d="M0 270 H430 V302 H462 V334 H494 V366 H520 V420 H0Z" fill="url(#cr)"/>
-      <path d="M1200 270 H770 V302 H738 V334 H706 V366 H680 V420 H1200Z" fill="url(#cr)"/>
-      <path d="M0 286 H430 M0 318 H462 M0 350 H494 M0 392 H520 M1200 286 H770 M1200 318 H738 M1200 350 H706 M1200 392 H680" stroke="#f1b07a" stroke-width="3" opacity=".5"/>
-      <path d="M430 270 V302 M462 302 V334 M494 334 V366 M770 270 V302 M738 302 V334 M706 334 V366" stroke="#3b1a0b" stroke-width="3" opacity=".5"/>
-    </g>
-    <path d="M520 412 C560 404 640 404 680 412" stroke="#3aa3b8" stroke-width="16" fill="none"/><path class="river" d="M522 410 C560 402 640 402 678 410" stroke="#bff3ec" stroke-width="3" fill="none"/>
+    <path d="M0 250 L140 120 L230 190 L360 80 L470 200 L580 110 L700 220 L820 100 L940 210 L1060 130 L1200 220 V420 H0Z" fill="#6f8296"/>
+    <path d="M360 80 L398 126 L378 120 L362 136 L340 110Z M820 100 L855 140 L836 136 L822 150 L800 126Z M580 110 L610 145 L592 140 L578 152 L562 136Z M140 120 L170 155 L152 150 L138 162 L122 146Z M1060 130 L1090 162 L1072 158 L1058 168 L1042 154Z" fill="#fff"/>
+    <path d="M0 250 C80 214 160 214 240 240 C320 206 420 206 500 236 C580 204 680 206 760 234 C840 206 940 208 1020 236 C1090 212 1150 214 1200 228 V420 H0Z" fill="#5d7f9c"/>
+    <path d="M0 272 C100 240 200 244 300 264 C400 236 520 238 620 262 C720 236 840 240 940 262 C1040 240 1130 244 1200 256 V420 H0Z" fill="#46705f"/>
+    <path d="M0 296 C120 274 260 278 380 292 C500 272 640 274 780 290 C900 274 1060 276 1200 286 V420 H0Z" fill="#2f5a45"/>
+    <rect x="0" y="310" width="1200" height="110" fill="url(#lk)"/>
+    <g class="wave" stroke="#cfe9f7" stroke-width="2.5" fill="none" opacity=".7"><path d="M60 340 q20 -8 40 0 q20 8 40 0"/><path d="M300 372 q20 -8 40 0 q20 8 40 0"/><path d="M560 350 q20 -8 40 0 q20 8 40 0"/><path d="M900 380 q20 -8 40 0 q20 8 40 0"/><path d="M1060 340 q20 -8 40 0 q20 8 40 0"/></g>
+    <g class="ship"><path d="M380 338 H560 L548 356 H392Z" fill="#8f2d1f"/><rect x="392" y="328" width="150" height="10" fill="#3a3a3a"/><rect x="520" y="306" width="26" height="22" fill="#f4f1ea"/><rect x="528" y="296" width="8" height="10" fill="#3a3a3a"/><rect x="400" y="318" width="18" height="10" fill="#f4f1ea"/></g>
+    <path d="M700 318 C720 300 790 296 830 310 L840 320 H690Z" fill="#7a7068"/>
+    <g><path d="M748 300 L752 222 H768 L772 300Z" fill="#fff"/><path d="M750 262 H770 L771 278 H749Z M751 234 H769 L769 248 H751Z" fill="#c0392b"/><rect x="748" y="208" width="24" height="16" fill="#3a3a3a"/><rect x="752" y="211" width="16" height="10" fill="#ffe08a"/><path d="M746 208 L760 196 L774 208Z" fill="#c0392b"/></g>
+    <path class="beam" d="M768 214 L1000 180 L1000 248Z" fill="#fff6c8"/>
   </svg>
 </header>
 <nav class="chips" aria-label="Sections">
   <a href="#map"><b>⌖</b>Map</a>
   <a href="#rockies" data-s="rockies"><b>1</b>Rocky Mountains</a>
-  <a href="#canyon" data-s="canyon"><b>2</b>Grand Canyon</a>
-  <a href="#yellowstone" data-s="yellowstone"><b>3</b>Yellowstone</a>
+  <a href="#appalachians" data-s="appalachians"><b>2</b>Appalachian Mountains</a>
+  <a href="#lakes" data-s="lakes"><b>3</b>Great Lakes</a>
   <a href="#quiz"><b>?</b>Quiz</a>
 </nav>
 
@@ -107,16 +114,16 @@ a{color:var(--tealink)}
   <div class="wrap mapgrid">
     <div class="rv">
       <div class="mapbox" style="aspect-ratio:1350/873">
-        <img src="north-america_map.jpg" alt="Shaded relief map of North America with the Rocky Mountains drawn as a green line, Yellowstone circled in teal and the Grand Canyon circled in orange" width="1350" height="873">
-        <button class="pin" data-k="rockies" style="left:23.5%;top:20.9%" aria-label="Rocky Mountains"><div class="pulse"></div><span><i>1</i></span></button>
-        <button class="pin" data-k="canyon" style="left:32.8%;top:52.5%" aria-label="Grand Canyon"><span><i>2</i></span></button>
-        <button class="pin" data-k="yellowstone" style="left:34.6%;top:37.1%" aria-label="Yellowstone"><span><i>3</i></span></button>
+        <img src="north-america_map.jpg" alt="Shaded relief map of North America with the Rocky Mountains drawn as a green line in the west, the Appalachian Mountains as a brown line in the east, and the five Great Lakes shaded blue between Canada and the USA" width="1350" height="873">
+        <button class="pin" data-k="rockies" style="left:31.2%;top:32.7%" aria-label="Rocky Mountains"><div class="pulse"></div><span><i>1</i></span></button>
+        <button class="pin" data-k="appalachians" style="left:67.1%;top:54.5%" aria-label="Appalachian Mountains"><span><i>2</i></span></button>
+        <button class="pin" data-k="lakes" style="left:60%;top:31.3%" aria-label="Great Lakes"><span><i>3</i></span></button>
       </div>
-      <div class="legend"><span><i style="background:#1f4d3a"></i>Rocky Mountains</span><span><i style="background:#e07a3f"></i>Grand Canyon</span><span><i style="background:#1fb5a5"></i>Yellowstone</span><span>Tap a numbered pin</span></div>
+      <div class="legend"><span><i style="background:#1f4d3a"></i>Rocky Mountains</span><span><i style="background:#a0522d"></i>Appalachian Mountains</span><span><i style="background:#1e88c7"></i>Great Lakes</span><span>Tap a numbered pin</span></div>
     </div>
     <div class="rv">
       <h2 class="h2">Where in North America?</h2>
-      <p class="lead">North America is the third-largest continent. It includes Canada, the United States, Mexico, Central America and the Caribbean. All three features are in the mountainous west.</p>
+      <p class="lead">North America is the third-largest continent. It includes Canada, the United States, Mexico, Central America and the Caribbean. The young Rockies tower over the west, the ancient Appalachians run down the east, and the Great Lakes lie between Canada and the USA.</p>
       <div class="stat3">
         <div><b>24.7M km²</b><small>Area, about 7½ times India</small></div>
         <div><b>6,190 m</b><small>Denali (Alaska), the highest peak</small></div>
@@ -216,53 +223,71 @@ input[type=range]{width:100%;height:44px;accent-color:var(--main);cursor:pointer
 </section>
 
 <style>
-.layers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px;align-items:start}
-.strata{display:flex;flex-direction:column;border-radius:10px;overflow:hidden;border:2px solid #5a2a14}
-.strata button{all:unset;cursor:pointer;display:block;padding:0 10px;font:600 11.5px Inter,sans-serif;color:#2a170c;position:relative;transition:filter .2s,outline .2s;min-height:24px;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.strata button.on{outline:3px solid #1f4d3a;outline-offset:-3px;filter:brightness(1.1)}
-.strata button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
-.linfo b{display:block;font:800 clamp(20px,5vw,26px) Sora,sans-serif;margin-bottom:2px}
-.linfo .age{color:var(--tealink);font-weight:700;font-size:14px}
-.linfo p{margin:6px 0 0;font-size:15px}
-.dig{font-size:13px;color:var(--soft);margin:8px 0 0}
+#ero path{transition:none}
+#pang .eu{transition:transform 1.6s cubic-bezier(.5,0,.3,1)}
+#pang .oc{transition:opacity 1s}
 </style>
-<section class="band feat" id="canyon" data-s="canyon" style="background:color-mix(in srgb,var(--sand) 45%,var(--bg))">
+<section class="band feat" id="appalachians" data-s="appalachians" style="background:color-mix(in srgb,var(--sand) 45%,var(--bg))">
   <div class="wrap">
-    <div class="fhead rv"><div class="num">2</div><div><span class="tag">Canyon · Arizona, USA</span><h2 class="h2">The Grand Canyon</h2><p class="lead">The Grand Canyon is a giant gorge carved by the Colorado River. Its walls are like the pages of a history book, showing almost 2 billion years of Earth's past in layers of colourful rock.</p></div></div>
+    <div class="fhead rv"><div class="num">2</div><div><span class="tag">Mountain range · Eastern Canada and the USA</span><h2 class="h2">The Appalachian Mountains</h2><p class="lead">The Appalachians stretch almost 3,200 km from Newfoundland in Canada to Alabama in the USA. They are among the oldest mountains on Earth, worn down by time into rounded, forest-covered ridges.</p></div></div>
     <div class="cols">
       <div class="rv">
-        <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Grand_Canyon_Hopi_Point_with_rainbow_2013.jpg?width=960" alt="The Grand Canyon from Hopi Point" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption><span>The Grand Canyon from Hopi Point</span><a href="https://commons.wikimedia.org/wiki/File:Grand_Canyon_Hopi_Point_with_rainbow_2013.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
+        <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Smoky_Mountains,_in_Great_Smoky_Mountains_National_Park.jpg?width=960" alt="Layers of hazy blue ridges in the Great Smoky Mountains" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption><span>The Great Smoky Mountains, part of the Appalachians</span><a href="https://commons.wikimedia.org/wiki/File:The_Smoky_Mountains,_in_Great_Smoky_Mountains_National_Park.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
         <div class="facts">
-          <div><b>≈ 446 km</b><small>Length of the canyon</small></div>
-          <div><b>≈ 1.8 km</b><small>Deepest point, as deep as 25 Qutub Minars stacked up</small></div>
-          <div><b>up to 29 km</b><small>Width from rim to rim</small></div>
-          <div><b>≈ 1.8 billion</b><small>Years old: its oldest rocks at the bottom</small></div>
+          <div><b>≈ 3,200 km</b><small>Length, from Newfoundland to Alabama</small></div>
+          <div><b>2,037 m</b><small>Mount Mitchell, North Carolina, the highest peak</small></div>
+          <div><b>≈ 480M yrs</b><small>Since they first started rising</small></div>
+          <div><b>≈ 3,500 km</b><small>The Appalachian Trail, a famous hiking path</small></div>
         </div>
         <div class="body">
-          <p>For about the last 5–6 million years, the <b>Colorado River</b> has been cutting downward while the land around it, the Colorado Plateau, slowly rose. Rain, frost and flash floods then widened the canyon by breaking off the cliffs. This is <b>erosion</b> on a giant scale.</p>
-          <p>Each band of rock formed in a different world: <b>seas</b> left limestone full of shell fossils, <b>deserts</b> left sandstone made of old dunes, and <b>mud flats</b> left shale. The deeper you go, the older the rock, so a hike to the bottom is a walk back in time.</p>
-          <p>The canyon became a UNESCO World Heritage Site in 1979, and millions of people visit every year. The Havasupai people have lived in and around it for centuries.</p>
+          <p>The Appalachians were built in several stages, as ancient continents crashed into North America. The last big collision, about 300 million years ago, joined the land into the supercontinent <b>Pangaea</b>. Back then, scientists think, the Appalachians may have been as tall as the Alps or even the Himalayas.</p>
+          <p>Since then, hundreds of millions of years of rain, ice and wind have <b>worn them down</b>. Today most of the mountains are only about 900 m high, with smooth, rounded tops. When Pangaea split apart and the Atlantic Ocean opened, pieces of the same old mountain chain ended up across the sea, in places like Scotland and Morocco.</p>
+          <p>Swamp forests that grew here about 300 million years ago turned into thick layers of <b>coal</b>, which is still mined in the region. The forests are home to black bears and more kinds of salamanders than almost anywhere else on Earth. The <b>Great Smoky Mountains</b> get their name from the blue haze that hangs over them.</p>
         </div>
         <div class="news">
-          <div class="lab">In the news <em>Aug–Sep 2026</em></div>
-          <h3>Flash floods cut off the Grand Canyon's water supply</h3>
-          <p>On 29 August 2026, a flash flood roared down Bright Angel Canyon and badly damaged the only pipeline that carries drinking water to the South Rim. About 40% of the old pipeline was damaged. The park stopped overnight stays, asked visitors to save water, and rescued dozens of people by helicopter. Engineers built a temporary water intake, but a second flash flood on 17 September damaged that too. A new $200 million waterline is being finished.</p>
-          <p class="src">Sources: <a href="https://www.nps.gov/grca/learn/news/crews-assessing-new-damage-following-second-flash-flood-event-at-grand-canyon-national-park.htm">US National Park Service (17 Sep 2026)</a> · <a href="https://www.fortune.com/2026/09/01/grand-canyon-pipeline-flash-floods/">AP via Fortune (1 Sep 2026)</a> · <a href="https://www.kuer.org/science-environment/2026-09-09/grand-canyon-water-supply-to-be-restored-in-weeks-not-months">KUER (9 Sep 2026)</a></p>
+          <div class="lab">In the news <em>Jul 2026</em></div>
+          <h3>The Appalachian Trail is still healing after Hurricane Helene</h3>
+          <p>Hurricane Helene struck the southern Appalachians in September 2024, damaging more than 800 miles (about 1,300 km) of the Appalachian Trail with landslides, floods and fallen trees. On 30 July 2026, nearly two years later, another 5.5-mile stretch near Iron Mountain Gap, on the North Carolina–Tennessee border, finally reopened. Forest workers cleared fallen trees, and volunteer trail crews rebuilt the path by hand. Some parts are still closed or detoured. In Erwin, Tennessee, hikers must walk around while a new bridge replaces one that Helene washed away.</p>
+          <p class="src">Sources: <a href="https://appalachiantrail.org/news-stories/five-miles-reopen-on-appalachian-trail-after-hurricane-helene-damage/">Appalachian Trail Conservancy (30 Jul 2026)</a> · <a href="https://wlos.com/news/local/appalachian-trail-helene-reopens-north-carolina-tennessee-iron-mountain-gap-area">WLOS (Jul 2026)</a></p>
         </div>
       </div>
       <div class="rv">
         <div class="panel">
-          <h3>Dig down through time</h3>
-          <p class="hint">Tap a rock layer, from the rim to the river.</p>
-          <div class="layers">
-            <div class="strata" id="strata"></div>
-            <div class="linfo" id="linfo" aria-live="polite"></div>
-          </div>
-          <p class="dig">Layer thicknesses are simplified.</p>
+          <h3>Wear down the mountains</h3>
+          <p class="hint">Drag the slider to move forward through 300 million years.</p>
+          <svg viewBox="0 0 320 190" aria-hidden="true" id="ero">
+            <rect width="320" height="190" rx="12" fill="color-mix(in srgb,#cfe6ea 55%,var(--card))"/>
+            <path id="eroM" d="" fill="#7d8a6a"/>
+            <path id="eroS" d="" fill="#fff" opacity="0"/>
+            <rect x="0" y="170" width="320" height="20" fill="#5a4a3a"/>
+            <text id="eroY" x="14" y="24" font-family="Sora" font-size="15" font-weight="800" fill="#1d1a1c">300 million years ago</text>
+          </svg>
+          <input type="range" id="age" min="0" max="100" value="0" aria-label="Time, from 300 million years ago to today">
+          <p class="cap" id="ecap" aria-live="polite"></p>
+        </div>
+        <div class="panel">
+          <h3>Put Pangaea back together</h3>
+          <p class="hint">The same old mountain chain now lies on both sides of the Atlantic.</p>
+          <svg viewBox="0 0 320 170" aria-hidden="true" id="pang">
+            <rect width="320" height="170" rx="12" fill="#bcdcf0"/>
+            <text class="oc" id="ocean" x="172" y="92" text-anchor="middle" font-family="Inter" font-size="10" font-weight="700" fill="#1d5f8a" transform="rotate(-80 172 88)">Atlantic Ocean</text>
+            <path d="M12 34 C60 12 120 20 140 40 C152 70 150 112 132 142 C100 162 50 160 22 142 C6 110 4 64 12 34Z" fill="#9fc28a"/>
+            <path d="M140 40 L146 76 L138 110 L122 140" stroke="#a0522d" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <text x="64" y="92" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700" fill="#1d1a1c">North America</text>
+            <g class="eu" id="eu">
+              <path d="M204 18 C236 8 282 18 302 40 C314 80 304 130 282 160 C252 168 222 150 208 122 C200 92 198 50 204 18Z" fill="#d6c38a"/>
+              <path d="M206 24 L201 58" stroke="#a0522d" stroke-width="7" fill="none" stroke-linecap="round"/>
+              <path d="M202 96 L210 128" stroke="#a0522d" stroke-width="7" fill="none" stroke-linecap="round"/>
+              <text x="258" y="60" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700" fill="#1d1a1c">Europe</text>
+              <text x="258" y="122" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700" fill="#1d1a1c">Africa</text>
+            </g>
+          </svg>
+          <button class="btn" id="join" style="margin-top:12px">Close the Atlantic ↔</button>
+          <p class="cap" id="pcap" aria-live="polite">Today the Appalachians, the Scottish Highlands and mountains in Morocco are thousands of km apart.</p>
         </div>
         <div class="dyk">
-          <button aria-expanded="false"><span class="q">Can you see dinosaur fossils in the Grand Canyon?</span><span class="a">No! The rocks at the top are about 270 million years old, older than the first dinosaurs. But you can find fossils of sea shells, early reptile footprints and ancient ferns.</span></button>
-          <button aria-expanded="false"><span class="q">How hot is it at the bottom?</span><span class="a">Very! The canyon floor can be about 15 °C hotter than the rim in summer, often above 40 °C, because it is about 1.5 km lower.</span></button>
+          <button aria-expanded="false"><span class="q">Which are older, the Appalachians or the Rockies?</span><span class="a">The Appalachians, by far! They began rising about 480 million years ago, long before the first dinosaurs. The Rockies rose only about 80–55 million years ago.</span></button>
+          <button aria-expanded="false"><span class="q">Why are the Great Smoky Mountains "smoky"?</span><span class="a">The thick forests give off natural chemicals and water vapour. These scatter sunlight and form a blue haze, so the ridges look smoky or blue, which is also how the "Blue Ridge" got its name.</span></button>
         </div>
       </div>
     </div>
@@ -270,63 +295,85 @@ input[type=range]{width:100%;height:44px;accent-color:var(--main);cursor:pointer
 </section>
 
 <style>
-#jet{transform-origin:160px 168px;transform:scaleY(0);transition:transform .5s ease-out}
-.go #jet{transform:scaleY(1)}
-#pmeter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1fb5a5,#e07a3f);border-radius:99px;transition:width .1s linear}
-.ring{cursor:pointer;transition:opacity .2s,stroke-width .2s}
-.ring:focus-visible{outline:none;stroke:#000;stroke-width:3}
+#homes .lake{fill:#6fb7e3;stroke:#0b5d8c;stroke-width:1.2}
+#homes .ltr{cursor:pointer}
+#homes .ltr circle{fill:var(--main);stroke:#fff;stroke-width:2.5;transition:fill .25s,r .25s}
+#homes .ltr text{fill:#fff;font:800 13px Sora,sans-serif;pointer-events:none}
+#homes .ltr.on circle{fill:var(--gold);r:15}
+#homes .ltr.on text{fill:var(--main)}
+#homes .ltr:focus-visible circle{stroke:var(--gold);stroke-width:4}
+.linfo2 b{display:block;font:800 clamp(19px,4.6vw,24px) Sora,sans-serif}
+.linfo2 .row{display:flex;gap:16px;flex-wrap:wrap;color:var(--tealink);font-weight:700;font-size:14px;margin:2px 0 4px}
+.linfo2 p{margin:4px 0 0;font-size:15px}
+#stairs #wdrop{transition:transform 1s cubic-bezier(.4,0,.3,1)}
 </style>
-<section class="band feat" id="yellowstone" data-s="yellowstone">
+<section class="band feat" id="lakes" data-s="lakes">
   <div class="wrap">
-    <div class="fhead rv"><div class="num">3</div><div><span class="tag">Volcanic hotspot · Wyoming, Montana and Idaho, USA</span><h2 class="h2">Yellowstone</h2><p class="lead">Yellowstone was the world's first national park, created in 1872. Under its forests and lakes sits a giant sleeping volcano whose heat powers geysers, boiling mud pots and rainbow-coloured hot springs.</p></div></div>
+    <div class="fhead rv"><div class="num">3</div><div><span class="tag">Lakes · On the border of Canada and the USA</span><h2 class="h2">The Great Lakes: H·O·M·E·S</h2><p class="lead">Five giant lakes, Superior, Michigan, Huron, Erie and Ontario, hold about a fifth of all the fresh surface water on Earth. They are so big that they have huge waves, sandy beaches and shipwrecks, just like a sea.</p></div></div>
     <div class="cols">
       <div class="rv">
-        <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Grand_Prismatic_Spring_2013.jpg?width=960" alt="Grand Prismatic Spring, Yellowstone" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption><span>Grand Prismatic Spring, Yellowstone</span><a href="https://commons.wikimedia.org/wiki/File:Grand_Prismatic_Spring_2013.jpg">Photo: Wikimedia Commons</a></figcaption></figure>
+        <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pictured_Rocks_Lakeshore_Michigan3.JPG?width=960" alt="Colourful sandstone cliffs beside the clear water of Lake Superior" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption><span>Pictured Rocks cliffs on Lake Superior</span><a href="https://commons.wikimedia.org/wiki/File:Pictured_Rocks_Lakeshore_Michigan3.JPG">Photo: Wikimedia Commons</a></figcaption></figure>
         <div class="facts">
-          <div><b>10,000+</b><small>Hot springs, geysers, mud pots and steam vents</small></div>
-          <div><b>≈ 500</b><small>Geysers, about half of all those on Earth</small></div>
-          <div><b>≈ 45 × 70 km</b><small>Size of the Yellowstone caldera</small></div>
-          <div><b>1,500–2,500</b><small>Small earthquakes recorded every year</small></div>
+          <div><b>≈ 21%</b><small>Of the world's fresh surface water</small></div>
+          <div><b>≈ 244,000 km²</b><small>Total area, about the size of Uttar Pradesh</small></div>
+          <div><b>406 m</b><small>Deepest point, in Lake Superior</small></div>
+          <div><b>30M+</b><small>People get their drinking water from the lakes</small></div>
         </div>
         <div class="body">
-          <p>Yellowstone sits above a <b>hotspot</b>, a plume of very hot rock rising from deep inside the Earth. Huge eruptions in the past (the last big one was about 631,000 years ago) emptied the magma below so that the ground collapsed into a vast bowl called a <b>caldera</b>.</p>
-          <p>Rain and snowmelt seep underground, get heated by the hot rock and rise again. Where the water is trapped in narrow cracks, pressure builds until it bursts out as a <b>geyser</b>. Old Faithful erupts roughly every 60 to 110 minutes, shooting water up to about 55 m high.</p>
-          <p>The bright colours of hot springs like the <b>Grand Prismatic Spring</b> come from tiny heat-loving microbes. Each kind lives in a ring of water with a different temperature. Bison, wolves and grizzly bears roam the park.</p>
+          <p>Remember the five lakes with the word <b>HOMES</b>: <b>H</b>uron, <b>O</b>ntario, <b>M</b>ichigan, <b>E</b>rie and <b>S</b>uperior. During the last Ice Age, ice sheets up to about 2 km thick scraped out deep basins here. When the ice melted, about 14,000 years ago, the meltwater filled them up.</p>
+          <p>The lakes are joined like a giant <b>staircase</b>. Water flows from Lake Superior into Lakes Michigan and Huron, then into Lake Erie, over <b>Niagara Falls</b> into Lake Ontario, and finally down the St Lawrence River to the Atlantic Ocean. Lake Michigan is the only one entirely in the USA. The other four are shared with Canada.</p>
+          <p>Huge cargo ships called "lakers" carry iron ore, grain and coal across the lakes. Storms can whip up waves over 6 m high. Thousands of ships have sunk here, including the famous <i>Edmund Fitzgerald</i>, lost on Lake Superior in 1975. In winter, cold air crossing the lakes dumps heavy "lake-effect" snow on nearby cities.</p>
         </div>
         <div class="news">
-          <div class="lab">In the news <em>Jun–Sep 2026</em></div>
-          <h3>A surprise steam explosion at Biscuit Basin</h3>
-          <p>Early on 13 June 2026, a small <b>hydrothermal explosion</b> burst out at Biscuit Basin, near Black Diamond Pool, the site of a bigger blast in 2024. It is caused by superheated water suddenly flashing into steam, not by magma. It opened new vents and a crack, and a new boiling pool formed days later. By September that pool was erupting by itself. Scientists added new cameras and sensors, and say the volcano itself remains at normal, background levels.</p>
-          <p class="src">Sources: <a href="https://www.usgs.gov/observatories/yvo/news/oops-it-did-it-again-another-small-hydrothermal-explosion-biscuit-basin">USGS Yellowstone Volcano Observatory</a> · <a href="https://volcanoes.usgs.gov/hans2/volcano/wy1">USGS monthly update (Oct 2026)</a></p>
+          <div class="lab">In the news <em>Oct–Nov 2026</em></div>
+          <h3>Water floods a salt mine deep beneath Lake Erie</h3>
+          <p>Deep under Lake Erie lie thick layers of rock salt, left behind when an ancient sea dried up about 400 million years ago. On 22 October 2026, miners working about 600 m (2,000 feet) below the lake at Morton Salt's Fairport Harbor mine in Ohio found water pouring in through a crack in the ceiling. Everyone was evacuated safely. The mine, whose tunnels stretched kilometres out under the lake bed, has been shut down and 77 workers lost their jobs. Experts say thick layers of shale should stop the lake water from being polluted, but towns that used the mine's salt to clear icy roads are now facing shortages this winter.</p>
+          <p class="src">Sources: <a href="https://www.cleveland19.com/2026/10/26/morton-salt-shuts-down-lake-county-salt-mine/">Cleveland 19 (26 Oct 2026)</a> · <a href="https://case.edu/news/arts-and-sciences-albert-colman-says-morton-salt-mine-leak-unlikely-contaminate-lake-erie">Case Western Reserve University (28 Oct 2026)</a> · <a href="https://spectrumnews1.com/oh/columbus/news/2026/11/19/morton-salt-mine--laid-off-workers--fariport-harbor-">Spectrum News (19 Nov 2026)</a></p>
         </div>
       </div>
       <div class="rv">
         <div class="panel">
-          <h3>Set off Old Faithful</h3>
-          <p class="hint">Hold the button to heat the water and build up pressure.</p>
-          <svg viewBox="0 0 320 200" aria-hidden="true" id="gey">
-            <rect width="320" height="200" rx="12" fill="color-mix(in srgb,#cfe6ea 55%,var(--card))"/>
-            <g id="jet"><path d="M150 168 C146 120 140 70 132 20 L188 20 C180 70 174 120 170 168Z" fill="#e9fbff" opacity=".95"/><ellipse cx="160" cy="24" rx="44" ry="18" fill="#fff" opacity=".85"/></g>
-            <path d="M0 168 Q80 160 140 166 L180 166 Q240 160 320 168 V200 H0Z" fill="#d8c8a8"/>
-            <ellipse cx="160" cy="168" rx="24" ry="6" fill="#9fc9cf"/>
-            <path d="M160 174 V200" stroke="#9fc9cf" stroke-width="8"/>
-            <text x="16" y="190" font-family="Inter" font-size="10" fill="#5a3a1f">Hot rock heats the water underground</text>
+          <h3>Meet the HOMES lakes</h3>
+          <p class="hint">Tap a letter on a lake.</p>
+          <svg viewBox="0 0 320 203" id="homes" role="group" aria-label="Map of the five Great Lakes with a letter on each">
+            <rect width="320" height="203" rx="12" fill="#e4ecdc"/>
+            <path class="lake" d="M117.1 154.1 L114.9 171.7 L109.5 182.0 L99.9 187.8 L96.4 186.4 L93.9 184.2 L90.8 175.8 L90.0 167.0 L90.6 159.3 L88.1 153.6 L88.6 149.7 L90.0 142.4 L91.8 135.5 L92.7 127.3 L95.2 124.1 L94.7 120.7 L98.1 110.5 L96.1 107.9 L94.2 109.3 L92.1 110.3 L87.4 116.5 L86.2 113.7 L89.2 108.2 L92.9 103.7 L94.8 99.6 L100.9 88.8 L104.1 82.7 L104.2 88.5 L107.5 85.2 L111.0 83.3 L111.1 85.6 L109.5 87.9 L110.3 90.4 L110.8 88.7 L112.0 86.6 L116.2 82.2 L122.5 82.5 L124.6 81.1 L132.8 78.2 L138.1 80.2 L141.3 83.6 L143.1 83.6 L143.0 81.6 L144.5 79.4 L147.0 80.7 L149.0 80.6 L152.7 81.3 L157.3 81.5 L155.9 79.7 L153.2 76.1 L152.6 74.4 L151.1 70.2 L147.6 69.8 L145.5 69.6 L139.9 69.0 L137.5 67.9 L139.1 61.5 L133.8 62.1 L119.5 64.4 L112.9 67.0 L108.8 69.6 L106.8 69.7 L104.4 67.6 L97.7 68.2 L95.7 65.4 L93.3 61.1 L91.3 60.1 L85.1 58.0 L81.4 60.4 L84.1 57.0 L79.8 59.3 L78.6 61.3 L78.0 55.2 L75.5 52.8 L71.2 53.6 L66.9 56.2 L61.9 59.9 L46.7 65.7 L40.4 65.1 L38.6 64.3 L36.0 66.2 L37.1 63.6 L37.9 60.6 L38.1 57.6 L35.8 57.7 L32.9 59.0 L32.1 59.3 L27.8 61.5 L24.3 62.2 L17.4 63.5 L16.0 60.8 L22.9 55.9 L32.7 45.8 L48.3 37.3 L57.3 32.5 L59.1 32.1 L60.5 30.5 L62.1 29.9 L63.3 28.4 L64.0 26.8 L65.2 24.2 L65.8 20.7 L73.4 18.2 L71.0 22.4 L74.5 19.4 L77.1 16.0 L77.1 13.7 L80.2 11.3 L77.6 18.2 L76.8 19.9 L77.7 20.1 L78.4 18.9 L80.3 17.7 L81.6 17.0 L83.0 17.0 L84.7 12.4 L81.8 8.0 L83.3 8.2 L85.9 6.8 L89.1 9.2 L90.9 9.5 L93.8 10.1 L97.0 12.0 L100.2 13.1 L103.0 12.5 L104.3 12.0 L108.9 12.0 L111.5 13.9 L113.6 13.5 L114.1 14.1 L115.4 16.6 L117.9 22.0 L119.4 26.4 L122.2 30.4 L123.5 32.2 L131.3 33.7 L139.1 32.5 L140.3 32.7 L139.6 35.3 L139.4 38.1 L138.3 40.3 L139.2 42.5 L143.4 45.8 L144.8 47.3 L143.7 52.2 L142.3 55.1 L144.1 57.2 L145.5 57.9 L147.9 57.8 L147.4 59.9 L145.8 62.7 L147.1 62.6 L147.5 64.3 L146.4 68.2 L147.6 68.5 L152.7 67.2 L153.6 71.5 L158.1 73.5 L162.6 73.8 L169.4 75.9 L171.4 75.9 L173.9 76.1 L178.0 76.0 L178.5 76.6 L182.7 76.3 L183.7 76.5 L186.4 77.1 L190.8 78.2 L194.4 80.4 L196.2 77.9 L198.2 79.3 L198.9 79.7 L196.0 82.0 L199.0 81.3 L204.1 81.6 L203.4 81.1 L205.0 80.9 L205.4 82.0 L209.4 81.9 L211.0 83.0 L212.2 84.1 L213.3 85.3 L214.7 88.2 L214.8 89.2 L216.2 91.3 L217.9 90.3 L218.7 94.6 L219.1 95.9 L219.6 94.7 L220.6 96.3 L221.5 96.0 L224.2 97.5 L223.8 100.0 L223.1 102.0 L224.8 103.6 L226.3 106.5 L227.7 107.5 L228.9 108.8 L229.9 109.3 L230.4 109.1 L229.4 111.4 L226.9 109.8 L225.8 108.5 L223.1 109.6 L225.1 112.9 L223.3 118.2 L216.4 115.1 L212.0 111.9 L208.5 114.7 L207.6 109.9 L205.6 110.2 L207.5 107.2 L206.7 106.6 L205.8 107.0 L204.1 105.9 L203.5 105.3 L201.9 101.3 L202.7 99.1 L196.6 98.5 L197.2 100.7 L197.8 101.6 L200.3 105.2 L201.3 105.4 L201.2 107.1 L202.0 109.4 L202.4 112.7 L201.0 117.1 L198.1 121.0 L196.0 126.2 L195.0 137.4 L192.3 147.9 L187.2 152.4 L181.2 147.5 L179.4 134.8 L173.8 128.0 L168.7 130.0 L167.0 131.9 L164.8 136.6 L163.7 136.4 L157.8 137.9 L157.3 133.2 L158.6 129.6 L160.9 129.7 L163.7 123.4 L165.1 123.4 L167.4 115.2 L167.3 108.1 L165.4 103.8 L167.4 104.2 L167.8 102.9 L165.9 99.4 L162.9 96.4 L158.7 94.6 L152.2 89.8 L145.9 87.4 L138.5 86.3 L136.5 91.0 L138.3 94.7 L135.6 95.9 L131.5 100.2 L131.1 107.1 L128.9 109.2 L129.8 105.3 L128.6 107.4 L127.8 110.5 L127.9 105.5 L127.8 101.7 L128.8 99.9 L125.2 103.7 L122.1 105.7 L119.5 111.4 L117.1 115.4 L114.2 125.5 L113.3 130.7 L113.5 135.0 L115.0 148.0 L116.7 147.6 L117.0 154.0Z"/>
+            <path class="lake" d="M196.2 166.9 L197.9 164.9 L199.9 163.7 L202.2 162.5 L205.2 162.1 L209.3 162.4 L215.8 164.6 L218.3 164.5 L223.1 165.3 L224.0 165.0 L222.4 164.5 L219.6 164.4 L219.0 163.8 L217.2 163.9 L217.1 163.3 L218.3 161.9 L219.0 162.2 L219.2 161.4 L220.3 160.0 L221.5 159.2 L227.7 158.4 L229.7 157.5 L231.1 158.0 L232.1 157.6 L233.7 157.8 L234.3 157.1 L236.2 157.4 L239.1 157.1 L240.6 158.0 L240.6 157.5 L241.5 157.1 L243.2 156.8 L243.6 156.0 L243.3 155.3 L241.7 154.3 L241.4 153.7 L241.6 152.7 L240.8 151.9 L241.1 151.6 L241.4 152.0 L243.6 152.4 L244.1 152.9 L243.3 154.8 L243.8 155.4 L244.5 157.9 L244.4 159.3 L241.5 161.2 L239.7 164.6 L238.7 164.8 L235.9 166.6 L232.9 169.5 L229.5 171.8 L222.5 175.6 L222.9 175.0 L223.6 174.7 L223.3 174.4 L222.0 175.8 L219.8 177.3 L215.9 179.2 L207.0 182.5 L201.6 185.3 L197.8 188.8 L195.0 190.9 L193.5 190.7 L192.7 191.2 L190.3 190.5 L189.5 190.6 L187.1 191.3 L185.9 192.1 L183.8 192.6 L182.2 193.6 L180.2 192.6 L178.5 190.9 L178.7 191.6 L179.7 192.6 L178.3 191.7 L177.1 192.0 L176.4 191.3 L174.3 192.6 L173.6 192.0 L173.4 192.4 L173.1 191.9 L171.9 191.7 L173.4 191.6 L173.9 191.0 L175.4 190.7 L176.0 190.9 L176.5 190.6 L178.0 190.5 L178.1 189.8 L176.6 189.8 L175.9 188.6 L175.5 189.5 L174.9 190.1 L173.7 190.1 L172.5 189.3 L171.8 188.2 L168.9 187.1 L167.4 185.7 L167.0 186.0 L165.0 185.4 L165.1 184.5 L165.4 184.2 L165.6 184.5 L165.7 183.1 L166.2 182.2 L166.9 181.3 L167.1 181.4 L167.7 180.1 L168.6 180.1 L168.3 179.0 L169.1 179.0 L169.5 177.8 L169.9 178.2 L169.5 176.7 L170.4 172.8 L170.9 171.8 L172.8 170.0 L174.1 169.6 L174.9 168.8 L175.3 167.4 L175.0 166.5 L175.2 165.4 L175.9 164.6 L176.7 164.5 L176.9 164.1 L176.2 163.5 L176.2 162.9 L177.0 162.5 L177.8 161.6 L179.4 162.1 L179.2 163.0 L179.7 164.5 L179.0 165.2 L179.9 166.0 L180.9 166.0 L182.0 166.4 L182.2 166.8 L183.0 166.4 L182.9 167.4 L183.3 169.1 L181.9 170.9 L177.1 171.0 L174.0 170.2 L173.0 170.8 L172.0 170.9 L171.3 172.3 L170.9 177.0 L174.4 178.9 L175.9 178.9 L178.2 177.7 L179.4 177.7 L180.7 178.9 L181.6 180.7 L181.9 178.0 L183.1 176.0 L188.7 172.5 L191.6 172.2 L191.7 171.5 L192.7 170.7 L192.1 172.3 L192.8 172.3 L193.6 169.3 L196.2 166.9 L196.2 166.9Z"/>
+            <path class="lake" d="M297.3 117.4 L297.8 117.7 L298.1 118.6 L297.4 119.5 L297.0 119.6 L296.5 120.4 L293.1 123.3 L291.2 124.1 L287.8 126.7 L287.9 127.6 L288.7 128.0 L288.8 129.0 L289.5 128.1 L290.4 127.6 L290.5 128.0 L291.5 128.0 L291.2 128.6 L291.9 128.4 L290.5 129.7 L290.4 130.1 L291.4 130.4 L292.5 129.4 L293.1 129.5 L292.9 130.2 L291.7 130.9 L291.6 131.8 L290.4 133.1 L289.9 132.8 L290.1 132.2 L288.8 133.1 L289.9 134.1 L290.5 136.1 L290.4 138.2 L290.7 137.6 L291.1 137.9 L290.4 138.9 L290.3 139.6 L290.7 140.0 L288.8 141.5 L286.9 141.0 L285.5 142.4 L283.1 143.7 L282.2 144.8 L281.8 145.9 L281.1 145.6 L279.7 146.5 L278.0 146.9 L277.7 147.9 L277.1 147.8 L276.9 147.2 L276.2 147.3 L274.2 146.8 L270.0 147.0 L266.9 148.0 L263.8 145.8 L257.5 144.6 L256.1 144.9 L251.5 144.6 L248.5 145.1 L246.6 145.9 L244.1 146.3 L240.8 147.6 L239.6 147.7 L236.2 149.5 L235.0 149.0 L232.2 149.0 L229.4 147.8 L228.9 147.0 L228.8 146.0 L231.3 142.5 L232.0 140.3 L233.3 139.5 L234.1 138.3 L235.9 138.4 L239.8 135.1 L240.6 133.9 L241.6 133.8 L243.1 132.9 L244.6 133.1 L249.0 131.9 L251.0 132.1 L254.9 130.7 L260.9 130.1 L262.8 129.2 L265.0 129.6 L265.0 129.3 L264.0 129.1 L264.6 128.6 L265.1 128.9 L266.4 128.7 L267.4 129.2 L267.5 129.5 L266.7 129.6 L268.4 131.1 L271.0 130.4 L271.8 130.8 L272.4 130.4 L272.4 130.7 L271.8 131.1 L271.1 130.8 L272.0 131.8 L273.8 130.8 L272.7 132.6 L274.4 133.2 L278.3 131.2 L279.4 131.0 L279.1 130.7 L277.9 130.9 L276.7 130.7 L276.2 131.3 L276.0 130.9 L276.6 129.6 L278.3 128.7 L279.4 126.8 L277.1 128.3 L275.2 128.3 L274.5 128.8 L275.4 127.0 L275.4 125.3 L273.6 126.1 L272.3 126.2 L271.6 126.9 L272.2 127.1 L271.3 127.5 L270.9 127.3 L271.3 125.9 L269.7 126.1 L266.7 127.7 L266.9 126.9 L271.0 125.3 L271.5 125.6 L272.8 125.0 L273.4 125.6 L276.6 124.5 L276.7 124.7 L276.0 125.4 L275.9 126.5 L278.0 124.9 L278.7 125.3 L276.8 126.1 L275.5 127.4 L276.3 127.6 L276.0 128.2 L277.0 127.9 L279.4 125.9 L282.1 124.3 L283.1 123.9 L283.5 124.2 L285.4 124.1 L285.8 123.4 L286.3 123.7 L288.8 122.1 L290.8 121.7 L292.5 120.8 L294.5 120.3 L297.3 117.4 L297.3 117.4Z"/>
+            <path d="M302 115 C308 110 314 104 320 98" stroke="#0b5d8c" stroke-width="3" fill="none"/>
+            <g font-family="Inter" font-size="8.5" fill="#3a4a3a">
+              <circle cx="92.9" cy="181.5" r="2.5" fill="#3a4a3a"/><text x="70" y="194">Chicago</text>
+              <circle cx="235.6" cy="138.2" r="2.5" fill="#3a4a3a"/><text x="212" y="130">Toronto</text>
+              <circle cx="241.3" cy="151.7" r="2.5" fill="#c0392b"/><text x="246" y="162" fill="#c0392b" font-weight="700">Niagara Falls</text>
+              <text x="268" y="96">St Lawrence</text>
+            </g>
           </svg>
-          <div id="pmeter" style="height:10px;background:var(--line);border-radius:99px;margin:10px 0;overflow:hidden" aria-hidden="true"><i></i></div>
-          <button class="btn" id="heat" style="touch-action:none;user-select:none;-webkit-user-select:none">Hold to heat 🔥</button>
-          <p class="cap" id="gcap" aria-live="polite">Water trapped in narrow cracks is heated far above boiling point.</p>
+          <div class="linfo2" id="linfo2" aria-live="polite" style="margin-top:12px"></div>
         </div>
         <div class="panel">
-          <h3>Why is the hot spring a rainbow?</h3>
-          <p class="hint">Tap a coloured ring of the Grand Prismatic Spring.</p>
-          <svg viewBox="0 0 320 200" aria-hidden="true">
-            <rect width="320" height="200" rx="12" fill="#c9a27a"/>
-            <ellipse class="ring" data-r="3" cx="160" cy="100" rx="140" ry="86" fill="#9a5a2a"/>
-            <ellipse class="ring" data-r="2" cx="160" cy="100" rx="112" ry="68" fill="#e66b2a"/>
-            <ellipse class="ring" data-r="1" cx="160" cy="100" rx="84" ry="52" fill="#f2c23a"/>
-            <ellipse class="ring" data-r="0" cx="160" cy="100" rx="60" ry="37" fill="#1e88c7"/>
+          <h3>The Great Lakes staircase</h3>
+          <p class="hint">Follow a drop of water from Lake Superior to the sea.</p>
+          <svg viewBox="0 0 320 190" aria-hidden="true" id="stairs">
+            <rect width="320" height="190" rx="12" fill="color-mix(in srgb,#cfe6ea 55%,var(--card))"/>
+            <path d="M0 42 H66 V47 H124 V48 H176 L186 117 H262 L282 170 H320 V190 H0Z" fill="#8a7a62"/>
+            <rect x="6" y="36" width="58" height="8" fill="#2f8fd0"/><rect x="70" y="41" width="52" height="8" fill="#2f8fd0"/><rect x="128" y="42" width="46" height="8" fill="#2f8fd0"/><rect x="192" y="111" width="68" height="8" fill="#2f8fd0"/><rect x="284" y="164" width="36" height="8" fill="#2f8fd0"/>
+            <path d="M178 50 L184 112" stroke="#bfe6ff" stroke-width="4"/>
+            <g font-family="Inter" font-size="8.5" font-weight="700" fill="#1d1a1c" text-anchor="middle">
+              <text x="35" y="30">Superior</text><text x="35" y="60" font-weight="400">183 m</text>
+              <text x="96" y="35">Michigan–</text><text x="96" y="66" font-weight="400">Huron 176 m</text>
+              <text x="151" y="36">Erie</text><text x="151" y="66" font-weight="400">174 m</text>
+              <text x="226" y="105">Ontario</text><text x="226" y="134" font-weight="400">75 m</text>
+              <text x="303" y="157">Ocean</text><text x="303" y="184" font-weight="400" fill="#fff">0 m</text>
+              <text x="192" y="88" text-anchor="start" fill="#c0392b">Niagara Falls</text>
+            </g>
+            <g id="wdrop"><circle r="7" fill="#2f8fd0" stroke="#fff" stroke-width="2.5"/></g>
           </svg>
-          <p class="cap" id="pcap" aria-live="polite"></p>
+          <button class="btn" id="flow" style="margin-top:12px">Next stop ▶</button>
+          <p class="cap" id="scap" aria-live="polite"></p>
+        </div>
+        <div class="dyk">
+          <button aria-expanded="false"><span class="q">How long does water stay in Lake Superior?</span><span class="a">About 190 years on average! Lake Superior is so huge that a drop of rain falling into it today might not flow out until the 2200s.</span></button>
+          <button aria-expanded="false"><span class="q">Can you see across Lake Superior?</span><span class="a">No! It is about 560 km long and covers more area than the whole state of Jharkhand. Standing on the shore, it looks just like the open sea.</span></button>
         </div>
       </div>
     </div>
@@ -359,8 +406,8 @@ footer .wrap{display:grid;gap:8px}
 </section>
 <footer>
   <div class="wrap">
-    <p style="margin:0"><b style="color:var(--ink)">Gyan Bharati School · Continents exhibition · North America</b>. Facts are commonly cited approximate figures. News was checked up to 9 December 2026. The map shows approximate positions, with outlines simplified.</p>
-    <p style="margin:0">Map drawn from public shaded-relief and boundary data. Illustrations made for this page.</p>
+    <p style="margin:0"><b style="color:var(--ink)">Gyan Bharati School · Continents exhibition · North America</b>. Facts are commonly cited approximate figures. News was checked up to 11 December 2026. The map shows approximate positions, with outlines simplified.</p>
+    <p style="margin:0">Map drawn from public shaded-relief and boundary data. Illustrations made for this page. Photos from Wikimedia Commons.</p>
   </div>
 </footer>
 
@@ -375,8 +422,8 @@ const secObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)chi
 $$('section[data-s]').forEach(s=>secObs.observe(s));
 
 const tips={rockies:{t:'1 · Rocky Mountains',d:'A 4,800 km mountain chain from Canada to New Mexico, splitting rivers between the Pacific and Atlantic.'},
- canyon:{t:'2 · Grand Canyon',d:'A gorge up to 1.8 km deep carved by the Colorado River in Arizona, showing almost 2 billion years of rock.'},
- yellowstone:{t:'3 · Yellowstone',d:'The world’s first national park, sitting on a sleeping supervolcano with about 500 geysers.'}};
+ appalachians:{t:'2 · Appalachian Mountains',d:'Some of the oldest mountains on Earth, running about 3,200 km down eastern North America.'},
+ lakes:{t:'3 · Great Lakes',d:'Five giant connected lakes, Huron, Ontario, Michigan, Erie and Superior (HOMES), holding about a fifth of Earth’s fresh surface water.'}};
 const tip=$('#maptip');
 $$('.pin').forEach(p=>p.addEventListener('click',()=>{
   $$('.pin').forEach(x=>x.classList.toggle('on',x===p));const o=tips[p.dataset.k];tip.innerHTML='';
@@ -394,48 +441,61 @@ $$('[data-d]').forEach(b=>b.addEventListener('click',()=>{cancelAnimationFrame(d
     if(k<1)draf=requestAnimationFrame(st);else $('#dcap').textContent=west?'…and ends up in the Pacific Ocean!':'…and ends up in the Gulf of Mexico and the Atlantic Ocean!'};
   draf=requestAnimationFrame(st)}));
 
-/* rock layers */
-const LAY=[['Kaibab Limestone','≈ 270 million years','#efe3c2','A warm, shallow sea. Look for fossil sponges and shells. This is the rock you stand on at the rim.'],
- ['Coconino Sandstone','≈ 275 million years','#f4e7cf','A huge desert of sand dunes! You can still see the sloping lines of the dunes, and footprints of early reptiles.'],
- ['Hermit Shale','≈ 280 million years','#c75b33','Muddy riverbanks and floodplains, with fossil ferns and insect wings.'],
- ['Supai Group','≈ 285–315 million years','#b4542c','Coastal plains and swamps, where rivers met the sea. Red layers of sand and mud.'],
- ['Redwall Limestone','≈ 340 million years','#a64a26','A tropical sea full of shellfish and corals. The grey rock is stained red by iron washing down from above.'],
- ['Tonto Group','≈ 500–525 million years','#7d8f6a','The sea rising over the land, from beach sand to deeper mud and limestone, with trilobite fossils.'],
- ['Vishnu Schist','≈ 1.75 billion years','#3b3346','The oldest rock, at the very bottom beside the river. It was squeezed and heated deep inside ancient mountains.']];
-$('#strata').innerHTML=LAY.map((l,i)=>`<button data-l="${i}" style="background:${l[2]};${i===6?'color:#fff':''}">${l[0]}</button>`).join('');
-function layer(i){const l=LAY[i],el=$('#linfo');el.innerHTML='';const b=document.createElement('b');b.textContent=l[0];
-  const a=document.createElement('div');a.className='age';a.textContent=l[1]+' old';const p=document.createElement('p');p.textContent=l[3];el.append(b,a,p);
-  $$('#strata button').forEach((x,j)=>x.classList.toggle('on',j===i))}
-$$('#strata button').forEach(b=>b.addEventListener('click',()=>layer(+b.dataset.l)));layer(0);
 
-/* geyser */
-const gey=$('#gey'),meter=$('#pmeter i'),hb=$('#heat'),gcap=$('#gcap');let pr=0,hold=false,iv=0,busy=false;
-function tick(){if(busy)return;pr=Math.max(0,Math.min(100,pr+(hold?4:-2)));meter.style.width=pr+'%';
-  if(pr>=100){busy=true;gey.classList.add('go');gcap.textContent='WHOOSH! The superheated water flashes into steam and blasts out of the vent, up to about 55 m high.';
-    setTimeout(()=>{gey.classList.remove('go');pr=0;meter.style.width='0%';busy=false;gcap.textContent='The tubes slowly refill with water. Old Faithful will be ready again in about 60 to 110 minutes. Try again!'},reduce?600:3200)}
-  else if(hold)gcap.textContent='Pressure building… '+Math.round(pr)+'%'}
-iv=setInterval(tick,60);
-const on=e=>{e.preventDefault();hold=true},off=()=>{hold=false};
-hb.addEventListener('pointerdown',on);hb.addEventListener('pointerup',off);hb.addEventListener('pointerleave',off);hb.addEventListener('pointercancel',off);
-hb.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();hold=true}});hb.addEventListener('keyup',off);
+/* appalachian erosion */
+const N=31,XS=[...Array(N)].map((_,i)=>10+i*10);
+const JAG=XS.map((_,i)=>{const e=Math.sin(Math.PI*i/(N-1));return e*150*(i%2?0.62:1)*(0.75+0.25*Math.abs(Math.sin(i*1.3)))});
+const RND=XS.map((_,i)=>{const e=Math.sin(Math.PI*i/(N-1));return 52*Math.pow(e,1.3)+5*Math.sin(i*0.8)*e});
+function erode(){const t=+$('#age').value/100,h=JAG.map((j,i)=>j+(RND[i]-j)*t);
+  const pts=XS.map((x,i)=>[x,170-Math.max(h[i],0)]);
+  let d='M0 170 L'+pts.map(p=>p[0]+' '+p[1].toFixed(1)).join(' L')+' L320 170Z';$('#eroM').setAttribute('d',d);
+  const snow=pts.filter(p=>p[1]<70);
+  $('#eroS').setAttribute('d',snow.map(p=>`M${p[0]-7} ${(p[1]+12).toFixed(1)} L${p[0]} ${p[1].toFixed(1)} L${p[0]+7} ${(p[1]+12).toFixed(1)}Z`).join(' '));$('#eroS').style.opacity=snow.length?1:0;
+  const my=Math.round(300*(1-t));$('#eroY').textContent=my===0?'Today':my+' million years ago';
+  $('#ecap').textContent=t<.2?'Freshly pushed up by colliding continents: jagged, snowy peaks, perhaps as high as the Alps or Himalayas.':t<.8?'Rain, ice, wind and rivers slowly grind the peaks down, washing the rock away as sand and mud.':'Today: smooth, rounded, forest-covered ridges, mostly about 900 m high. Mount Mitchell, the tallest, is 2,037 m.'}
+$('#age').addEventListener('input',erode);erode();
 
-/* prismatic rings */
-const PR=[['Deep blue centre','≈ 87 °C','Too hot for almost any life, so the water stays crystal clear and looks deep blue.'],
- ['Yellow ring','≈ 70 °C','Heat-loving microbes start to grow here, making a yellow film.'],
- ['Orange ring','≈ 60 °C','Different microbes thrive in this slightly cooler water and colour it bright orange.'],
- ['Brown edge','≈ 55 °C and cooler','The coolest water lets the most kinds of microbes grow, turning the edge brown and dark orange.']];
-const rings=$$('.ring');
-function ring(i){rings.forEach(r=>{r.style.opacity=+r.dataset.r===i?1:.55});$('#pcap').textContent=PR[i][0]+' ('+PR[i][1]+'): '+PR[i][2]}
-rings.forEach(r=>{r.setAttribute('tabindex','0');r.addEventListener('click',()=>ring(+r.dataset.r));r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ring(+r.dataset.r)}})});ring(0);
+/* pangaea */
+let joined=false;
+$('#join').addEventListener('click',()=>{joined=!joined;$('#eu').style.transform=joined?'translateX(-58px)':'none';$('#ocean').style.opacity=joined?0:1;
+  $('#join').textContent=joined?'Open the Atlantic ↔':'Close the Atlantic ↔';
+  $('#pcap').textContent=joined?'About 300 million years ago, they fitted together as one long mountain chain in the middle of Pangaea!':'Today the Appalachians, the Scottish Highlands and mountains in Morocco are thousands of km apart.'});
+
+/* HOMES lakes */
+const LK={S:['Lake Superior','82,100 km²','406 m deep','The largest freshwater lake in the world by area. It holds about as much water as all the other four lakes combined, and then some.'],
+ M:['Lake Michigan','58,000 km²','281 m deep','The only Great Lake entirely inside the USA. Chicago sits on its shore, and its east coast has giant sand dunes.'],
+ H:['Lake Huron','59,600 km²','229 m deep','Joined to Lake Michigan at the narrow Straits of Mackinac. Manitoulin Island, in Lake Huron, is the largest island in any freshwater lake.'],
+ E:['Lake Erie','25,700 km²','64 m deep','The shallowest and warmest Great Lake, with the most fish. It freezes over more often than the others. Rock salt is mined deep beneath it.'],
+ O:['Lake Ontario','19,000 km²','244 m deep','The smallest by area and the lowest. Water arrives over Niagara Falls and leaves by the St Lawrence River. Toronto lies on its shore.']};
+const POS={S:[93.4,41.6],M:[103.8,132.1],H:[185.1,107.6],E:[204.1,173.7],O:[261.2,139.4]};
+const hs=$('#homes');
+Object.keys(POS).forEach(k=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','ltr');g.dataset.k=k;g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',LK[k][0]);
+  g.innerHTML=`<circle cx="${POS[k][0]}" cy="${POS[k][1]}" r="12"/><text x="${POS[k][0]}" y="${POS[k][1]+4.5}" text-anchor="middle">${k}</text>`;hs.appendChild(g);
+  g.addEventListener('click',()=>lake(k));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();lake(k)}})});
+function lake(k){const l=LK[k],el=$('#linfo2');el.innerHTML='';const b=document.createElement('b');b.textContent=l[0];
+  const r=document.createElement('div');r.className='row';const a=document.createElement('span');a.textContent='Area ≈ '+l[1];const d=document.createElement('span');d.textContent=l[2];r.append(a,d);
+  const p=document.createElement('p');p.textContent=l[3];el.append(b,r,p);$$('#homes .ltr').forEach(g=>g.classList.toggle('on',g.dataset.k===k))}
+lake('S');
+
+/* staircase */
+const ST=[[35,32,'Lake Superior (183 m): the highest and biggest lake. Our drop starts here.'],
+ [96,37,'Down the St Marys River into Lakes Michigan and Huron (176 m). Ships use the Soo Locks to step down about 7 m.'],
+ [151,38,'Through the St Clair and Detroit rivers into Lake Erie (174 m), past the city of Detroit.'],
+ [181,82,'Down the Niagara River and over Niagara Falls! Between Lake Erie and Lake Ontario the water drops about 99 m.'],
+ [226,107,'Into Lake Ontario (75 m), the lowest of the five lakes.'],
+ [307,160,'Down the St Lawrence River, about 1,200 km to the Atlantic Ocean (0 m). Journey complete!']];
+let si=0;
+function step(){const s=ST[si];$('#wdrop').style.transform=`translate(${s[0]}px,${s[1]}px)`;$('#scap').textContent=s[2];$('#flow').textContent=si===ST.length-1?'Start again ↺':'Next stop ▶'}
+$('#flow').addEventListener('click',()=>{si=(si+1)%ST.length;step()});step();
 
 /* quiz */
 const Q=[
- {q:'What is the Continental Divide?',o:['A border between Canada and the USA','A ridge that decides which ocean rivers flow to','A canyon in Arizona','A type of glacier'],a:1,w:'Water on one side flows to the Pacific, and on the other to the Atlantic.'},
- {q:'Which river carved the Grand Canyon?',o:['Mississippi','Missouri','Colorado','Rio Grande'],a:2,w:'The Colorado River, over about the last 5–6 million years.'},
- {q:'Where are the oldest rocks in the Grand Canyon?',o:['At the top','In the middle','At the bottom','They are all the same age'],a:2,w:'The deeper you go, the older the rock. The Vishnu Schist at the bottom is about 1.75 billion years old.'},
- {q:'What makes a geyser erupt?',o:['Wind','Superheated water flashing into steam','Melting snow','Earthquakes only'],a:1,w:'Water trapped underground is heated above boiling point until it bursts out as steam and water.'},
- {q:'Why are Yellowstone’s hot springs so colourful?',o:['Paint from visitors','Different microbes live at different temperatures','Coloured rocks','Sunlight on ice'],a:1,w:'Heat-loving microbes form rings of colour, each at a different water temperature.'},
- {q:'Yellowstone was the world’s first…',o:['Ski resort','Zoo','National park','Volcano'],a:2,w:'It became the world’s first national park in 1872.'}];
+ {q:'What is the Continental Divide?',o:['A border between Canada and the USA','A ridge that decides which ocean rivers flow to','A lake in Canada','A type of glacier'],a:1,w:'Water on one side flows to the Pacific, and on the other to the Atlantic.'},
+ {q:'Which mountains are older?',o:['The Rockies','The Appalachians','The Himalayas','They are all the same age'],a:1,w:'The Appalachians began rising about 480 million years ago, long before the Rockies.'},
+ {q:'Why are the Appalachians lower and more rounded than the Rockies?',o:['They were never tall','Hundreds of millions of years of erosion wore them down','Glaciers built them','They are made of sand'],a:1,w:'Rain, ice and wind have been grinding them down for hundreds of millions of years.'},
+ {q:'What does the word HOMES help you remember?',o:['Five rivers','The five Great Lakes','Five mountains','Five cities'],a:1,w:'Huron, Ontario, Michigan, Erie and Superior.'},
+ {q:'Which Great Lake is the biggest and deepest?',o:['Erie','Ontario','Superior','Michigan'],a:2,w:'Lake Superior covers about 82,100 km² and is up to 406 m deep.'},
+ {q:'Which famous waterfall lies between Lake Erie and Lake Ontario?',o:['Angel Falls','Niagara Falls','Victoria Falls','Iguazu Falls'],a:1,w:'The Niagara River carries Lake Erie’s water over Niagara Falls into Lake Ontario.'}];
 let qi=0,score=0;
 function renderQ(){const c=$('#qcard');c.innerHTML='';
   if(qi===Q.length){const h=document.createElement('h3');h.textContent=`You scored ${score} out of ${Q.length}!`;
